@@ -1,13 +1,13 @@
 {
   "meta": {
-    "sumber_data": "calibrated",
+    "sumber_data": "calibrated (fallback dari openmeteo)",
     "tanggal_aktif": "2026-04-15",
     "zona_waktu": "Asia/Jakarta (WIB, UTC+7)",
     "crs": "EPSG:4326",
     "jumlah_lokasi": 10,
     "jumlah_jam": 24,
     "jumlah_baris_db": 1680,
-    "diperbarui_wib": "2026-12-02T10:41:24+07:00"
+    "diperbarui_wib": "2026-12-02T14:39:04+07:00"
   },
   "observasi": [
     {

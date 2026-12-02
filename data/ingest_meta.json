@@ -1,10 +1,10 @@
 {
-  "sumber_data": "calibrated",
-  "mode_diminta": "calibrated",
+  "sumber_data": "calibrated (fallback dari openmeteo)",
+  "mode_diminta": "openmeteo",
   "tanggal_awal": "2026-04-09",
   "tanggal_aktif": "2026-04-15",
   "jumlah_hari": 7,
   "jumlah_lokasi": 10,
   "jumlah_baris": 1680,
-  "diperbarui_wib": "2026-12-02T10:41:20+07:00"
+  "diperbarui_wib": "2026-12-02T14:39:03+07:00"
 }

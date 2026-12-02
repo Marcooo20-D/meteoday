@@ -1,6 +1,6 @@
 -- ============================================================================
 -- METEODAY — Backup Data Observasi Cuaca (tb_cuaca)
--- Sumber Data   : calibrated
+-- Sumber Data   : calibrated (fallback dari openmeteo)
 -- Tanggal Aktif : 2026-04-15
 -- Jumlah Baris  : 1680
 -- Dihasilkan otomatis oleh python_pipeline/ingest_data.py
