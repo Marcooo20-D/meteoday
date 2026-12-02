@@ -18,6 +18,13 @@
 
   const STORAGE_KEY = 'meteoday_laporan_v3';
   const HEALTH_TIMEOUT_MS = 700;
+  const AUTO_REFRESH_MS = 10 * 60 * 1000; // Refresh otomatis berkala tiap 10 menit
+  const VISIBILITY_REFRESH_MS = 5 * 60 * 1000;
+
+  let _userPickedHour = false;
+  let _lastRefreshEpoch = 0;
+  let _autoRefreshTimer = null;
+  let _isRefreshing = false;
 
   const _state = {
     lokasiTerpilih: 'LOC01',
@@ -93,21 +100,33 @@
     return `${Number(parts[2])} ${bln[mIdx] || parts[1]} ${parts[0]}`;
   }
 
+  function getCurrentWibParts(dateObj) {
+    const src = dateObj instanceof Date && !Number.isNaN(dateObj.getTime()) ? dateObj : new Date();
+    const wib = new Date(src.getTime() + 7 * 3600 * 1000);
+    const yyyy = wib.getUTCFullYear();
+    const mm = String(wib.getUTCMonth() + 1).padStart(2, '0');
+    const dd = String(wib.getUTCDate()).padStart(2, '0');
+    return {
+      tanggal: `${yyyy}-${mm}-${dd}`,
+      jam: wib.getUTCHours(),
+      menit: wib.getUTCMinutes(),
+      detik: wib.getUTCSeconds(),
+    };
+  }
+
   function getActiveDatasetDate() {
-    return (_data.cuacaMeta && _data.cuacaMeta.tanggal_aktif) || '2026-04-15';
+    return (_data.cuacaMeta && _data.cuacaMeta.tanggal_aktif) || getCurrentWibParts().tanggal;
   }
 
   function buildDatasetWibTimestamp(dateObj, jamOverride) {
-    const src = dateObj instanceof Date && !Number.isNaN(dateObj.getTime()) ? dateObj : new Date();
-    const wibMs = src.getTime() + 7 * 3600 * 1000;
-    const wib = new Date(wibMs);
+    const parts = getCurrentWibParts(dateObj);
     const jamVal =
       typeof jamOverride === 'number' && Number.isFinite(jamOverride)
         ? ((Math.round(jamOverride) % 24) + 24) % 24
-        : wib.getUTCHours();
+        : parts.jam;
     const hh = String(jamVal).padStart(2, '0');
-    const mm = String(wib.getUTCMinutes()).padStart(2, '0');
-    const ss = String(wib.getUTCSeconds()).padStart(2, '0');
+    const mm = String(parts.menit).padStart(2, '0');
+    const ss = String(parts.detik).padStart(2, '0');
     return `${getActiveDatasetDate()}T${hh}:${mm}:${ss}+07:00`;
   }
 
@@ -297,6 +316,111 @@
     return merged;
   }
 
+  function withCacheBust(url, stamp) {
+    if (!url || !stamp) return url;
+    const base = String(url).split('?')[0];
+    return `${base}?v=${encodeURIComponent(String(stamp))}`;
+  }
+
+  function applyRasterCacheBust(rasterMeta, stamp) {
+    if (!rasterMeta || !rasterMeta.layers || !stamp) return rasterMeta;
+    const cloned = Object.assign({}, rasterMeta, { layers: {} });
+    Object.keys(rasterMeta.layers).forEach(function (k) {
+      const layer = rasterMeta.layers[k];
+      cloned.layers[k] = layer
+        ? Object.assign({}, layer, { url: withCacheBust(layer.url, stamp) })
+        : layer;
+    });
+    return cloned;
+  }
+
+  function updateDataSourceBadge() {
+    const badge = byId('dataSourceBadge');
+    const tgl = formatTanggalRingkas(_data.cuacaMeta.tanggal_aktif);
+    const src = String(_data.cuacaMeta.sumber_data || '').toLowerCase();
+    let modeLabel;
+    if (_state.backendMode === 'flask') {
+      modeLabel = 'SQLite Live';
+    } else if (src === 'openmeteo') {
+      modeLabel = 'Open-Meteo';
+    } else {
+      modeLabel = 'Data Terkalibrasi';
+    }
+    setText('dataSourceBadge', tgl ? `${modeLabel} · ${tgl}` : modeLabel);
+    if (badge) {
+      const updated = _data.cuacaMeta.diperbarui_wib || '';
+      const updatedShort = updated ? updated.replace('T', ' ').slice(0, 16) + ' WIB' : '—';
+      badge.setAttribute(
+        'title',
+        `Sumber: ${_data.cuacaMeta.sumber_data || modeLabel} · Diperbarui ${updatedShort} · Sinkronisasi otomatis tiap 10 menit`
+      );
+    }
+  }
+
+  function resolveRealtimeJamAktif() {
+    const src = String(_data.cuacaMeta.sumber_data || '').toLowerCase();
+    if (src.startsWith('calibrated')) {
+      return 16;
+    }
+    const nowWib = getCurrentWibParts();
+    if (_data.cuacaMeta.tanggal_aktif === nowWib.tanggal) {
+      return nowWib.jam;
+    }
+    const refJam = Number(_data.cuacaMeta.jam_referensi_wib);
+    if (Number.isFinite(refJam) && refJam >= 0 && refJam <= 23) {
+      return Math.round(refJam);
+    }
+    return nowWib.jam;
+  }
+
+  function applyLoadedDatasets(lokasi, cuaca, aturan, zona, rasterMeta, heatmap, laporanRes, isFlask) {
+    if (Array.isArray(lokasi) && lokasi.length > 0) {
+      _data.lokasi = lokasi;
+      _data.lokasiById = {};
+      for (let i = 0; i < _data.lokasi.length; i += 1) {
+        _data.lokasiById[_data.lokasi[i].id_lokasi] = _data.lokasi[i];
+      }
+    }
+
+    _data.cuacaMeta = (cuaca && cuaca.meta) || {};
+    _data.observasi = Array.isArray(cuaca && cuaca.observasi) ? cuaca.observasi : [];
+    _data.obsByLokasi = {};
+    for (let j = 0; j < _data.observasi.length; j += 1) {
+      const o = _data.observasi[j];
+      if (!_data.obsByLokasi[o.id_lokasi]) _data.obsByLokasi[o.id_lokasi] = [];
+      _data.obsByLokasi[o.id_lokasi].push(o);
+    }
+    Object.keys(_data.obsByLokasi).forEach(function (lid) {
+      _data.obsByLokasi[lid].sort(function (a, b) {
+        return Number(a.jam) - Number(b.jam);
+      });
+    });
+
+    if (aturan) {
+      _data.aturan = aturan;
+      root.MeteoLogic.setAturan(_data.aturan);
+    }
+    if (zona) _data.zonaGeoJson = zona;
+    if (rasterMeta) {
+      _data.rasterMeta = applyRasterCacheBust(rasterMeta, _data.cuacaMeta.diperbarui_wib);
+    }
+    if (heatmap) _data.heatmap = heatmap;
+
+    if (isFlask) {
+      _data.laporanSeed = Array.isArray(laporanRes) ? laporanRes : [];
+      _data.laporanSemua = mergeAndSortReports(_data.laporanSeed, []);
+    } else {
+      _data.laporanSeed = Array.isArray(laporanRes) ? laporanRes : [];
+      _data.laporanSemua = mergeAndSortReports(loadLocalReports(), _data.laporanSeed);
+    }
+
+    if (!_userPickedHour) {
+      _state.jamAktif = resolveRealtimeJamAktif();
+    }
+    _lastRefreshEpoch = Date.now();
+    updateDataSourceBadge();
+  }
+
   async function loadAllData() {
     const isFlask = await detectBackendHealth();
     _state.backendMode = isFlask ? 'flask' : 'static';
@@ -314,45 +438,61 @@
       fetchJson(laporanUrl),
     ]);
 
-    _data.lokasi = Array.isArray(lokasi) ? lokasi : [];
-    _data.lokasiById = {};
-    for (let i = 0; i < _data.lokasi.length; i += 1) {
-      _data.lokasiById[_data.lokasi[i].id_lokasi] = _data.lokasi[i];
-    }
+    applyLoadedDatasets(lokasi, cuaca, aturan, zona, rasterMeta, heatmap, laporanRes, isFlask);
+  }
 
-    _data.cuacaMeta = (cuaca && cuaca.meta) || {};
-    _data.observasi = Array.isArray(cuaca && cuaca.observasi) ? cuaca.observasi : [];
-    _data.obsByLokasi = {};
-    for (let j = 0; j < _data.observasi.length; j += 1) {
-      const o = _data.observasi[j];
-      if (!_data.obsByLokasi[o.id_lokasi]) _data.obsByLokasi[o.id_lokasi] = [];
-      _data.obsByLokasi[o.id_lokasi].push(o);
+  async function refreshDataSilently() {
+    if (_isRefreshing) return;
+    if (root.location && root.location.protocol === 'file:') return;
+    _isRefreshing = true;
+    try {
+      const isFlask = _state.backendMode === 'flask';
+      const cuacaUrl = isFlask ? '/api/cuaca' : 'data/cuaca.json';
+      const laporanUrl = isFlask ? '/api/laporan' : 'data/laporan_awal.json';
+      const prevStamp = _data.cuacaMeta.diperbarui_wib || '';
+
+      const [cuaca, zona, rasterMeta, heatmap, laporanRes] = await Promise.all([
+        fetchJson(cuacaUrl),
+        fetchJson('data/zona.geojson'),
+        fetchJson('data/raster_meta.json'),
+        fetchJson('data/heatmap_mingguan.json'),
+        fetchJson(laporanUrl),
+      ]);
+
+      applyLoadedDatasets(null, cuaca, null, zona, rasterMeta, heatmap, laporanRes, isFlask);
+      root.MeteoMap.setRasterMeta(_data.rasterMeta);
+      if (_state.modeAnalis && prevStamp !== (_data.cuacaMeta.diperbarui_wib || '')) {
+        root.MeteoMap.setRasterLayer(_state.jenisRaster, _state.rasterOpacity);
+        renderRasterLegend();
+      }
+      renderReportFeed();
+      root.MeteoMap.renderMarkerLaporan(_data.laporanSemua, _data.lokasiById);
+      syncAllVisuals();
+    } catch (_err) {
+      // Pertahankan data terakhir apabila koneksi sementara terputus
+    } finally {
+      _isRefreshing = false;
     }
-    Object.keys(_data.obsByLokasi).forEach(function (lid) {
-      _data.obsByLokasi[lid].sort(function (a, b) {
-        return Number(a.jam) - Number(b.jam);
+  }
+
+  function startAutoRefresh() {
+    if (root.location && root.location.protocol === 'file:') return;
+    if (_autoRefreshTimer) {
+      clearInterval(_autoRefreshTimer);
+    }
+    _autoRefreshTimer = setInterval(function () {
+      if (typeof document === 'undefined' || !document.hidden) {
+        refreshDataSilently();
+      }
+    }, AUTO_REFRESH_MS);
+
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && Date.now() - _lastRefreshEpoch >= VISIBILITY_REFRESH_MS) {
+          refreshDataSilently();
+        }
       });
-    });
-
-    _data.aturan = aturan;
-    _data.zonaGeoJson = zona;
-    _data.rasterMeta = rasterMeta;
-    _data.heatmap = heatmap;
-
-    if (isFlask) {
-      _data.laporanSeed = Array.isArray(laporanRes) ? laporanRes : [];
-      _data.laporanSemua = mergeAndSortReports(_data.laporanSeed, []);
-    } else {
-      _data.laporanSeed = Array.isArray(laporanRes) ? laporanRes : [];
-      _data.laporanSemua = mergeAndSortReports(loadLocalReports(), _data.laporanSeed);
     }
-
-    // Muat ambang aturan ke MeteoLogic sebelum perhitungan skor apa pun
-    root.MeteoLogic.setAturan(_data.aturan);
-
-    const tgl = formatTanggalRingkas(_data.cuacaMeta.tanggal_aktif);
-    const modeLabel = isFlask ? 'SQLite Live' : 'Mode Statis JSON';
-    setText('dataSourceBadge', tgl ? `${modeLabel} · ${tgl}` : modeLabel);
   }
 
   // ---------------------------------------------------------------------------
@@ -758,6 +898,7 @@
   function setJamWib(jam) {
     const next = ((Math.round(Number(jam)) % 24) + 24) % 24;
     if (!Number.isFinite(next)) return;
+    _userPickedHour = true;
     _state.jamAktif = next;
     syncAllVisuals();
   }
@@ -1142,6 +1283,7 @@
       root.MeteoMap.renderMarkerLaporan(_data.laporanSemua, _data.lokasiById);
       setMode(_state.modeAnalis ? 'analis' : 'harian');
       syncAllVisuals();
+      startAutoRefresh();
       if (typeof requestAnimationFrame === 'function') {
         requestAnimationFrame(function () {
           root.MeteoMap.invalidateSize();

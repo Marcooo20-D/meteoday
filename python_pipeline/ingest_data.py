@@ -36,7 +36,6 @@ from typing import Any
 LAPSE_RATE_C_PER_M = 0.0065  # Gamma = 0,65 C / 100 m
 ELEV_REF_M = 668             # Elevasi referensi dataran rendah (LOC10 Gedebage)
 WIB_TZ = dt.timezone(dt.timedelta(hours=7))
-CALIBRATED_START_DATE = dt.date(2026, 4, 9)   # 7 hari: 2026-04-09 .. 2026-04-15
 NUM_DAYS = 7
 HOURS_PER_DAY = 24
 OPEN_METEO_ENDPOINT = "https://api.open-meteo.com/v1/forecast"
@@ -44,6 +43,12 @@ OPEN_METEO_HOURLY_VARS = (
     "temperature_2m,relative_humidity_2m,precipitation,"
     "wind_speed_10m,wind_direction_10m,uv_index"
 )
+
+
+def get_calibrated_start_date() -> dt.date:
+    """Mengembalikan tanggal awal H-6 (WIB) agar rentang 7 hari selalu berakhir hari ini."""
+    today_wib = dt.datetime.now(WIB_TZ).date()
+    return today_wib - dt.timedelta(days=NUM_DAYS - 1)
 
 
 # Profil orografi konveksi per stasiun Cekungan Bandung
@@ -261,9 +266,10 @@ def generate_calibrated_observations(
 
     # Memori cold pool evaporatif per stasiun (mencegah lonjakan balik suhu jam 17:00-20:00)
     cold_pool_by_loc: dict[str, float] = {loc["id_lokasi"]: 0.0 for loc in locations}
+    start_date = get_calibrated_start_date()
 
     for day_idx in range(NUM_DAYS):
-        cur_date = CALIBRATED_START_DATE + dt.timedelta(days=day_idx)
+        cur_date = start_date + dt.timedelta(days=day_idx)
         tanggal_str = cur_date.isoformat()
         is_active_day = day_idx == (NUM_DAYS - 1)
         day_bias = daily_temp_bias[day_idx]
@@ -477,23 +483,65 @@ def export_seed_sql(
     seed_sql_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def sync_seed_report_timestamps(
+    conn: sqlite3.Connection, tanggal_aktif: str, source_used: str
+) -> None:
+    """Menyelaraskan tanggal & jam 5 laporan awal warga terhadap hari aktif dataset."""
+    now_wib = dt.datetime.now(WIB_TZ)
+    if source_used == "openmeteo":
+        # Urutkan mundur 5-30 menit dari jam WIB saat ini (tetap di dalam tanggal_aktif)
+        day_start = dt.datetime.fromisoformat(f"{tanggal_aktif}T00:00:00+07:00")
+        anchor = now_wib if now_wib.date().isoformat() == tanggal_aktif else dt.datetime.fromisoformat(
+            f"{tanggal_aktif}T{now_wib.strftime('%H:%M')}:00+07:00"
+        )
+        offsets_by_id = {
+            3: 5,   # Raka P. (Dago Atas / Tahura)
+            2: 8,   # Siti Nurhaliza (Lembang)
+            5: 15,  # Dedi K. (Gedebage)
+            1: 20,  # Nabila R. (ITB Ganesha)
+            4: 30,  # Arif Rahman (Lapangan Gasibu)
+        }
+        updates = []
+        for rep_id, mins in offsets_by_id.items():
+            ts = max(day_start, anchor - dt.timedelta(minutes=mins))
+            updates.append((ts.replace(second=0, microsecond=0).isoformat(), rep_id))
+    else:
+        times_by_id = {
+            3: "15:55:00",
+            2: "15:52:00",
+            5: "15:45:00",
+            1: "15:40:00",
+            4: "15:30:00",
+        }
+        updates = [(f"{tanggal_aktif}T{t}+07:00", rep_id) for rep_id, t in times_by_id.items()]
+
+    with conn:
+        conn.executemany(
+            "UPDATE tb_laporan_warga SET waktu_lapor = ? WHERE id_laporan = ?;",
+            updates,
+        )
+
+
 def export_ingest_metadata(
     meta_path: pathlib.Path,
     source_used: str,
     requested_source: str,
     records: list[tuple[Any, ...]],
 ) -> dict[str, Any]:
-    """Mengekspor metadata ingesti (sumber_data, tanggal_aktif, jumlah_baris)."""
+    """Mengekspor metadata ingesti (sumber_data, tanggal_aktif, jam_referensi_wib, jumlah_baris)."""
     dates = sorted({r[1] for r in records})
+    now_wib = dt.datetime.now(WIB_TZ)
+    jam_ref = now_wib.hour if source_used == "openmeteo" else 16
     meta = {
         "sumber_data": source_used,
         "mode_diminta": requested_source,
         "tanggal_awal": dates[0] if dates else None,
         "tanggal_aktif": dates[-1] if dates else None,
+        "jam_referensi_wib": jam_ref,
         "jumlah_hari": len(dates),
         "jumlah_lokasi": len({r[0] for r in records}),
         "jumlah_baris": len(records),
-        "diperbarui_wib": dt.datetime.now(WIB_TZ).isoformat(timespec="seconds"),
+        "diperbarui_wib": now_wib.isoformat(timespec="seconds"),
     }
     meta_path.parent.mkdir(parents=True, exist_ok=True)
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -578,6 +626,8 @@ def main() -> int:
             raise RuntimeError(f"PRAGMA foreign_key_check gagal: {fk_errors}")
 
         meta = export_ingest_metadata(args.meta_out, source_used, args.source, records)
+        if meta["tanggal_aktif"]:
+            sync_seed_report_timestamps(conn, meta["tanggal_aktif"], source_used)
         export_seed_sql(args.seed_sql, records, source_used, meta["tanggal_aktif"])
 
         print("=== RINGKASAN INGESTI METEODAY ===")

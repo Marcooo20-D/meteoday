@@ -58,7 +58,8 @@ def api_health():
 def api_cuaca():
     with get_db() as conn:
         meta_row = conn.execute("SELECT MAX(tanggal) AS tgl, COUNT(*) AS total FROM tb_cuaca;").fetchone()
-        tgl = meta_row["tgl"] if meta_row and meta_row["tgl"] else "2026-04-15"
+        now_wib = dt.datetime.now(WIB_TZ)
+        tgl = meta_row["tgl"] if meta_row and meta_row["tgl"] else now_wib.date().isoformat()
         sql = (
             "SELECT c.id_obs, c.id_lokasi, c.tanggal, c.jam, c.waktu_wib, "
             "c.suhu_c, c.rh_pct, c.hujan_mm, c.kec_angin_ms, c.arah_angin_deg, c.indeks_uv "
@@ -74,10 +75,11 @@ def api_cuaca():
         rows = [dict(r) for r in conn.execute(sql + " ORDER BY c.id_lokasi ASC, c.jam ASC;", params).fetchall()]
     return jsonify({
         "meta": {
-            "sumber_data": "SQLite Live", "tanggal_aktif": tgl, "zona_waktu": "Asia/Jakarta (WIB, UTC+7)",
+            "sumber_data": "SQLite Live", "tanggal_aktif": tgl, "jam_referensi_wib": now_wib.hour,
+            "zona_waktu": "Asia/Jakarta (WIB, UTC+7)",
             "crs": "EPSG:4326", "jumlah_lokasi": 10, "jumlah_jam": 24,
             "jumlah_baris_db": int(meta_row["total"]) if meta_row else 0,
-            "diperbarui_wib": dt.datetime.now(WIB_TZ).isoformat(timespec="seconds"),
+            "diperbarui_wib": now_wib.isoformat(timespec="seconds"),
         },
         "observasi": rows,
     })
@@ -105,14 +107,15 @@ def api_laporan():
         if not (2 <= len(nama) <= 60) or kondisi not in VALID_KONDISI or not (5 <= len(catatan) <= 180):
             return jsonify({"error": "Isian nama (2–60), kondisi, atau catatan (5–180) tidak valid."}), 400
 
+        now_wib = dt.datetime.now(WIB_TZ)
         tgl_row = conn.execute("SELECT MAX(tanggal) AS tgl FROM tb_cuaca;").fetchone()
-        tgl_aktif = tgl_row["tgl"] if tgl_row and tgl_row["tgl"] else "2026-04-15"
-        raw_jam = body.get("jam_aktif", 16)
+        tgl_aktif = tgl_row["tgl"] if tgl_row and tgl_row["tgl"] else now_wib.date().isoformat()
+        raw_jam = body.get("jam_aktif", now_wib.hour)
         try:
             jam_slot = int(raw_jam) % 24
         except (TypeError, ValueError):
-            jam_slot = 16
-        menit_detik = dt.datetime.now(WIB_TZ).strftime("%M:%S")
+            jam_slot = now_wib.hour
+        menit_detik = now_wib.strftime("%M:%S")
         waktu_wib = f"{tgl_aktif}T{jam_slot:02d}:{menit_detik}+07:00"
         cur = conn.execute(
             "INSERT INTO tb_laporan_warga (id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor) VALUES (?, ?, ?, ?, ?);",
