@@ -1,0 +1,102 @@
+{
+  "crs": "EPSG:4326",
+  "grid_size": [
+    240,
+    240
+  ],
+  "layers": {
+    "idw": {
+      "id": "idw",
+      "label": "Interpolasi Curah Hujan IDW (16:00 WIB)",
+      "url": "img/raster_idw.png",
+      "bounds": [
+        [
+          -6.985,
+          107.56
+        ],
+        [
+          -6.78,
+          107.81
+        ]
+      ],
+      "min": 0.0,
+      "max": 15.0,
+      "unit": "mm/jam",
+      "metode": "Inverse Distance Weighting (p=2, jarak metrik cos(phi), grid 240x240)",
+      "sumber": "Pipeline Python olah_data.py (10 titik Cekungan Bandung)",
+      "waktu_referensi_wib": "2026-04-15T16:00:00+07:00",
+      "opacity_default": 0.72,
+      "legendStops": [
+        {
+          "value": 0.3,
+          "color": "#93C5FD",
+          "label": "0.3"
+        },
+        {
+          "value": 3.5,
+          "color": "#2563EB",
+          "label": "3.5"
+        },
+        {
+          "value": 8.4,
+          "color": "#5B21B6",
+          "label": "8.4"
+        },
+        {
+          "value": 15.0,
+          "color": "#991B1B",
+          "label": "15.0"
+        }
+      ]
+    },
+    "lst": {
+      "id": "lst",
+      "label": "Estimasi LST Siang (Model Elevasi–UHI · Ref. GEE MOD11A2)",
+      "url": "img/raster_lst.png",
+      "bounds": [
+        [
+          -6.985,
+          107.56
+        ],
+        [
+          -6.78,
+          107.81
+        ]
+      ],
+      "min": 21.0,
+      "max": 35.0,
+      "unit": "°C",
+      "metode": "Model Estimasi Elevasi & Urban Heat Island dari Suhu Siang 13:00 WIB (skala & ROI mengacu GEE MODIS/061/MOD11A2)",
+      "sumber": "Model Python olah_data.py · Referensi skrip GEE gee_lst_bandung.js",
+      "waktu_referensi_wib": "2026-04-15T13:00:00+07:00",
+      "opacity_default": 0.65,
+      "legendStops": [
+        {
+          "value": 21.0,
+          "color": "#313695",
+          "label": "21°C"
+        },
+        {
+          "value": 24.5,
+          "color": "#90C3DD",
+          "label": "24.5°C"
+        },
+        {
+          "value": 28.0,
+          "color": "#FFFEBE",
+          "label": "28°C"
+        },
+        {
+          "value": 31.5,
+          "color": "#F88C51",
+          "label": "31.5°C"
+        },
+        {
+          "value": 35.0,
+          "color": "#A50026",
+          "label": "35°C"
+        }
+      ]
+    }
+  }
+}

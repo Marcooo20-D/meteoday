@@ -1,0 +1,88 @@
+{
+  "kategori_skor": {
+    "ideal_min": 75,
+    "waspada_min": 45
+  },
+  "aktivitas": [
+    {
+      "id_aktivitas": "olahraga",
+      "nama_aktivitas": "Olahraga Luar Ruang (Jogging / Sepeda)",
+      "hujan_ideal_max": 0.0,
+      "hujan_waspada_max": 2.0,
+      "suhu_ideal_min": 18.0,
+      "suhu_ideal_max": 27.0,
+      "suhu_waspada_min": 15.0,
+      "suhu_waspada_max": 31.0,
+      "rh_ideal_max": 85.0,
+      "rh_waspada_max": 92.0,
+      "angin_ideal_min": null,
+      "angin_ideal_max": null,
+      "angin_waspada_max": null,
+      "catatan_bahaya": "Hujan > 2 mm/jam atau suhu > 31 °C. Penalti tambahan apabila kelembapan relatif sangat tinggi (> 85%)."
+    },
+    {
+      "id_aktivitas": "motor",
+      "nama_aktivitas": "Komuter Sepeda Motor",
+      "hujan_ideal_max": 1.0,
+      "hujan_waspada_max": 5.0,
+      "suhu_ideal_min": null,
+      "suhu_ideal_max": null,
+      "suhu_waspada_min": null,
+      "suhu_waspada_max": null,
+      "rh_ideal_max": null,
+      "rh_waspada_max": null,
+      "angin_ideal_min": 0.0,
+      "angin_ideal_max": 6.0,
+      "angin_waspada_max": 10.0,
+      "catatan_bahaya": "Hujan > 5 mm/jam atau angin > 10 m/s. Wajib mengenakan jas hujan dan waspadai angin kencang serta jalan licin."
+    },
+    {
+      "id_aktivitas": "jemur",
+      "nama_aktivitas": "Menjemur Pakaian",
+      "hujan_ideal_max": 0.0,
+      "hujan_waspada_max": 0.5,
+      "suhu_ideal_min": null,
+      "suhu_ideal_max": null,
+      "suhu_waspada_min": null,
+      "suhu_waspada_max": null,
+      "rh_ideal_max": 70.0,
+      "rh_waspada_max": 82.0,
+      "angin_ideal_min": 2.0,
+      "angin_ideal_max": 5.0,
+      "angin_waspada_max": 8.0,
+      "catatan_bahaya": "Hujan > 0,5 mm/jam atau kelembapan > 82%. Prioritas utama pada rendahnya kelembapan dan tiadanya hujan."
+    },
+    {
+      "id_aktivitas": "wisata",
+      "nama_aktivitas": "Wisata dan Nongkrong Outdoor",
+      "hujan_ideal_max": 0.0,
+      "hujan_waspada_max": 2.0,
+      "suhu_ideal_min": 20.0,
+      "suhu_ideal_max": 28.0,
+      "suhu_waspada_min": 17.0,
+      "suhu_waspada_max": 30.0,
+      "rh_ideal_max": null,
+      "rh_waspada_max": null,
+      "angin_ideal_min": 0.0,
+      "angin_ideal_max": 6.0,
+      "angin_waspada_max": 9.0,
+      "catatan_bahaya": "Hujan > 2 mm/jam atau angin > 9 m/s. Relevan untuk kawasan Lembang, Dago Atas, Punclut, dan pusat kota."
+    },
+    {
+      "id_aktivitas": "lapangan",
+      "nama_aktivitas": "Kerja Lapangan / Survei",
+      "hujan_ideal_max": 1.0,
+      "hujan_waspada_max": 5.0,
+      "suhu_ideal_min": null,
+      "suhu_ideal_max": null,
+      "suhu_waspada_min": null,
+      "suhu_waspada_max": null,
+      "rh_ideal_max": null,
+      "rh_waspada_max": null,
+      "angin_ideal_min": 0.0,
+      "angin_ideal_max": 8.0,
+      "angin_waspada_max": 12.0,
+      "catatan_bahaya": "Hujan > 5 mm/jam atau angin > 12 m/s. Disertai kewaspadaan tinggi terhadap potensi sambaran petir dan gangguan instrumen."
+    }
+  ]
+}

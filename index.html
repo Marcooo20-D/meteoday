@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="METEODAY — Portal Informasi Meteorologi untuk Perencanaan Aktivitas Harian di Wilayah Cekungan Bandung (ME3105 FITB ITB 2026).">
+  <title>METEODAY — Portal Informasi Meteorologi Cekungan Bandung</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.2' fill='none' stroke='%230B6EC4' stroke-width='1.8'/%3E%3Cpath d='M2.5 9.5C5 7.2 7.4 7.2 9.5 9.2C11.4 11 13.5 11 15.5 8.8' fill='none' stroke='%230B6EC4' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='13.6' cy='4.6' r='2.1' fill='%23DC2626'/%3E%3C/svg%3E">
+
+  <!-- Tipografi Editorial & Instrumen: Instrument Serif (Heading), General Sans (Body/UI), JetBrains Mono (Data Numerik) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- Pustaka Eksternal Resmi (Hanya Leaflet v1.9.4 & Chart.js v4 via CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+
+  <!-- Stylesheet Eksternal Murni -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Modul Vanilla ES6 METEODAY (Urutan Terkunci sesuai 02-contracts.md) -->
+  <script src="js/logic.js" defer></script>
+  <script src="js/map.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-mode="harian">
+
+  <!-- 1. TOP COMMAND BAR (Sky Blue + Aksen Garis Atas Scarlet Red) -->
+  <header id="topbar" class="topbar">
+    <div class="topbar__brand">
+      <svg class="brand-mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+        <circle cx="10.5" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M3.2 11.4C6 8.8 8.6 8.8 11 11.1C13.1 13.1 15.5 13.1 17.8 10.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M5.2 14.9C7.5 13.4 9.7 13.5 11.8 14.9C13.5 16 15.2 15.9 16.5 14.5" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" opacity="0.85"/>
+        <circle cx="16.4" cy="5.4" r="2.7" fill="#DC2626" stroke="#FFFFFF" stroke-width="1"/>
+      </svg>
+      <span class="brand-wordmark">METEODAY</span>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <span class="topbar__region">Pantauan Cuaca Cekungan Bandung</span>
+      <span id="dataSourceBadge" class="source-badge">Mode Statis · 15 Apr 2026</span>
+    </div>
+
+    <div class="topbar__scrubber" role="group" aria-label="Pengatur jam observasi diurnal">
+      <button id="btnPrevHour" type="button" class="step-btn" title="Mundur 1 jam (-1j)" aria-label="Mundur 1 jam">-1j</button>
+      <label class="sr-only" for="timeSlider">Jam Observasi WIB</label>
+      <input id="timeSlider" type="range" class="time-slider" min="0" max="23" step="1" value="16">
+      <button id="btnNextHour" type="button" class="step-btn" title="Maju 1 jam (+1j)" aria-label="Maju 1 jam">+1j</button>
+      <output id="timeLabel" for="timeSlider" class="time-readout">16:00 WIB · Sore</output>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Mode antarmuka portal">
+      <button id="btnModeHarian" type="button" class="mode-switch__btn is-active" data-mode="harian" aria-pressed="true">Mode Harian</button>
+      <button id="btnModeAnalis" type="button" class="mode-switch__btn" data-mode="analis" aria-pressed="false">Mode Analis</button>
+    </div>
+  </header>
+
+  <!-- 2. ACTIVITY & SPATIAL ACTION BAR -->
+  <nav id="controlStrip" class="control-strip" aria-label="Pemilihan aktivitas harian dan alat spasial">
+    <div class="control-strip__left">
+      <div id="activityTabs" class="activity-tabs" role="tablist" aria-label="Lima aktivitas harian">
+        <button id="tabOlahraga" type="button" role="tab" class="activity-tab is-active" data-activity="olahraga" aria-selected="true">Olahraga</button>
+        <button id="tabMotor" type="button" role="tab" class="activity-tab" data-activity="motor" aria-selected="false">Komuter Motor</button>
+        <button id="tabJemur" type="button" role="tab" class="activity-tab" data-activity="jemur" aria-selected="false">Jemur Pakaian</button>
+        <button id="tabWisata" type="button" role="tab" class="activity-tab" data-activity="wisata" aria-selected="false">Wisata Outdoor</button>
+        <button id="tabLapangan" type="button" role="tab" class="activity-tab" data-activity="lapangan" aria-selected="false">Kerja Lapangan</button>
+      </div>
+
+      <label class="ideal-filter" for="chkHanyaIdeal">
+        <input id="chkHanyaIdeal" type="checkbox">
+        <span>Hanya Ideal &ge; 75</span>
+        <span id="idealCountBadge" class="count-pill">2/10</span>
+      </label>
+    </div>
+
+    <div class="control-strip__right">
+      <button id="btnUkurJarak" type="button" class="action-btn" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2.5 13.5L13.5 2.5M4.5 13.5H2.5V11.5M11.5 2.5H13.5V4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Ukur Jarak Rute</span>
+      </button>
+      <button id="btnResetPeta" type="button" class="action-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M2.5 8A5.5 5.5 0 1 1 4.2 12M2.5 4.5V8H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Reset Peta</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 3. PRIMARY SPLIT WORKSTATION -->
+  <main id="workstation" class="workstation">
+
+    <!-- PANEL KIRI: SPATIAL CANVAS -->
+    <section id="spatialPanel" class="spatial-panel" aria-label="Peta interaktif Cekungan Bandung">
+
+      <!-- Strip Ringkasan Sinoptik Cekungan (Sinkron dengan slider jam aktif) -->
+      <div id="synopticStrip" class="synoptic-strip" aria-label="Ringkasan sinoptik Cekungan Bandung">
+        <span class="synoptic-strip__title">Ringkasan Cekungan</span>
+        <div class="synoptic-strip__items">
+          <span class="synoptic-item">
+            <span class="synoptic-item__label">Suhu</span>
+            <strong id="synopticTempRange" class="mono-val">20.7–26.9 °C</strong>
+          </span>
+          <span class="synoptic-sep" aria-hidden="true"></span>
+          <span class="synoptic-item">
+            <span class="synoptic-item__label">Hujan Maks</span>
+            <strong id="synopticMaxRain" class="mono-val" data-alert="high">Lembang 14.2 mm/j</strong>
+          </span>
+          <span class="synoptic-sep" aria-hidden="true"></span>
+          <span class="synoptic-item">
+            <span class="synoptic-item__label">Stasiun Ideal</span>
+            <strong id="synopticIdealCount" class="mono-val">2/10</strong>
+          </span>
+        </div>
+      </div>
+
+      <div id="map" class="map-canvas" role="application" aria-label="Peta WebGIS Kelayakan Aktivitas Cekungan Bandung"></div>
+
+      <!-- Strip Telemetri Koordinat DD & DMS -->
+      <div id="coordTelemetryBar" class="telemetry-strip">
+        <div class="telemetry-strip__coords">
+          <span class="field-tag">Lokasi</span>
+          <span id="coordSourceLabel" class="telemetry-source">ITB Ganesha</span>
+          <span class="telemetry-divider" aria-hidden="true">|</span>
+          <span class="field-tag">DD</span>
+          <code id="coordDD" class="mono-val">-6.889487, 107.609931</code>
+          <span class="telemetry-divider" aria-hidden="true">|</span>
+          <span class="field-tag">DMS</span>
+          <code id="coordDMS" class="mono-val">6°53'22.15" LS, 107°36'35.75" BT</code>
+        </div>
+        <span class="telemetry-hint">Klik peta untuk konversi koordinat</span>
+      </div>
+
+      <!-- Strip Pengukuran Rute & Risiko Buffer Hujan (Aktif saat mode ukur rute) -->
+      <div id="routePanel" class="route-strip" hidden>
+        <div class="route-strip__metrics">
+          <div class="route-kv">
+            <span class="field-tag">Koridor Rute</span>
+            <strong id="routeEndpoints" class="route-endpoints">Pilih 2 titik lokasi pada peta</strong>
+          </div>
+          <div class="route-kv">
+            <span class="field-tag">Jarak Geodetis</span>
+            <span id="routeDistanceVal" class="mono-val">— km</span>
+          </div>
+          <div class="route-kv">
+            <span class="field-tag">Estimasi Motor</span>
+            <span id="routeMotorVal" class="mono-val">— mnt</span>
+          </div>
+          <div class="route-kv">
+            <span class="field-tag">Risiko Hujan Rute</span>
+            <span id="routeRiskBadge" class="status-tag" data-status="ideal">Siap Ukur</span>
+          </div>
+          <button id="btnHapusRute" type="button" class="step-btn route-clear-btn">Hapus Rute</button>
+        </div>
+        <p id="routeRiskMessage" class="route-strip__msg">Klik marker lokasi asal lalu klik marker lokasi tujuan untuk menghitung jarak sferis Haversine dan mengevaluasi irisan buffer hujan 2 km.</p>
+      </div>
+
+      <!-- Strip Kontrol Raster Ilmiah (Hanya muncul pada Mode Analis) -->
+      <div id="rasterControlPanel" class="raster-strip" hidden>
+        <div class="raster-strip__controls">
+          <span class="field-tag">Layer Raster</span>
+          <div class="raster-LayerGroup" role="group" aria-label="Pemilih layer model raster">
+            <button id="btnRasterIdw" type="button" class="raster-btn is-active" data-raster="idw">IDW Curah Hujan</button>
+            <button id="btnRasterLst" type="button" class="raster-btn" data-raster="lst">Estimasi LST Siang (Model Elevasi–UHI · Ref. GEE MOD11A2)</button>
+            <button id="btnRasterOff" type="button" class="raster-btn" data-raster="none">Matikan</button>
+          </div>
+
+          <div class="raster-opacity">
+            <label class="field-tag" for="opacitySlider">Opasitas</label>
+            <input id="opacitySlider" type="range" class="opacity-slider" min="0" max="100" step="1" value="65">
+            <output id="opacityValue" for="opacitySlider" class="mono-val">65%</output>
+          </div>
+        </div>
+        <div id="rasterLegend" class="raster-legend" aria-label="Skala warna numerik layer raster"></div>
+      </div>
+    </section>
+
+    <!-- PANEL KANAN: STATION TELEMETRY & CHARTS INSPECTOR -->
+    <aside id="inspectorPanel" class="inspector-panel" aria-label="Telemetri stasiun dan grafik cuaca 24 jam">
+
+      <!-- Pita Catatan Filter Ideal (Tampil bila filter aktif & skor stasiun terpilih < 75) -->
+      <div class="filter-mismatch-notice js-filter-mismatch-notice" role="status" aria-live="polite" hidden>
+        Stasiun terpilih sedang tidak memenuhi filter Ideal &ge; 75 (klik marker hijau untuk beralih).
+      </div>
+
+      <!-- Header Stasiun & Skor Utama -->
+      <div id="detailCard" class="station-header">
+        <div class="station-header__identity">
+          <p id="stationZoneElev" class="station-meta">Coblong · Kampus · 768 mdpl</p>
+          <h1 id="stationName" class="station-title">ITB Ganesha</h1>
+        </div>
+        <div class="station-header__score">
+          <span id="stationScore" class="score-readout">39</span>
+          <span id="stationCategoryBadge" class="category-badge" data-status="tidak_disarankan">Tidak Disarankan</span>
+        </div>
+      </div>
+
+      <!-- Strip 4 Parameter Meteorologi (Grid 4 Kolom Hairline 1px) -->
+      <div class="meteo-strip" role="region" aria-label="Parameter cuaca jam aktif">
+        <div class="meteo-cell">
+          <span class="meteo-cell__label">Suhu (°C)</span>
+          <strong id="paramSuhu" class="meteo-cell__val">25.3</strong>
+        </div>
+        <div class="meteo-cell">
+          <span class="meteo-cell__label">Hujan (mm/j)</span>
+          <strong id="paramHujan" class="meteo-cell__val">3.4</strong>
+        </div>
+        <div class="meteo-cell">
+          <span class="meteo-cell__label">RH (%)</span>
+          <strong id="paramRH" class="meteo-cell__val">90.4</strong>
+        </div>
+        <div class="meteo-cell">
+          <span class="meteo-cell__label">Angin (m/s)</span>
+          <strong id="paramAngin" class="meteo-cell__val">5.2 · TL</strong>
+        </div>
+      </div>
+
+      <!-- Blok Rekomendasi Operasional -->
+      <div class="advisory-block">
+        <div class="advisory-block__head">
+          <span class="advisory-block__label">Rekomendasi Aktivitas</span>
+          <span class="best-hour-pill">Jam Terbaik Hari Ini: <strong id="bestHourMeta" class="mono-val">06:00 – 10:00 WIB</strong></span>
+        </div>
+        <p id="operationalRec" class="advisory-block__text">Tunda jogging atau bersepeda di ruang terbuka karena hujan sedang–lebat membuat lintasan licin.</p>
+        <p id="penaltyFactors" class="advisory-block__penalties">Faktor penalti: Curah hujan 3.4 mm/jam (&gt; 2 mm/jam) · Kelembapan 90% (&gt; 85%)</p>
+      </div>
+
+      <!-- Grafik 1: Kombinasi Garis Suhu & Batang Curah Hujan 24 Jam -->
+      <div class="chart-block">
+        <div class="chart-block__head">
+          <h2 class="chart-block__title">Suhu Udara &amp; Curah Hujan 24 Jam</h2>
+          <span class="chart-block__unit">Garis: °C · Batang: mm/jam</span>
+        </div>
+        <div class="chart-wrap chart-wrap--combo">
+          <canvas id="chartKombinasi" aria-label="Grafik kombinasi suhu udara dan curah hujan 24 jam"></canvas>
+        </div>
+      </div>
+
+      <!-- Grafik 2 & 3: Grid 2 Kolom Sejajar (Radar 5 Aktivitas & Donat Proporsi 24 Jam) -->
+      <div class="chart-subgrid">
+        <div class="chart-block chart-block--half">
+          <div class="chart-block__head">
+            <h2 class="chart-block__title">Profil 5 Aktivitas</h2>
+            <span class="chart-block__unit">Skor 0–100</span>
+          </div>
+          <div class="chart-wrap chart-wrap--sub">
+            <canvas id="chartRadar" aria-label="Grafik radar perbandingan skor lima aktivitas harian"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-block chart-block--half">
+          <div class="chart-block__head">
+            <h2 class="chart-block__title">Proporsi 24 Jam</h2>
+            <span class="chart-block__unit">Distribusi kategori</span>
+          </div>
+          <div class="chart-wrap chart-wrap--sub">
+            <canvas id="chartDonat" aria-label="Grafik donat proporsi jam aman dalam 24 jam"></canvas>
+          </div>
+          <p id="donatSummary" class="donat-caption">Memuat distribusi 24 jam...</p>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- 4. MODE ANALIS DRAWER / BAND (Hanya aktif pada Mode Analis) -->
+  <section id="panelAnalis" class="analis-band" hidden aria-label="Panel analitik meteorologi stasiun">
+    <header class="section-bar">
+      <div class="section-bar__title-group">
+        <h2 class="section-heading">Analisis Stasiun 7 Hari — <span id="analisStationTitle">ITB Ganesha</span></h2>
+        <p class="section-subtitle">Rekap mawar angin, sebaran suhu tiap 3 jam, dan pola curah hujan selama 168 jam pengamatan.</p>
+      </div>
+      <div class="section-bar__actions">
+        <label class="inline-control" for="selectHeatmapScope">
+          <span>Cakupan Matriks Hujan</span>
+          <select id="selectHeatmapScope">
+            <option value="lokasi_aktif">Stasiun Aktif Terpilih</option>
+            <option value="rata_cekungan">Rerata Cekungan Bandung (10 Stasiun)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <div class="analis-plots-grid">
+      <figure class="plot-frame">
+        <div class="plot-frame__bar">
+          <span class="plot-frame__title">Mawar Angin (Windrose 8 Sektor)</span>
+          <span class="chart-block__unit">Asal angin · 0° Utara · m/s</span>
+        </div>
+        <img id="imgWindrose" class="plot-frame__img" src="img/analitik/windrose_LOC01.png" width="1152" height="756" decoding="sync" alt="Grafik Windrose arah dan kecepatan angin stasiun aktif">
+        <figcaption id="captionWindrose" class="plot-frame__caption">Frekuensi arah asal dan kelas kecepatan angin permukaan 7 hari pengamatan.</figcaption>
+      </figure>
+
+      <figure class="plot-frame">
+        <div class="plot-frame__bar">
+          <span class="plot-frame__title">Sebaran Suhu Diurnal (Boxplot 3 Jam)</span>
+          <span class="chart-block__unit">Satuan: °C · Garis merah = median</span>
+        </div>
+        <img id="imgBoxplot" class="plot-frame__img" src="img/analitik/boxplot_LOC01.png" width="1152" height="756" decoding="sync" alt="Grafik Boxplot sebaran suhu diurnal 7 hari stasiun aktif">
+        <figcaption id="captionBoxplot" class="plot-frame__caption">Sebaran kuartil dan median suhu udara per blok 3 jam selama 7 hari pengamatan.</figcaption>
+      </figure>
+    </div>
+
+    <div class="heatmap-band">
+      <div class="heatmap-band__head">
+        <div class="heatmap-band__titles">
+          <h3 class="plot-frame__title">Pola Curah Hujan Mingguan (7 Hari &times; 24 Jam)</h3>
+          <span class="chart-block__unit">Rerata intensitas per jam (mm/jam)</span>
+        </div>
+        <div id="heatmapLegend" class="heatmap-legend" aria-label="Legenda intensitas curah hujan heatmap"></div>
+      </div>
+      <div class="heatmap-scroll">
+        <div id="heatmapGrid" class="heatmap-grid" role="grid" aria-label="Matriks curah hujan mingguan jam terhadap hari"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MATRIKS PERBANDINGAN 10 LOKASI -->
+  <section id="bagianTabel" class="ledger-section" aria-label="Matriks perbandingan kesepuluh lokasi Cekungan Bandung">
+    <header class="section-bar">
+      <div class="section-bar__title-group">
+        <h2 class="section-heading">Perbandingan 10 Lokasi</h2>
+        <p class="section-subtitle">Klik baris untuk menyorot lokasi pada peta</p>
+      </div>
+      <div class="section-bar__actions">
+        <label class="inline-control" for="selectSortTabel">
+          <span>Urutkan Baris</span>
+          <select id="selectSortTabel">
+            <option value="skor_desc">Skor Aktivitas (Tertinggi)</option>
+            <option value="hujan_desc">Curah Hujan (Tertinggi)</option>
+            <option value="suhu_asc">Suhu Udara (Terendah)</option>
+            <option value="elevasi_desc">Elevasi (Tertinggi)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <p class="table-scroll-hint" aria-hidden="true">Geser tabel ke kanan untuk melihat seluruh parameter &rarr;</p>
+
+    <div class="table-scroll">
+      <table id="tabelPerbandingan" class="ledger-table">
+        <thead>
+          <tr>
+            <th scope="col" class="col-lokasi">Lokasi Pengamatan</th>
+            <th scope="col" class="num-col col-skor">Skor</th>
+            <th scope="col" class="num-col">Hujan (mm/j)</th>
+            <th scope="col" class="num-col">Suhu (°C)</th>
+            <th scope="col" class="num-col">RH (%)</th>
+            <th scope="col" class="num-col">Angin (m/s)</th>
+            <th scope="col" class="num-col">Elevasi (mdpl)</th>
+            <th scope="col" class="col-kecamatan">Kecamatan</th>
+            <th scope="col" class="col-kategori">Kategori Ruang</th>
+            <th scope="col" class="col-kode">Kode</th>
+            <th scope="col" class="col-status">Status Aktivitas</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyPerbandingan">
+          <tr>
+            <td colspan="11" class="ledger-loading">Memuat matriks observasi 10 lokasi Cekungan Bandung...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. OBSERVASI WARGA & EDUKASI CUACA EKSTREM -->
+  <section id="bagianKomunitas" class="community-section" aria-label="Pelaporan cuaca warga dan protokol keselamatan cuaca ekstrem">
+
+    <!-- Kiri: Form Lapor Cuaca Lokal + Feed 5 Laporan Terbaru -->
+    <div class="community-col">
+      <header class="subsection-head">
+        <h2 class="subsection-title">Laporan Cuaca dari Lapangan</h2>
+        <p class="section-subtitle">Laporkan kondisi cuaca aktual di sekitar titik pengamatan Cekungan Bandung.</p>
+      </header>
+
+      <form id="formLaporan" class="report-form" novalidate>
+        <div class="form-row-2col">
+          <div class="field-group">
+            <label for="inputLokasiLaporan">Titik Lokasi Terdekat</label>
+            <select id="inputLokasiLaporan" name="id_lokasi" required>
+              <option value="LOC01">LOC01 — ITB Ganesha (Coblong)</option>
+              <option value="LOC02">LOC02 — Lapangan Gasibu (Bandung Wetan)</option>
+              <option value="LOC03">LOC03 — Alun-Alun Bandung (Regol)</option>
+              <option value="LOC04">LOC04 — Dago Atas / Tahura (Cimenyan)</option>
+              <option value="LOC05">LOC05 — Lembang (Lembang)</option>
+              <option value="LOC06">LOC06 — Buah Batu (Buahbatu)</option>
+              <option value="LOC07">LOC07 — Ciumbuleuit (Coblong)</option>
+              <option value="LOC08">LOC08 — ITB Jatinangor (Jatinangor)</option>
+              <option value="LOC09">LOC09 — Punclut (Cimenyan)</option>
+              <option value="LOC10">LOC10 — Gedebage (Gedebage)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="inputKondisiLaporan">Kondisi Cuaca Teramati</label>
+            <select id="inputKondisiLaporan" name="kondisi" required>
+              <option value="Cerah">Cerah</option>
+              <option value="Berawan">Berawan</option>
+              <option value="Gerimis">Gerimis</option>
+              <option value="Hujan Lebat">Hujan Lebat</option>
+              <option value="Angin Kencang">Angin Kencang</option>
+              <option value="Genangan">Genangan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inputNamaPelapor">Nama Pelapor</label>
+          <input id="inputNamaPelapor" name="nama_pelapor" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Nama lengkap atau inisial mahasiswa/warga">
+        </div>
+
+        <div class="field-group">
+          <label for="inputCatatanLaporan">Catatan Kondisi Lapangan (5–180 karakter)</label>
+          <textarea id="inputCatatanLaporan" name="catatan" rows="2" required minlength="5" maxlength="180" placeholder="Deskripsikan visibilitas, intensitas hujan, angin, atau genangan permukaan..."></textarea>
+        </div>
+
+        <div class="form-footer-bar">
+          <button id="btnKirimLaporan" type="submit" class="primary-btn">Kirim Laporan Lapangan</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="report-log-wrap">
+        <div class="report-log-head">
+          <h3 class="report-log-heading js-report-log-heading">Laporan Terbaru (5 Observasi)</h3>
+          <div class="report-log-actions">
+            <button type="button" class="step-btn step-btn--compact js-clear-local-reports" hidden>Reset Lokal</button>
+            <span class="chart-block__unit">Tersinkron ke peta</span>
+          </div>
+        </div>
+        <ul id="listLaporan" class="report-log-list"></ul>
+      </div>
+    </div>
+
+    <!-- Kanan: Video Edukasi Cuaca Ekstrem BMKG + 3 Protokol Keselamatan -->
+    <div class="community-col">
+      <header class="subsection-head">
+        <h2 class="subsection-title">Edukasi Mitigasi Hujan Ekstrem &amp; Petir</h2>
+        <p class="section-subtitle">Penjelasan singkat mekanisme petir dan protokol keselamatan dari Stasiun Geofisika BMKG.</p>
+      </header>
+
+      <div class="video-aspect-box">
+        <button type="button" class="video-facade js-play-video-facade" aria-label="Putar video edukasi Proses Terjadinya Petir dari Stasiun Geofisika BMKG">
+          <img
+            class="video-facade__thumb js-video-thumb"
+            src="https://img.youtube.com/vi/9elLa-H4ioE/hqdefault.jpg"
+            alt="Cuplikan video edukasi Proses Terjadinya Petir oleh Stasiun Geofisika BMKG"
+            loading="lazy"
+          >
+          <span class="video-facade__scrim" aria-hidden="true"></span>
+          <span class="video-facade__play" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <polygon points="8,5 20,12 8,19" fill="#FFFFFF"/>
+            </svg>
+          </span>
+          <span class="video-facade__caption">
+            <strong class="video-facade__title">Proses Terjadinya Petir — Stasiun Geofisika BMKG</strong>
+            <span class="video-facade__sub">Klik untuk memutar video edukasi resmi</span>
+          </span>
+        </button>
+        <iframe
+          id="videoEdukasiFrame"
+          data-src="https://www.youtube.com/embed/9elLa-H4ioE?autoplay=1&amp;rel=0"
+          src="about:blank"
+          hidden
+          title="Video Edukasi Proses Terjadinya Petir dan Cuaca Ekstrem BMKG"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-fallback-bar">
+        <span>Sumber: Stasiun Geofisika Sleman — BMKG RI (Proses Terjadinya Petir)</span>
+        <a href="https://www.youtube.com/watch?v=9elLa-H4ioE" target="_blank" rel="noopener noreferrer" class="video-ext-link">Buka di YouTube &rarr;</a>
+      </div>
+
+      <div class="protocol-box">
+        <h3 class="protocol-box__title">Panduan Keselamatan Cuaca Konvektif</h3>
+        <ol class="protocol-list">
+          <li>
+            <strong>Aturan 30 Detik Petir:</strong> Segera berlindung di bangunan tertutup bila jeda kilat–guruh &lt; 30 detik; jauhi lapangan terbuka, punggung bukit (Lembang/Punclut), dan pohon tunggal.
+          </li>
+          <li>
+            <strong>Batas Aman Roda Dua:</strong> Saat hujan &gt; <code>5 mm/jam</code> atau angin &gt; <code>10 m/s</code>, gunakan jas hujan setelan pas badan (bukan ponco) dan waspadai pohon rawan tumbang di koridor Dago–Tamansari–Ciumbuleuit.
+          </li>
+          <li>
+            <strong>Antisipasi Genangan Hilir:</strong> Hujan lebat sore di hulu Bandung Utara memicu limpasan cepat dan potensi genangan permukaan di cekungan selatan (Gedebage dan Buahbatu).
+          </li>
+        </ol>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 7. FOOTER KOLOFON AKADEMIK -->
+  <footer id="siteFooter" class="site-footer">
+    <div class="footer-col">
+      <h2 class="footer-heading">METEODAY — Pantauan Cuaca Cekungan Bandung</h2>
+      <p class="footer-text">Portal informasi meteorologi berbasis WebGIS dan basis data relasional 3NF untuk membantu perencanaan lima aktivitas harian di wilayah Cekungan Bandung.</p>
+      <p class="footer-mono">WGS 84 (EPSG:4326) · 10 Lokasi · 8 Zona Kecamatan</p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Identitas Mata Kuliah</h2>
+      <p class="footer-text"><strong>ME3105 Sistem Informasi Meteorologi</strong><br>Program Studi Meteorologi<br>Fakultas Ilmu dan Teknologi Kebumian (FITB)<br>Institut Teknologi Bandung — 2026</p>
+      <p class="footer-text">Dosen Pengampu: <strong>Mamad Tamamadin, S.Si., M.Si., Ph.D.</strong></p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Tim Penyusun — Kelompok 8</h2>
+      <ul class="team-roster">
+        <li><span>Atiqah Azalia Nibroos</span><code class="mono-val">12824054</code></li>
+        <li><span>Gias Sabik Putra Ellegi</span><code class="mono-val">12824055</code></li>
+        <li><span>Yohanida Azahra Rahmadewi</span><code class="mono-val">12824056</code></li>
+        <li><span>Desi Natalia Sagala</span><code class="mono-val">12824057</code></li>
+        <li><span>Ghazazka Razki Gunawan</span><code class="mono-val">12824058</code></li>
+        <li><span>Muhammad Asyrofi</span><code class="mono-val">12824059</code></li>
+        <li><span>Abiel Diva Ayu Nurani</span><code class="mono-val">12824064</code></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

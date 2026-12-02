@@ -1,0 +1,122 @@
+[
+  {
+    "id_lokasi": "LOC01",
+    "id_zona": "Z01",
+    "nama_kecamatan": "Coblong",
+    "nama_lokasi": "ITB Ganesha",
+    "kategori": "Kampus",
+    "lat_dd": -6.889487,
+    "lon_dd": 107.609931,
+    "elevasi_m": 768,
+    "img_windrose": "img/analitik/windrose_LOC01.png",
+    "img_boxplot": "img/analitik/boxplot_LOC01.png"
+  },
+  {
+    "id_lokasi": "LOC02",
+    "id_zona": "Z02",
+    "nama_kecamatan": "Bandung Wetan",
+    "nama_lokasi": "Lapangan Gasibu",
+    "kategori": "Olahraga",
+    "lat_dd": -6.90032,
+    "lon_dd": 107.61874,
+    "elevasi_m": 735,
+    "img_windrose": "img/analitik/windrose_LOC02.png",
+    "img_boxplot": "img/analitik/boxplot_LOC02.png"
+  },
+  {
+    "id_lokasi": "LOC03",
+    "id_zona": "Z03",
+    "nama_kecamatan": "Regol",
+    "nama_lokasi": "Alun-Alun Bandung",
+    "kategori": "Pusat Kota",
+    "lat_dd": -6.92185,
+    "lon_dd": 107.60708,
+    "elevasi_m": 705,
+    "img_windrose": "img/analitik/windrose_LOC03.png",
+    "img_boxplot": "img/analitik/boxplot_LOC03.png"
+  },
+  {
+    "id_lokasi": "LOC04",
+    "id_zona": "Z04",
+    "nama_kecamatan": "Cimenyan",
+    "nama_lokasi": "Dago Atas / Tahura",
+    "kategori": "Wisata Alam",
+    "lat_dd": -6.8565,
+    "lon_dd": 107.6326,
+    "elevasi_m": 1050,
+    "img_windrose": "img/analitik/windrose_LOC04.png",
+    "img_boxplot": "img/analitik/boxplot_LOC04.png"
+  },
+  {
+    "id_lokasi": "LOC05",
+    "id_zona": "Z05",
+    "nama_kecamatan": "Lembang",
+    "nama_lokasi": "Lembang",
+    "kategori": "Dataran Tinggi",
+    "lat_dd": -6.8115,
+    "lon_dd": 107.6175,
+    "elevasi_m": 1312,
+    "img_windrose": "img/analitik/windrose_LOC05.png",
+    "img_boxplot": "img/analitik/boxplot_LOC05.png"
+  },
+  {
+    "id_lokasi": "LOC06",
+    "id_zona": "Z06",
+    "nama_kecamatan": "Buahbatu",
+    "nama_lokasi": "Buah Batu",
+    "kategori": "Permukiman",
+    "lat_dd": -6.9488,
+    "lon_dd": 107.6382,
+    "elevasi_m": 682,
+    "img_windrose": "img/analitik/windrose_LOC06.png",
+    "img_boxplot": "img/analitik/boxplot_LOC06.png"
+  },
+  {
+    "id_lokasi": "LOC07",
+    "id_zona": "Z01",
+    "nama_kecamatan": "Coblong",
+    "nama_lokasi": "Ciumbuleuit",
+    "kategori": "Perbukitan",
+    "lat_dd": -6.8742,
+    "lon_dd": 107.6048,
+    "elevasi_m": 860,
+    "img_windrose": "img/analitik/windrose_LOC07.png",
+    "img_boxplot": "img/analitik/boxplot_LOC07.png"
+  },
+  {
+    "id_lokasi": "LOC08",
+    "id_zona": "Z07",
+    "nama_kecamatan": "Jatinangor",
+    "nama_lokasi": "ITB Jatinangor",
+    "kategori": "Kampus",
+    "lat_dd": -6.931767,
+    "lon_dd": 107.768816,
+    "elevasi_m": 775,
+    "img_windrose": "img/analitik/windrose_LOC08.png",
+    "img_boxplot": "img/analitik/boxplot_LOC08.png"
+  },
+  {
+    "id_lokasi": "LOC09",
+    "id_zona": "Z04",
+    "nama_kecamatan": "Cimenyan",
+    "nama_lokasi": "Punclut",
+    "kategori": "Wisata Alam",
+    "lat_dd": -6.8428,
+    "lon_dd": 107.6224,
+    "elevasi_m": 1120,
+    "img_windrose": "img/analitik/windrose_LOC09.png",
+    "img_boxplot": "img/analitik/boxplot_LOC09.png"
+  },
+  {
+    "id_lokasi": "LOC10",
+    "id_zona": "Z08",
+    "nama_kecamatan": "Gedebage",
+    "nama_lokasi": "Gedebage",
+    "kategori": "Dataran Rendah",
+    "lat_dd": -6.9435,
+    "lon_dd": 107.702,
+    "elevasi_m": 668,
+    "img_windrose": "img/analitik/windrose_LOC10.png",
+    "img_boxplot": "img/analitik/boxplot_LOC10.png"
+  }
+]

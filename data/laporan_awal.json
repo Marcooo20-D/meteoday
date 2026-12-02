@@ -1,0 +1,47 @@
+[
+  {
+    "id_laporan": 3,
+    "id_lokasi": "LOC04",
+    "nama_pelapor": "Raka P.",
+    "kondisi": "Angin Kencang",
+    "catatan": "Jalur Dago Atas arah Tahura hujan deras sama angin kencang, ada ranting patah di pinggir jalan.",
+    "waktu_lapor": "2026-04-15T15:55:00+07:00",
+    "sumber": "seed"
+  },
+  {
+    "id_laporan": 2,
+    "id_lokasi": "LOC05",
+    "nama_pelapor": "Siti Nurhaliza",
+    "kondisi": "Hujan Lebat",
+    "catatan": "Sekitar Alun-Alun Lembang hujan deras banget, berkabut tipis, jarak pandang pendek.",
+    "waktu_lapor": "2026-04-15T15:52:00+07:00",
+    "sumber": "seed"
+  },
+  {
+    "id_laporan": 5,
+    "id_lokasi": "LOC10",
+    "nama_pelapor": "Dedi K.",
+    "kondisi": "Genangan",
+    "catatan": "Di sini belum hujan tapi mulai ada genangan tipis pinggir Jl. Soekarno-Hatta, kayaknya limpasan dari utara.",
+    "waktu_lapor": "2026-04-15T15:45:00+07:00",
+    "sumber": "seed"
+  },
+  {
+    "id_laporan": 1,
+    "id_lokasi": "LOC01",
+    "nama_pelapor": "Nabila R.",
+    "kondisi": "Gerimis",
+    "catatan": "Gerbang depan ITB sama sekitaran Labtek udah mulai gerimis merata, aspal agak licin.",
+    "waktu_lapor": "2026-04-15T15:40:00+07:00",
+    "sumber": "seed"
+  },
+  {
+    "id_laporan": 4,
+    "id_lokasi": "LOC02",
+    "nama_pelapor": "Arif Rahman",
+    "kondisi": "Berawan",
+    "catatan": "Sisi utara Gasibu awannya udah gelap banget, angin mulai dingin, kayaknya bentar lagi turun hujan.",
+    "waktu_lapor": "2026-04-15T15:30:00+07:00",
+    "sumber": "seed"
+  }
+]
