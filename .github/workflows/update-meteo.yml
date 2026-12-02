@@ -1,0 +1,77 @@
+name: Update METEODAY Weather Data
+
+on:
+  schedule:
+    # Jalankan 4x sehari (WIB = UTC+7): 06:00, 12:00, 18:00, dan 00:00 WIB
+    - cron: '0 23,5,11,17 * * *'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Sumber data cuaca (openmeteo = data riil 7 hari, calibrated = skenario demo ME3105)'
+        required: true
+        default: 'openmeteo'
+        type: choice
+        options:
+          - openmeteo
+          - calibrated
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-meteo-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --no-cache-dir pandas numpy matplotlib
+
+      - name: Ingest weather data into SQLite 3NF
+        env:
+          DATA_SOURCE: ${{ inputs.source || 'openmeteo' }}
+        run: |
+          python python_pipeline/ingest_data.py --source="$DATA_SOURCE"
+
+      - name: Run spatial QC, rasters, JSON exports, and 20 Matplotlib plots
+        run: |
+          python python_pipeline/olah_data.py
+
+      - name: Commit and push updated data & visuals
+        id: commit_step
+        env:
+          DATA_SOURCE: ${{ inputs.source || 'openmeteo' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ img/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Tidak ada perubahan data/gambar untuk di-commit."
+          else
+            TIMESTAMP_WIB=$(TZ='Asia/Jakarta' date '+%Y-%m-%d %H:%M WIB')
+            git commit -m "chore(data): auto-update cuaca METEODAY (${DATA_SOURCE}, ${TIMESTAMP_WIB})"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger GitHub Pages rebuild
+        if: steps.commit_step.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
