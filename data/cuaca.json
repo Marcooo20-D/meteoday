@@ -2,13 +2,13 @@
   "meta": {
     "sumber_data": "openmeteo",
     "tanggal_aktif": "2026-12-06",
-    "jam_referensi_wib": 5,
+    "jam_referensi_wib": 10,
     "zona_waktu": "Asia/Jakarta (WIB, UTC+7)",
     "crs": "EPSG:4326",
     "jumlah_lokasi": 10,
     "jumlah_jam": 24,
     "jumlah_baris_db": 1680,
-    "diperbarui_wib": "2026-12-06T05:55:08+07:00"
+    "diperbarui_wib": "2026-12-06T10:40:18+07:00"
   },
   "observasi": [
     {
@@ -30,11 +30,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 20.7,
-      "rh_pct": 90.0,
+      "suhu_c": 21.7,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.59,
-      "arah_angin_deg": 49,
+      "kec_angin_ms": 1.52,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -43,11 +43,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 20.5,
-      "rh_pct": 88.0,
+      "suhu_c": 21.0,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.7,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.59,
+      "arah_angin_deg": 49,
       "indeks_uv": 0.0
     },
     {
@@ -56,10 +56,10 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 20.2,
-      "rh_pct": 87.0,
+      "suhu_c": 20.4,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.5,
+      "kec_angin_ms": 1.75,
       "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
@@ -69,11 +69,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 88.0,
+      "suhu_c": 19.7,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.27,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 50,
       "indeks_uv": 0.0
     },
     {
@@ -82,11 +82,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 85.0,
+      "suhu_c": 19.3,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 47,
       "indeks_uv": 0.0
     },
     {
@@ -95,11 +95,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.7,
-      "rh_pct": 82.0,
+      "suhu_c": 19.5,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.42,
+      "arah_angin_deg": 51,
       "indeks_uv": 0.1
     },
     {
@@ -108,11 +108,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.1,
-      "rh_pct": 71.0,
+      "suhu_c": 21.9,
+      "rh_pct": 68.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 102,
+      "kec_angin_ms": 0.9,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -121,7 +121,7 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.6,
+      "suhu_c": 24.4,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.81,
@@ -134,11 +134,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 26.5,
+      "suhu_c": 26.4,
       "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.28,
-      "arah_angin_deg": 149,
+      "kec_angin_ms": 1.19,
+      "arah_angin_deg": 152,
       "indeks_uv": 5.4
     },
     {
@@ -147,12 +147,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 51.0,
+      "suhu_c": 28.1,
+      "rh_pct": 53.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 160,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.94,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 156,
@@ -160,12 +160,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 29.6,
-      "rh_pct": 48.0,
+      "suhu_c": 29.7,
+      "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.4,
-      "arah_angin_deg": 168,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 2.19,
+      "arah_angin_deg": 169,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 157,
@@ -174,11 +174,11 @@
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
       "suhu_c": 30.6,
-      "rh_pct": 46.0,
+      "rh_pct": 45.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.01,
+      "kec_angin_ms": 2.16,
       "arah_angin_deg": 184,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 158,
@@ -187,11 +187,11 @@
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
       "suhu_c": 30.7,
-      "rh_pct": 45.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 2.04,
-      "arah_angin_deg": 205,
-      "indeks_uv": 8.8
+      "rh_pct": 44.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.08,
+      "arah_angin_deg": 210,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 159,
@@ -199,12 +199,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 30.7,
-      "rh_pct": 46.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.65,
-      "arah_angin_deg": 215,
-      "indeks_uv": 7.7
+      "suhu_c": 30.8,
+      "rh_pct": 45.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.7,
+      "arah_angin_deg": 220,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 160,
@@ -212,12 +212,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 30.2,
-      "rh_pct": 48.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 220,
-      "indeks_uv": 5.5
+      "suhu_c": 30.0,
+      "rh_pct": 49.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 2.38,
+      "arah_angin_deg": 229,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 161,
@@ -225,12 +225,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 29.5,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 2.66,
-      "arah_angin_deg": 229,
-      "indeks_uv": 1.4
+      "suhu_c": 28.7,
+      "rh_pct": 56.0,
+      "hujan_mm": 1.3,
+      "kec_angin_ms": 2.32,
+      "arah_angin_deg": 237,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 162,
@@ -238,12 +238,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 28.1,
-      "rh_pct": 59.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 1.88,
-      "arah_angin_deg": 228,
-      "indeks_uv": 0.5
+      "suhu_c": 27.9,
+      "rh_pct": 62.0,
+      "hujan_mm": 1.1,
+      "kec_angin_ms": 1.29,
+      "arah_angin_deg": 216,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 163,
@@ -251,11 +251,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 26.4,
-      "rh_pct": 69.0,
+      "suhu_c": 25.9,
+      "rh_pct": 74.0,
       "hujan_mm": 0.5,
-      "kec_angin_ms": 1.63,
-      "arah_angin_deg": 191,
+      "kec_angin_ms": 0.91,
+      "arah_angin_deg": 171,
       "indeks_uv": 0.2
     },
     {
@@ -264,11 +264,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 25.5,
-      "rh_pct": 73.0,
+      "suhu_c": 25.3,
+      "rh_pct": 75.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 133,
+      "kec_angin_ms": 0.86,
+      "arah_angin_deg": 126,
       "indeks_uv": 0.0
     },
     {
@@ -277,11 +277,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 25.3,
-      "rh_pct": 76.0,
+      "suhu_c": 24.6,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 117,
+      "kec_angin_ms": 0.52,
+      "arah_angin_deg": 107,
       "indeks_uv": 0.0
     },
     {
@@ -290,11 +290,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 78.0,
+      "suhu_c": 24.2,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.36,
-      "arah_angin_deg": 106,
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 72,
       "indeks_uv": 0.0
     },
     {
@@ -303,11 +303,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 24.1,
-      "rh_pct": 81.0,
+      "suhu_c": 23.7,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 0.71,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.0
     },
     {
@@ -316,11 +316,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 23.2,
-      "rh_pct": 85.0,
+      "suhu_c": 23.0,
+      "rh_pct": 87.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 0.61,
+      "arah_angin_deg": 35,
       "indeks_uv": 0.0
     },
     {
@@ -342,11 +342,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 20.7,
-      "rh_pct": 90.0,
+      "suhu_c": 21.7,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.59,
-      "arah_angin_deg": 49,
+      "kec_angin_ms": 1.52,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -355,11 +355,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 20.5,
-      "rh_pct": 88.0,
+      "suhu_c": 21.0,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.7,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.59,
+      "arah_angin_deg": 49,
       "indeks_uv": 0.0
     },
     {
@@ -368,10 +368,10 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 20.2,
-      "rh_pct": 87.0,
+      "suhu_c": 20.4,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.5,
+      "kec_angin_ms": 1.75,
       "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
@@ -381,11 +381,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 88.0,
+      "suhu_c": 19.7,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.27,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 50,
       "indeks_uv": 0.0
     },
     {
@@ -394,11 +394,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 85.0,
+      "suhu_c": 19.3,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 47,
       "indeks_uv": 0.0
     },
     {
@@ -407,11 +407,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.7,
-      "rh_pct": 82.0,
+      "suhu_c": 19.5,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.42,
+      "arah_angin_deg": 51,
       "indeks_uv": 0.1
     },
     {
@@ -420,11 +420,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.1,
-      "rh_pct": 71.0,
+      "suhu_c": 21.9,
+      "rh_pct": 68.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 102,
+      "kec_angin_ms": 0.9,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -433,7 +433,7 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.6,
+      "suhu_c": 24.4,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.81,
@@ -446,11 +446,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 26.5,
+      "suhu_c": 26.4,
       "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.28,
-      "arah_angin_deg": 149,
+      "kec_angin_ms": 1.19,
+      "arah_angin_deg": 152,
       "indeks_uv": 5.4
     },
     {
@@ -459,12 +459,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 51.0,
+      "suhu_c": 28.1,
+      "rh_pct": 53.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 160,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.94,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 324,
@@ -472,12 +472,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 29.6,
-      "rh_pct": 48.0,
+      "suhu_c": 29.7,
+      "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.4,
-      "arah_angin_deg": 168,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 2.19,
+      "arah_angin_deg": 169,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 325,
@@ -486,11 +486,11 @@
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
       "suhu_c": 30.6,
-      "rh_pct": 46.0,
+      "rh_pct": 45.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.01,
+      "kec_angin_ms": 2.16,
       "arah_angin_deg": 184,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 326,
@@ -499,11 +499,11 @@
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
       "suhu_c": 30.7,
-      "rh_pct": 45.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 2.04,
-      "arah_angin_deg": 205,
-      "indeks_uv": 8.8
+      "rh_pct": 44.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.08,
+      "arah_angin_deg": 210,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 327,
@@ -511,12 +511,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 30.7,
-      "rh_pct": 46.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.65,
-      "arah_angin_deg": 215,
-      "indeks_uv": 7.7
+      "suhu_c": 30.8,
+      "rh_pct": 45.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.7,
+      "arah_angin_deg": 220,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 328,
@@ -524,12 +524,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 30.2,
-      "rh_pct": 48.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 220,
-      "indeks_uv": 5.5
+      "suhu_c": 30.0,
+      "rh_pct": 49.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 2.38,
+      "arah_angin_deg": 229,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 329,
@@ -537,12 +537,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 29.5,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 2.66,
-      "arah_angin_deg": 229,
-      "indeks_uv": 1.4
+      "suhu_c": 28.7,
+      "rh_pct": 56.0,
+      "hujan_mm": 1.3,
+      "kec_angin_ms": 2.32,
+      "arah_angin_deg": 237,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 330,
@@ -550,12 +550,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 28.1,
-      "rh_pct": 59.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 1.88,
-      "arah_angin_deg": 228,
-      "indeks_uv": 0.5
+      "suhu_c": 27.9,
+      "rh_pct": 62.0,
+      "hujan_mm": 1.1,
+      "kec_angin_ms": 1.29,
+      "arah_angin_deg": 216,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 331,
@@ -563,11 +563,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 26.4,
-      "rh_pct": 69.0,
+      "suhu_c": 25.9,
+      "rh_pct": 74.0,
       "hujan_mm": 0.5,
-      "kec_angin_ms": 1.63,
-      "arah_angin_deg": 191,
+      "kec_angin_ms": 0.91,
+      "arah_angin_deg": 171,
       "indeks_uv": 0.2
     },
     {
@@ -576,11 +576,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 25.5,
-      "rh_pct": 73.0,
+      "suhu_c": 25.3,
+      "rh_pct": 75.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 133,
+      "kec_angin_ms": 0.86,
+      "arah_angin_deg": 126,
       "indeks_uv": 0.0
     },
     {
@@ -589,11 +589,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 25.3,
-      "rh_pct": 76.0,
+      "suhu_c": 24.6,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 117,
+      "kec_angin_ms": 0.52,
+      "arah_angin_deg": 107,
       "indeks_uv": 0.0
     },
     {
@@ -602,11 +602,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 78.0,
+      "suhu_c": 24.2,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.36,
-      "arah_angin_deg": 106,
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 72,
       "indeks_uv": 0.0
     },
     {
@@ -615,11 +615,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 24.1,
-      "rh_pct": 81.0,
+      "suhu_c": 23.7,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 0.71,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.0
     },
     {
@@ -628,11 +628,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 23.2,
-      "rh_pct": 85.0,
+      "suhu_c": 23.0,
+      "rh_pct": 87.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 0.61,
+      "arah_angin_deg": 35,
       "indeks_uv": 0.0
     },
     {
@@ -654,11 +654,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 20.7,
-      "rh_pct": 90.0,
+      "suhu_c": 21.7,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.59,
-      "arah_angin_deg": 49,
+      "kec_angin_ms": 1.52,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -667,11 +667,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 20.5,
-      "rh_pct": 88.0,
+      "suhu_c": 21.0,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.7,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.59,
+      "arah_angin_deg": 49,
       "indeks_uv": 0.0
     },
     {
@@ -680,10 +680,10 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 20.2,
-      "rh_pct": 87.0,
+      "suhu_c": 20.4,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.5,
+      "kec_angin_ms": 1.75,
       "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
@@ -693,11 +693,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 88.0,
+      "suhu_c": 19.7,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.27,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 50,
       "indeks_uv": 0.0
     },
     {
@@ -706,11 +706,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 85.0,
+      "suhu_c": 19.3,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 47,
       "indeks_uv": 0.0
     },
     {
@@ -719,11 +719,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.7,
-      "rh_pct": 82.0,
+      "suhu_c": 19.5,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.42,
+      "arah_angin_deg": 51,
       "indeks_uv": 0.1
     },
     {
@@ -732,11 +732,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.1,
-      "rh_pct": 71.0,
+      "suhu_c": 21.9,
+      "rh_pct": 68.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 102,
+      "kec_angin_ms": 0.9,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -745,7 +745,7 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.6,
+      "suhu_c": 24.4,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.81,
@@ -758,11 +758,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 26.5,
+      "suhu_c": 26.4,
       "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.28,
-      "arah_angin_deg": 149,
+      "kec_angin_ms": 1.19,
+      "arah_angin_deg": 152,
       "indeks_uv": 5.4
     },
     {
@@ -771,11 +771,11 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 51.0,
+      "suhu_c": 28.1,
+      "rh_pct": 53.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 160,
+      "kec_angin_ms": 1.94,
+      "arah_angin_deg": 162,
       "indeks_uv": 7.5
     },
     {
@@ -784,11 +784,11 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 29.6,
-      "rh_pct": 48.0,
+      "suhu_c": 29.7,
+      "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.4,
-      "arah_angin_deg": 168,
+      "kec_angin_ms": 2.19,
+      "arah_angin_deg": 169,
       "indeks_uv": 8.8
     },
     {
@@ -798,11 +798,11 @@
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
       "suhu_c": 30.6,
-      "rh_pct": 46.0,
+      "rh_pct": 45.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.01,
+      "kec_angin_ms": 2.16,
       "arah_angin_deg": 184,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 494,
@@ -811,10 +811,10 @@
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
       "suhu_c": 30.7,
-      "rh_pct": 45.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 2.04,
-      "arah_angin_deg": 205,
+      "rh_pct": 44.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.08,
+      "arah_angin_deg": 210,
       "indeks_uv": 8.8
     },
     {
@@ -823,12 +823,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 30.7,
-      "rh_pct": 46.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.65,
-      "arah_angin_deg": 215,
-      "indeks_uv": 7.8
+      "suhu_c": 30.8,
+      "rh_pct": 45.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.7,
+      "arah_angin_deg": 220,
+      "indeks_uv": 7.5
     },
     {
       "id_obs": 496,
@@ -836,12 +836,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 30.2,
-      "rh_pct": 48.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 220,
-      "indeks_uv": 6.0
+      "suhu_c": 30.0,
+      "rh_pct": 49.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 2.38,
+      "arah_angin_deg": 229,
+      "indeks_uv": 5.7
     },
     {
       "id_obs": 497,
@@ -849,12 +849,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 29.5,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 2.66,
-      "arah_angin_deg": 229,
-      "indeks_uv": 3.2
+      "suhu_c": 28.7,
+      "rh_pct": 56.0,
+      "hujan_mm": 1.3,
+      "kec_angin_ms": 2.32,
+      "arah_angin_deg": 237,
+      "indeks_uv": 3.5
     },
     {
       "id_obs": 498,
@@ -862,12 +862,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 28.1,
-      "rh_pct": 59.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 1.88,
-      "arah_angin_deg": 228,
-      "indeks_uv": 0.4
+      "suhu_c": 27.9,
+      "rh_pct": 62.0,
+      "hujan_mm": 1.1,
+      "kec_angin_ms": 1.29,
+      "arah_angin_deg": 216,
+      "indeks_uv": 0.7
     },
     {
       "id_obs": 499,
@@ -875,12 +875,12 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 26.4,
-      "rh_pct": 69.0,
+      "suhu_c": 25.9,
+      "rh_pct": 74.0,
       "hujan_mm": 0.5,
-      "kec_angin_ms": 1.63,
-      "arah_angin_deg": 191,
-      "indeks_uv": 0.2
+      "kec_angin_ms": 0.91,
+      "arah_angin_deg": 171,
+      "indeks_uv": 0.1
     },
     {
       "id_obs": 500,
@@ -888,11 +888,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 25.5,
-      "rh_pct": 73.0,
+      "suhu_c": 25.3,
+      "rh_pct": 75.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 133,
+      "kec_angin_ms": 0.86,
+      "arah_angin_deg": 126,
       "indeks_uv": 0.0
     },
     {
@@ -901,11 +901,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 25.3,
-      "rh_pct": 76.0,
+      "suhu_c": 24.6,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 117,
+      "kec_angin_ms": 0.52,
+      "arah_angin_deg": 107,
       "indeks_uv": 0.0
     },
     {
@@ -914,11 +914,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 78.0,
+      "suhu_c": 24.2,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.36,
-      "arah_angin_deg": 106,
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 72,
       "indeks_uv": 0.0
     },
     {
@@ -927,11 +927,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 24.1,
-      "rh_pct": 81.0,
+      "suhu_c": 23.7,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 0.71,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.0
     },
     {
@@ -940,11 +940,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 23.2,
-      "rh_pct": 85.0,
+      "suhu_c": 23.0,
+      "rh_pct": 87.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 0.61,
+      "arah_angin_deg": 35,
       "indeks_uv": 0.0
     },
     {
@@ -966,11 +966,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 19.0,
-      "rh_pct": 94.0,
+      "suhu_c": 20.0,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 28,
+      "kec_angin_ms": 1.34,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -979,11 +979,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 18.8,
-      "rh_pct": 89.0,
+      "suhu_c": 19.2,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.78,
+      "arah_angin_deg": 40,
       "indeks_uv": 0.0
     },
     {
@@ -993,10 +993,10 @@
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
       "suhu_c": 18.6,
-      "rh_pct": 86.0,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1006,10 +1006,10 @@
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
       "suhu_c": 18.5,
-      "rh_pct": 86.0,
+      "rh_pct": 78.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.94,
-      "arah_angin_deg": 32,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1018,11 +1018,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 18.6,
-      "rh_pct": 83.0,
+      "suhu_c": 18.7,
+      "rh_pct": 73.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.97,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1031,11 +1031,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 78.0,
+      "suhu_c": 19.5,
+      "rh_pct": 72.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 1.13,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.1
     },
     {
@@ -1044,11 +1044,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 21.8,
+      "suhu_c": 21.7,
       "rh_pct": 70.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.06,
-      "arah_angin_deg": 82,
+      "kec_angin_ms": 1.1,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -1057,11 +1057,11 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 23.9,
+      "suhu_c": 23.8,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.87,
-      "arah_angin_deg": 114,
+      "kec_angin_ms": 0.85,
+      "arah_angin_deg": 111,
       "indeks_uv": 3.1
     },
     {
@@ -1070,11 +1070,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 25.5,
-      "rh_pct": 59.0,
+      "suhu_c": 25.4,
+      "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.0,
-      "arah_angin_deg": 127,
+      "kec_angin_ms": 0.88,
+      "arah_angin_deg": 133,
       "indeks_uv": 5.4
     },
     {
@@ -1083,12 +1083,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 27.1,
+      "suhu_c": 26.9,
       "rh_pct": 55.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 151,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.11,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 660,
@@ -1096,12 +1096,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 28.1,
-      "rh_pct": 52.0,
+      "suhu_c": 28.3,
+      "rh_pct": 51.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 178,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 174,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 661,
@@ -1109,12 +1109,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 28.5,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.3,
+      "suhu_c": 28.3,
+      "rh_pct": 50.0,
+      "hujan_mm": 0.0,
       "kec_angin_ms": 0.96,
       "arah_angin_deg": 208,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 662,
@@ -1122,12 +1122,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 28.2,
-      "rh_pct": 53.0,
-      "hujan_mm": 0.7,
-      "kec_angin_ms": 1.38,
-      "arah_angin_deg": 226,
-      "indeks_uv": 8.8
+      "suhu_c": 27.9,
+      "rh_pct": 55.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 230,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 663,
@@ -1135,12 +1135,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 0.61,
-      "arah_angin_deg": 235,
-      "indeks_uv": 7.7
+      "suhu_c": 28.2,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.7,
+      "kec_angin_ms": 1.46,
+      "arah_angin_deg": 239,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 664,
@@ -1148,12 +1148,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 52.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.05,
-      "arah_angin_deg": 239,
-      "indeks_uv": 5.5
+      "suhu_c": 27.8,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.5,
+      "kec_angin_ms": 1.01,
+      "arah_angin_deg": 243,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 665,
@@ -1161,12 +1161,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 27.1,
-      "rh_pct": 58.0,
+      "suhu_c": 26.5,
+      "rh_pct": 60.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.35,
-      "arah_angin_deg": 248,
-      "indeks_uv": 1.4
+      "kec_angin_ms": 0.81,
+      "arah_angin_deg": 281,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 666,
@@ -1174,12 +1174,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 25.8,
+      "suhu_c": 25.6,
       "rh_pct": 65.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 0.81,
-      "arah_angin_deg": 240,
-      "indeks_uv": 0.5
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 0.43,
+      "arah_angin_deg": 201,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 667,
@@ -1187,11 +1187,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 23.7,
+      "suhu_c": 23.5,
       "rh_pct": 83.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 0.68,
-      "arah_angin_deg": 197,
+      "kec_angin_ms": 0.4,
+      "arah_angin_deg": 180,
       "indeks_uv": 0.2
     },
     {
@@ -1202,9 +1202,9 @@
       "waktu_wib": "2026-12-06T19:00:00+07:00",
       "suhu_c": 22.6,
       "rh_pct": 90.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 0.7,
-      "arah_angin_deg": 111,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 0.94,
+      "arah_angin_deg": 115,
       "indeks_uv": 0.0
     },
     {
@@ -1213,11 +1213,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 22.6,
-      "rh_pct": 89.0,
+      "suhu_c": 21.8,
+      "rh_pct": 94.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.6,
-      "arah_angin_deg": 90,
+      "kec_angin_ms": 0.5,
+      "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
     {
@@ -1226,11 +1226,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 22.0,
-      "rh_pct": 91.0,
+      "suhu_c": 21.7,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.05,
-      "arah_angin_deg": 0,
+      "kec_angin_ms": 0.64,
+      "arah_angin_deg": 39,
       "indeks_uv": 0.0
     },
     {
@@ -1239,11 +1239,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 21.4,
+      "suhu_c": 21.2,
       "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.25,
-      "arah_angin_deg": 349,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -1253,10 +1253,10 @@
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
       "suhu_c": 20.9,
-      "rh_pct": 95.0,
+      "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 6,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -1279,10 +1279,10 @@
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
       "suhu_c": 17.1,
-      "rh_pct": 94.0,
+      "rh_pct": 92.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.2,
-      "arah_angin_deg": 270,
+      "kec_angin_ms": 1.06,
+      "arah_angin_deg": 139,
       "indeks_uv": 0.0
     },
     {
@@ -1291,11 +1291,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 17.5,
-      "rh_pct": 87.0,
+      "suhu_c": 16.9,
+      "rh_pct": 90.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.32,
-      "arah_angin_deg": 342,
+      "kec_angin_ms": 0.21,
+      "arah_angin_deg": 284,
       "indeks_uv": 0.0
     },
     {
@@ -1304,11 +1304,11 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 17.4,
-      "rh_pct": 87.0,
+      "suhu_c": 16.7,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.84,
-      "arah_angin_deg": 343,
+      "kec_angin_ms": 0.32,
+      "arah_angin_deg": 288,
       "indeks_uv": 0.0
     },
     {
@@ -1317,11 +1317,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 17.7,
-      "rh_pct": 87.0,
+      "suhu_c": 17.1,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 348,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 319,
       "indeks_uv": 0.0
     },
     {
@@ -1330,11 +1330,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 18.2,
-      "rh_pct": 81.0,
+      "suhu_c": 17.8,
+      "rh_pct": 73.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.86,
-      "arah_angin_deg": 353,
+      "kec_angin_ms": 0.57,
+      "arah_angin_deg": 345,
       "indeks_uv": 0.0
     },
     {
@@ -1343,11 +1343,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 71.0,
+      "suhu_c": 18.9,
+      "rh_pct": 72.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 1.0,
-      "arah_angin_deg": 6,
+      "arah_angin_deg": 0,
       "indeks_uv": 0.1
     },
     {
@@ -1356,11 +1356,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 21.3,
-      "rh_pct": 72.0,
+      "suhu_c": 20.7,
+      "rh_pct": 73.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.36,
-      "arah_angin_deg": 28,
+      "kec_angin_ms": 1.37,
+      "arah_angin_deg": 24,
       "indeks_uv": 1.1
     },
     {
@@ -1369,11 +1369,11 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 22.3,
-      "rh_pct": 64.0,
+      "suhu_c": 22.6,
+      "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.61,
-      "arah_angin_deg": 64,
+      "kec_angin_ms": 1.4,
+      "arah_angin_deg": 55,
       "indeks_uv": 3.1
     },
     {
@@ -1383,10 +1383,10 @@
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
       "suhu_c": 23.3,
-      "rh_pct": 62.0,
+      "rh_pct": 60.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.01,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 1.75,
+      "arah_angin_deg": 59,
       "indeks_uv": 5.4
     },
     {
@@ -1395,12 +1395,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 24.5,
-      "rh_pct": 58.0,
+      "suhu_c": 24.2,
+      "rh_pct": 59.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.96,
-      "arah_angin_deg": 58,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.86,
+      "arah_angin_deg": 54,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 828,
@@ -1411,9 +1411,9 @@
       "suhu_c": 25.0,
       "rh_pct": 57.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.07,
-      "arah_angin_deg": 58,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.98,
+      "arah_angin_deg": 56,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 829,
@@ -1421,12 +1421,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 24.6,
-      "rh_pct": 62.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 1.9,
-      "arah_angin_deg": 55,
-      "indeks_uv": 9.4
+      "suhu_c": 25.0,
+      "rh_pct": 58.0,
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 2.02,
+      "arah_angin_deg": 57,
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 830,
@@ -1434,12 +1434,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 24.6,
-      "rh_pct": 62.0,
+      "suhu_c": 25.4,
+      "rh_pct": 58.0,
       "hujan_mm": 0.6,
-      "kec_angin_ms": 1.59,
-      "arah_angin_deg": 44,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 45,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 831,
@@ -1447,12 +1447,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 25.0,
-      "rh_pct": 61.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 1.73,
-      "arah_angin_deg": 46,
-      "indeks_uv": 7.7
+      "suhu_c": 24.4,
+      "rh_pct": 64.0,
+      "hujan_mm": 0.6,
+      "kec_angin_ms": 1.77,
+      "arah_angin_deg": 47,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 832,
@@ -1460,12 +1460,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 23.8,
+      "suhu_c": 24.1,
       "rh_pct": 68.0,
-      "hujan_mm": 0.4,
-      "kec_angin_ms": 2.05,
-      "arah_angin_deg": 34,
-      "indeks_uv": 5.5
+      "hujan_mm": 0.7,
+      "kec_angin_ms": 2.1,
+      "arah_angin_deg": 38,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 833,
@@ -1473,12 +1473,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 22.9,
-      "rh_pct": 78.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 1.52,
-      "arah_angin_deg": 49,
-      "indeks_uv": 1.4
+      "suhu_c": 22.2,
+      "rh_pct": 79.0,
+      "hujan_mm": 0.4,
+      "kec_angin_ms": 1.81,
+      "arah_angin_deg": 42,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 834,
@@ -1486,12 +1486,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 21.8,
-      "rh_pct": 83.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.07,
-      "arah_angin_deg": 53,
-      "indeks_uv": 0.5
+      "suhu_c": 21.3,
+      "rh_pct": 85.0,
+      "hujan_mm": 0.1,
+      "kec_angin_ms": 1.2,
+      "arah_angin_deg": 45,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 835,
@@ -1499,11 +1499,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 20.4,
-      "rh_pct": 93.0,
+      "suhu_c": 19.8,
+      "rh_pct": 95.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 53,
+      "kec_angin_ms": 1.29,
+      "arah_angin_deg": 54,
       "indeks_uv": 0.2
     },
     {
@@ -1512,10 +1512,10 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 100.0,
+      "suhu_c": 19.5,
+      "rh_pct": 98.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.3,
+      "kec_angin_ms": 1.15,
       "arah_angin_deg": 92,
       "indeks_uv": 0.0
     },
@@ -1525,11 +1525,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 19.5,
-      "rh_pct": 97.0,
+      "suhu_c": 19.0,
+      "rh_pct": 99.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.33,
-      "arah_angin_deg": 77,
+      "kec_angin_ms": 0.62,
+      "arah_angin_deg": 76,
       "indeks_uv": 0.0
     },
     {
@@ -1538,11 +1538,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 19.1,
+      "suhu_c": 18.9,
       "rh_pct": 98.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.11,
-      "arah_angin_deg": 63,
+      "arah_angin_deg": 27,
       "indeks_uv": 0.0
     },
     {
@@ -1552,10 +1552,10 @@
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
       "suhu_c": 18.6,
-      "rh_pct": 100.0,
+      "rh_pct": 98.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.16,
-      "arah_angin_deg": 288,
+      "kec_angin_ms": 0.05,
+      "arah_angin_deg": 270,
       "indeks_uv": 0.0
     },
     {
@@ -1564,11 +1564,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 18.3,
-      "rh_pct": 99.0,
+      "suhu_c": 18.5,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.11,
-      "arah_angin_deg": 333,
+      "kec_angin_ms": 0.18,
+      "arah_angin_deg": 326,
       "indeks_uv": 0.0
     },
     {
@@ -1590,11 +1590,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 20.7,
-      "rh_pct": 90.0,
+      "suhu_c": 21.7,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.59,
-      "arah_angin_deg": 49,
+      "kec_angin_ms": 1.52,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -1603,11 +1603,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 20.5,
-      "rh_pct": 88.0,
+      "suhu_c": 21.0,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.7,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.59,
+      "arah_angin_deg": 49,
       "indeks_uv": 0.0
     },
     {
@@ -1616,10 +1616,10 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 20.2,
-      "rh_pct": 87.0,
+      "suhu_c": 20.4,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.5,
+      "kec_angin_ms": 1.75,
       "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
@@ -1629,11 +1629,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 88.0,
+      "suhu_c": 19.7,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.27,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 50,
       "indeks_uv": 0.0
     },
     {
@@ -1642,11 +1642,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 85.0,
+      "suhu_c": 19.3,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 47,
       "indeks_uv": 0.0
     },
     {
@@ -1655,11 +1655,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.7,
-      "rh_pct": 82.0,
+      "suhu_c": 19.5,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 1.42,
+      "arah_angin_deg": 51,
       "indeks_uv": 0.1
     },
     {
@@ -1668,11 +1668,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.1,
-      "rh_pct": 71.0,
+      "suhu_c": 21.9,
+      "rh_pct": 68.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 102,
+      "kec_angin_ms": 0.9,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -1681,7 +1681,7 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.6,
+      "suhu_c": 24.4,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.81,
@@ -1694,11 +1694,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 26.5,
+      "suhu_c": 26.4,
       "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.28,
-      "arah_angin_deg": 149,
+      "kec_angin_ms": 1.19,
+      "arah_angin_deg": 152,
       "indeks_uv": 5.5
     },
     {
@@ -1707,12 +1707,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 28.3,
-      "rh_pct": 51.0,
+      "suhu_c": 28.1,
+      "rh_pct": 53.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 160,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.94,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 996,
@@ -1720,12 +1720,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 29.6,
-      "rh_pct": 48.0,
+      "suhu_c": 29.7,
+      "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.4,
-      "arah_angin_deg": 168,
-      "indeks_uv": 8.9
+      "kec_angin_ms": 2.19,
+      "arah_angin_deg": 169,
+      "indeks_uv": 8.5
     },
     {
       "id_obs": 997,
@@ -1734,11 +1734,11 @@
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
       "suhu_c": 30.6,
-      "rh_pct": 46.0,
+      "rh_pct": 45.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 2.01,
+      "kec_angin_ms": 2.16,
       "arah_angin_deg": 184,
-      "indeks_uv": 9.2
+      "indeks_uv": 8.9
     },
     {
       "id_obs": 998,
@@ -1747,11 +1747,11 @@
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
       "suhu_c": 30.7,
-      "rh_pct": 45.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 2.04,
-      "arah_angin_deg": 205,
-      "indeks_uv": 9.0
+      "rh_pct": 44.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.08,
+      "arah_angin_deg": 210,
+      "indeks_uv": 8.4
     },
     {
       "id_obs": 999,
@@ -1759,12 +1759,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 30.7,
-      "rh_pct": 46.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.65,
-      "arah_angin_deg": 215,
-      "indeks_uv": 8.1
+      "suhu_c": 30.8,
+      "rh_pct": 45.0,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 2.7,
+      "arah_angin_deg": 220,
+      "indeks_uv": 7.3
     },
     {
       "id_obs": 1000,
@@ -1772,12 +1772,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 30.2,
-      "rh_pct": 48.0,
-      "hujan_mm": 0.5,
-      "kec_angin_ms": 2.02,
-      "arah_angin_deg": 220,
-      "indeks_uv": 5.8
+      "suhu_c": 30.0,
+      "rh_pct": 49.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 2.38,
+      "arah_angin_deg": 229,
+      "indeks_uv": 5.3
     },
     {
       "id_obs": 1001,
@@ -1785,12 +1785,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 29.5,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 2.66,
-      "arah_angin_deg": 229,
-      "indeks_uv": 1.6
+      "suhu_c": 28.7,
+      "rh_pct": 56.0,
+      "hujan_mm": 1.3,
+      "kec_angin_ms": 2.32,
+      "arah_angin_deg": 237,
+      "indeks_uv": 2.9
     },
     {
       "id_obs": 1002,
@@ -1798,12 +1798,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 28.1,
-      "rh_pct": 59.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 1.88,
-      "arah_angin_deg": 228,
-      "indeks_uv": 0.5
+      "suhu_c": 27.9,
+      "rh_pct": 62.0,
+      "hujan_mm": 1.1,
+      "kec_angin_ms": 1.29,
+      "arah_angin_deg": 216,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 1003,
@@ -1811,12 +1811,12 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 26.4,
-      "rh_pct": 69.0,
+      "suhu_c": 25.9,
+      "rh_pct": 74.0,
       "hujan_mm": 0.5,
-      "kec_angin_ms": 1.63,
-      "arah_angin_deg": 191,
-      "indeks_uv": 0.2
+      "kec_angin_ms": 0.91,
+      "arah_angin_deg": 171,
+      "indeks_uv": 0.1
     },
     {
       "id_obs": 1004,
@@ -1824,11 +1824,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 25.5,
-      "rh_pct": 73.0,
+      "suhu_c": 25.3,
+      "rh_pct": 75.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 133,
+      "kec_angin_ms": 0.86,
+      "arah_angin_deg": 126,
       "indeks_uv": 0.0
     },
     {
@@ -1837,11 +1837,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 25.3,
-      "rh_pct": 76.0,
+      "suhu_c": 24.6,
+      "rh_pct": 80.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 117,
+      "kec_angin_ms": 0.52,
+      "arah_angin_deg": 107,
       "indeks_uv": 0.0
     },
     {
@@ -1850,11 +1850,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 78.0,
+      "suhu_c": 24.2,
+      "rh_pct": 82.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.36,
-      "arah_angin_deg": 106,
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 72,
       "indeks_uv": 0.0
     },
     {
@@ -1863,11 +1863,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 24.1,
-      "rh_pct": 81.0,
+      "suhu_c": 23.7,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 0.71,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.0
     },
     {
@@ -1876,11 +1876,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 23.2,
-      "rh_pct": 85.0,
+      "suhu_c": 23.0,
+      "rh_pct": 87.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 0.61,
+      "arah_angin_deg": 35,
       "indeks_uv": 0.0
     },
     {
@@ -1902,11 +1902,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 94.0,
+      "suhu_c": 20.6,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 28,
+      "kec_angin_ms": 1.34,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -1915,11 +1915,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 89.0,
+      "suhu_c": 19.8,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.78,
+      "arah_angin_deg": 40,
       "indeks_uv": 0.0
     },
     {
@@ -1929,10 +1929,10 @@
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
       "suhu_c": 19.2,
-      "rh_pct": 86.0,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1942,10 +1942,10 @@
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
       "suhu_c": 19.1,
-      "rh_pct": 86.0,
+      "rh_pct": 78.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.94,
-      "arah_angin_deg": 32,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1954,11 +1954,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 19.2,
-      "rh_pct": 83.0,
+      "suhu_c": 19.3,
+      "rh_pct": 73.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.97,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -1967,11 +1967,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 20.2,
-      "rh_pct": 78.0,
+      "suhu_c": 20.1,
+      "rh_pct": 72.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 1.13,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.1
     },
     {
@@ -1980,11 +1980,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.4,
+      "suhu_c": 22.3,
       "rh_pct": 70.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.06,
-      "arah_angin_deg": 82,
+      "kec_angin_ms": 1.1,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -1993,11 +1993,11 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.5,
+      "suhu_c": 24.4,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.87,
-      "arah_angin_deg": 114,
+      "kec_angin_ms": 0.85,
+      "arah_angin_deg": 111,
       "indeks_uv": 3.1
     },
     {
@@ -2006,11 +2006,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 26.1,
-      "rh_pct": 59.0,
+      "suhu_c": 26.0,
+      "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.0,
-      "arah_angin_deg": 127,
+      "kec_angin_ms": 0.88,
+      "arah_angin_deg": 133,
       "indeks_uv": 5.4
     },
     {
@@ -2019,12 +2019,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 27.7,
+      "suhu_c": 27.5,
       "rh_pct": 55.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 151,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.11,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 1164,
@@ -2032,12 +2032,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 28.7,
-      "rh_pct": 52.0,
+      "suhu_c": 28.9,
+      "rh_pct": 51.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 178,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 174,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 1165,
@@ -2045,12 +2045,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 29.1,
+      "suhu_c": 28.9,
       "rh_pct": 51.0,
-      "hujan_mm": 0.3,
+      "hujan_mm": 0.0,
       "kec_angin_ms": 0.96,
       "arah_angin_deg": 208,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 1166,
@@ -2058,12 +2058,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 28.8,
-      "rh_pct": 53.0,
-      "hujan_mm": 0.7,
-      "kec_angin_ms": 1.38,
-      "arah_angin_deg": 226,
-      "indeks_uv": 8.8
+      "suhu_c": 28.5,
+      "rh_pct": 55.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 230,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 1167,
@@ -2071,12 +2071,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 28.9,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 0.61,
-      "arah_angin_deg": 235,
-      "indeks_uv": 7.7
+      "suhu_c": 28.8,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.7,
+      "kec_angin_ms": 1.46,
+      "arah_angin_deg": 239,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 1168,
@@ -2084,12 +2084,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 28.9,
-      "rh_pct": 52.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.05,
-      "arah_angin_deg": 239,
-      "indeks_uv": 5.5
+      "suhu_c": 28.4,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.5,
+      "kec_angin_ms": 1.01,
+      "arah_angin_deg": 243,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 1169,
@@ -2097,12 +2097,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 27.7,
-      "rh_pct": 58.0,
+      "suhu_c": 27.1,
+      "rh_pct": 60.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.35,
-      "arah_angin_deg": 248,
-      "indeks_uv": 1.4
+      "kec_angin_ms": 0.81,
+      "arah_angin_deg": 281,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 1170,
@@ -2110,12 +2110,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 26.4,
+      "suhu_c": 26.2,
       "rh_pct": 65.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 0.81,
-      "arah_angin_deg": 240,
-      "indeks_uv": 0.5
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 0.43,
+      "arah_angin_deg": 201,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 1171,
@@ -2123,11 +2123,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 24.3,
+      "suhu_c": 24.1,
       "rh_pct": 83.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 0.68,
-      "arah_angin_deg": 197,
+      "kec_angin_ms": 0.4,
+      "arah_angin_deg": 180,
       "indeks_uv": 0.2
     },
     {
@@ -2138,9 +2138,9 @@
       "waktu_wib": "2026-12-06T19:00:00+07:00",
       "suhu_c": 23.2,
       "rh_pct": 90.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 0.7,
-      "arah_angin_deg": 111,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 0.94,
+      "arah_angin_deg": 115,
       "indeks_uv": 0.0
     },
     {
@@ -2149,11 +2149,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 23.2,
-      "rh_pct": 89.0,
+      "suhu_c": 22.4,
+      "rh_pct": 94.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.6,
-      "arah_angin_deg": 90,
+      "kec_angin_ms": 0.5,
+      "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
     {
@@ -2162,11 +2162,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 22.6,
-      "rh_pct": 92.0,
+      "suhu_c": 22.3,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.05,
-      "arah_angin_deg": 0,
+      "kec_angin_ms": 0.64,
+      "arah_angin_deg": 39,
       "indeks_uv": 0.0
     },
     {
@@ -2175,11 +2175,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 22.0,
+      "suhu_c": 21.8,
       "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.25,
-      "arah_angin_deg": 349,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -2189,10 +2189,10 @@
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
       "suhu_c": 21.5,
-      "rh_pct": 95.0,
+      "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 6,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -2214,11 +2214,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 19.7,
+      "suhu_c": 19.9,
       "rh_pct": 99.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 76,
+      "kec_angin_ms": 1.21,
+      "arah_angin_deg": 97,
       "indeks_uv": 0.0
     },
     {
@@ -2227,11 +2227,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 19.4,
-      "rh_pct": 100.0,
+      "suhu_c": 19.2,
+      "rh_pct": 99.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.05,
-      "arah_angin_deg": 65,
+      "kec_angin_ms": 1.06,
+      "arah_angin_deg": 71,
       "indeks_uv": 0.0
     },
     {
@@ -2240,11 +2240,11 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 18.6,
+      "suhu_c": 18.4,
       "rh_pct": 100.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.06,
-      "arah_angin_deg": 71,
+      "kec_angin_ms": 1.4,
+      "arah_angin_deg": 55,
       "indeks_uv": 0.0
     },
     {
@@ -2253,11 +2253,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 18.1,
+      "suhu_c": 17.6,
       "rh_pct": 100.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.37,
-      "arah_angin_deg": 57,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.0
     },
     {
@@ -2266,11 +2266,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 17.5,
-      "rh_pct": 98.0,
+      "suhu_c": 16.9,
+      "rh_pct": 100.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 51,
+      "kec_angin_ms": 1.43,
+      "arah_angin_deg": 36,
       "indeks_uv": 0.0
     },
     {
@@ -2279,11 +2279,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 18.0,
-      "rh_pct": 94.0,
+      "suhu_c": 17.4,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 50,
+      "kec_angin_ms": 1.6,
+      "arah_angin_deg": 32,
       "indeks_uv": 0.1
     },
     {
@@ -2292,11 +2292,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 21.2,
-      "rh_pct": 84.0,
+      "suhu_c": 21.0,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.93,
-      "arah_angin_deg": 74,
+      "kec_angin_ms": 0.99,
+      "arah_angin_deg": 60,
       "indeks_uv": 1.1
     },
     {
@@ -2308,8 +2308,8 @@
       "suhu_c": 24.2,
       "rh_pct": 71.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.86,
-      "arah_angin_deg": 126,
+      "kec_angin_ms": 1.01,
+      "arah_angin_deg": 117,
       "indeks_uv": 3.1
     },
     {
@@ -2321,9 +2321,9 @@
       "suhu_c": 26.7,
       "rh_pct": 57.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.28,
-      "arah_angin_deg": 121,
-      "indeks_uv": 5.5
+      "kec_angin_ms": 1.46,
+      "arah_angin_deg": 112,
+      "indeks_uv": 5.4
     },
     {
       "id_obs": 1331,
@@ -2331,12 +2331,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 28.4,
-      "rh_pct": 52.0,
+      "suhu_c": 28.3,
+      "rh_pct": 51.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.65,
-      "arah_angin_deg": 104,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.86,
+      "arah_angin_deg": 96,
+      "indeks_uv": 7.2
     },
     {
       "id_obs": 1332,
@@ -2344,12 +2344,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 29.7,
+      "suhu_c": 29.4,
       "rh_pct": 49.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.72,
-      "arah_angin_deg": 82,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.76,
+      "arah_angin_deg": 75,
+      "indeks_uv": 8.3
     },
     {
       "id_obs": 1333,
@@ -2357,12 +2357,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 30.5,
+      "suhu_c": 30.3,
       "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.77,
-      "arah_angin_deg": 61,
-      "indeks_uv": 9.2
+      "kec_angin_ms": 1.75,
+      "arah_angin_deg": 59,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 1334,
@@ -2370,12 +2370,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 30.6,
-      "rh_pct": 47.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 1.69,
-      "arah_angin_deg": 71,
-      "indeks_uv": 9.1
+      "suhu_c": 30.8,
+      "rh_pct": 46.0,
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 1.75,
+      "arah_angin_deg": 66,
+      "indeks_uv": 8.0
     },
     {
       "id_obs": 1335,
@@ -2383,12 +2383,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 30.1,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.4,
-      "kec_angin_ms": 1.98,
-      "arah_angin_deg": 47,
-      "indeks_uv": 8.0
+      "suhu_c": 30.3,
+      "rh_pct": 49.0,
+      "hujan_mm": 0.3,
+      "kec_angin_ms": 2.04,
+      "arah_angin_deg": 59,
+      "indeks_uv": 6.9
     },
     {
       "id_obs": 1336,
@@ -2396,12 +2396,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 29.7,
-      "rh_pct": 52.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.88,
-      "arah_angin_deg": 61,
-      "indeks_uv": 4.8
+      "suhu_c": 30.1,
+      "rh_pct": 51.0,
+      "hujan_mm": 0.1,
+      "kec_angin_ms": 1.81,
+      "arah_angin_deg": 51,
+      "indeks_uv": 5.3
     },
     {
       "id_obs": 1337,
@@ -2409,12 +2409,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 28.2,
-      "rh_pct": 61.0,
-      "hujan_mm": 0.4,
-      "kec_angin_ms": 2.78,
-      "arah_angin_deg": 60,
-      "indeks_uv": 1.9
+      "suhu_c": 28.4,
+      "rh_pct": 58.0,
+      "hujan_mm": 0.3,
+      "kec_angin_ms": 2.43,
+      "arah_angin_deg": 53,
+      "indeks_uv": 3.3
     },
     {
       "id_obs": 1338,
@@ -2422,12 +2422,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 26.5,
-      "rh_pct": 72.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 2.08,
-      "arah_angin_deg": 63,
-      "indeks_uv": 0.9
+      "suhu_c": 26.1,
+      "rh_pct": 73.0,
+      "hujan_mm": 0.7,
+      "kec_angin_ms": 2.56,
+      "arah_angin_deg": 69,
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 1339,
@@ -2435,12 +2435,12 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 80.0,
+      "suhu_c": 23.9,
+      "rh_pct": 83.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.27,
-      "arah_angin_deg": 64,
-      "indeks_uv": 0.2
+      "kec_angin_ms": 2.5,
+      "arah_angin_deg": 70,
+      "indeks_uv": 0.3
     },
     {
       "id_obs": 1340,
@@ -2448,11 +2448,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 23.3,
-      "rh_pct": 87.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 1.49,
-      "arah_angin_deg": 48,
+      "suhu_c": 23.0,
+      "rh_pct": 89.0,
+      "hujan_mm": 0.1,
+      "kec_angin_ms": 1.38,
+      "arah_angin_deg": 49,
       "indeks_uv": 0.0
     },
     {
@@ -2461,11 +2461,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 22.8,
-      "rh_pct": 90.0,
+      "suhu_c": 22.3,
+      "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.13,
-      "arah_angin_deg": 45,
+      "kec_angin_ms": 0.93,
+      "arah_angin_deg": 36,
       "indeks_uv": 0.0
     },
     {
@@ -2474,11 +2474,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 22.3,
-      "rh_pct": 92.0,
+      "suhu_c": 22.0,
+      "rh_pct": 94.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.03,
-      "arah_angin_deg": 43,
+      "kec_angin_ms": 0.86,
+      "arah_angin_deg": 36,
       "indeks_uv": 0.0
     },
     {
@@ -2487,11 +2487,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 21.8,
+      "suhu_c": 21.7,
       "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.85,
-      "arah_angin_deg": 40,
+      "kec_angin_ms": 0.72,
+      "arah_angin_deg": 25,
       "indeks_uv": 0.0
     },
     {
@@ -2500,11 +2500,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 21.5,
+      "suhu_c": 21.4,
       "rh_pct": 92.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.99,
-      "arah_angin_deg": 41,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 52,
       "indeks_uv": 0.0
     },
     {
@@ -2526,11 +2526,11 @@
       "tanggal": "2026-12-06",
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
-      "suhu_c": 18.3,
-      "rh_pct": 94.0,
+      "suhu_c": 19.3,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 28,
+      "kec_angin_ms": 1.34,
+      "arah_angin_deg": 63,
       "indeks_uv": 0.0
     },
     {
@@ -2539,11 +2539,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 18.0,
-      "rh_pct": 89.0,
+      "suhu_c": 18.5,
+      "rh_pct": 85.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.78,
+      "arah_angin_deg": 40,
       "indeks_uv": 0.0
     },
     {
@@ -2553,10 +2553,10 @@
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
       "suhu_c": 17.9,
-      "rh_pct": 86.0,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.04,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -2565,11 +2565,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 17.7,
-      "rh_pct": 86.0,
+      "suhu_c": 17.8,
+      "rh_pct": 77.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.94,
-      "arah_angin_deg": 32,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -2579,10 +2579,10 @@
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
       "suhu_c": 17.9,
-      "rh_pct": 83.0,
+      "rh_pct": 73.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.97,
-      "arah_angin_deg": 35,
+      "kec_angin_ms": 0.89,
+      "arah_angin_deg": 38,
       "indeks_uv": 0.0
     },
     {
@@ -2591,11 +2591,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 18.9,
-      "rh_pct": 78.0,
+      "suhu_c": 18.7,
+      "rh_pct": 72.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.96,
-      "arah_angin_deg": 39,
+      "kec_angin_ms": 1.13,
+      "arah_angin_deg": 45,
       "indeks_uv": 0.1
     },
     {
@@ -2604,11 +2604,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 21.1,
-      "rh_pct": 69.0,
+      "suhu_c": 20.9,
+      "rh_pct": 70.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.06,
-      "arah_angin_deg": 82,
+      "kec_angin_ms": 1.1,
+      "arah_angin_deg": 90,
       "indeks_uv": 1.1
     },
     {
@@ -2620,8 +2620,8 @@
       "suhu_c": 23.1,
       "rh_pct": 61.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.87,
-      "arah_angin_deg": 114,
+      "kec_angin_ms": 0.85,
+      "arah_angin_deg": 111,
       "indeks_uv": 3.1
     },
     {
@@ -2631,10 +2631,10 @@
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
       "suhu_c": 24.7,
-      "rh_pct": 59.0,
+      "rh_pct": 58.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.0,
-      "arah_angin_deg": 127,
+      "kec_angin_ms": 0.88,
+      "arah_angin_deg": 133,
       "indeks_uv": 5.4
     },
     {
@@ -2643,12 +2643,12 @@
       "tanggal": "2026-12-06",
       "jam": 10,
       "waktu_wib": "2026-12-06T10:00:00+07:00",
-      "suhu_c": 26.4,
+      "suhu_c": 26.2,
       "rh_pct": 55.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 151,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.11,
+      "arah_angin_deg": 162,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 1500,
@@ -2656,12 +2656,12 @@
       "tanggal": "2026-12-06",
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
-      "suhu_c": 27.4,
+      "suhu_c": 27.5,
       "rh_pct": 51.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.25,
-      "arah_angin_deg": 178,
-      "indeks_uv": 8.8
+      "kec_angin_ms": 1.0,
+      "arah_angin_deg": 174,
+      "indeks_uv": 8.7
     },
     {
       "id_obs": 1501,
@@ -2669,12 +2669,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 27.7,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.3,
+      "suhu_c": 27.6,
+      "rh_pct": 50.0,
+      "hujan_mm": 0.0,
       "kec_angin_ms": 0.96,
       "arah_angin_deg": 208,
-      "indeks_uv": 9.4
+      "indeks_uv": 9.1
     },
     {
       "id_obs": 1502,
@@ -2682,12 +2682,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 27.5,
-      "rh_pct": 53.0,
-      "hujan_mm": 0.7,
-      "kec_angin_ms": 1.38,
-      "arah_angin_deg": 226,
-      "indeks_uv": 8.8
+      "suhu_c": 27.2,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.8,
+      "kec_angin_ms": 1.31,
+      "arah_angin_deg": 230,
+      "indeks_uv": 9.0
     },
     {
       "id_obs": 1503,
@@ -2695,12 +2695,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 27.6,
-      "rh_pct": 51.0,
-      "hujan_mm": 0.8,
-      "kec_angin_ms": 0.61,
-      "arah_angin_deg": 235,
-      "indeks_uv": 7.7
+      "suhu_c": 27.4,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.7,
+      "kec_angin_ms": 1.46,
+      "arah_angin_deg": 239,
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 1504,
@@ -2708,12 +2708,12 @@
       "tanggal": "2026-12-06",
       "jam": 15,
       "waktu_wib": "2026-12-06T15:00:00+07:00",
-      "suhu_c": 27.5,
-      "rh_pct": 52.0,
-      "hujan_mm": 0.3,
-      "kec_angin_ms": 1.05,
-      "arah_angin_deg": 239,
-      "indeks_uv": 5.5
+      "suhu_c": 27.1,
+      "rh_pct": 54.0,
+      "hujan_mm": 0.5,
+      "kec_angin_ms": 1.01,
+      "arah_angin_deg": 243,
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 1505,
@@ -2721,12 +2721,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 26.3,
-      "rh_pct": 58.0,
+      "suhu_c": 25.8,
+      "rh_pct": 59.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 1.35,
-      "arah_angin_deg": 248,
-      "indeks_uv": 1.4
+      "kec_angin_ms": 0.81,
+      "arah_angin_deg": 281,
+      "indeks_uv": 2.6
     },
     {
       "id_obs": 1506,
@@ -2734,12 +2734,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 25.1,
+      "suhu_c": 24.9,
       "rh_pct": 65.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 0.81,
-      "arah_angin_deg": 240,
-      "indeks_uv": 0.5
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 0.43,
+      "arah_angin_deg": 201,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 1507,
@@ -2747,11 +2747,11 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 23.0,
+      "suhu_c": 22.7,
       "rh_pct": 83.0,
       "hujan_mm": 0.1,
-      "kec_angin_ms": 0.68,
-      "arah_angin_deg": 197,
+      "kec_angin_ms": 0.4,
+      "arah_angin_deg": 180,
       "indeks_uv": 0.2
     },
     {
@@ -2760,11 +2760,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 21.8,
+      "suhu_c": 21.9,
       "rh_pct": 90.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 0.7,
-      "arah_angin_deg": 111,
+      "hujan_mm": 0.2,
+      "kec_angin_ms": 0.94,
+      "arah_angin_deg": 115,
       "indeks_uv": 0.0
     },
     {
@@ -2773,11 +2773,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 21.8,
-      "rh_pct": 89.0,
+      "suhu_c": 21.1,
+      "rh_pct": 94.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.6,
-      "arah_angin_deg": 90,
+      "kec_angin_ms": 0.5,
+      "arah_angin_deg": 53,
       "indeks_uv": 0.0
     },
     {
@@ -2786,11 +2786,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 21.2,
-      "rh_pct": 91.0,
+      "suhu_c": 21.0,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.05,
-      "arah_angin_deg": 0,
+      "kec_angin_ms": 0.64,
+      "arah_angin_deg": 39,
       "indeks_uv": 0.0
     },
     {
@@ -2799,11 +2799,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 20.6,
+      "suhu_c": 20.5,
       "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.25,
-      "arah_angin_deg": 349,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -2813,10 +2813,10 @@
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
       "suhu_c": 20.1,
-      "rh_pct": 95.0,
+      "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.45,
-      "arah_angin_deg": 6,
+      "kec_angin_ms": 0.46,
+      "arah_angin_deg": 13,
       "indeks_uv": 0.0
     },
     {
@@ -2839,10 +2839,10 @@
       "jam": 1,
       "waktu_wib": "2026-12-06T01:00:00+07:00",
       "suhu_c": 20.2,
-      "rh_pct": 91.0,
+      "rh_pct": 92.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.24,
-      "arah_angin_deg": 104,
+      "kec_angin_ms": 0.97,
+      "arah_angin_deg": 111,
       "indeks_uv": 0.0
     },
     {
@@ -2851,11 +2851,11 @@
       "tanggal": "2026-12-06",
       "jam": 2,
       "waktu_wib": "2026-12-06T02:00:00+07:00",
-      "suhu_c": 19.6,
-      "rh_pct": 92.0,
+      "suhu_c": 19.5,
+      "rh_pct": 96.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.35,
-      "arah_angin_deg": 94,
+      "kec_angin_ms": 1.6,
+      "arah_angin_deg": 92,
       "indeks_uv": 0.0
     },
     {
@@ -2864,11 +2864,11 @@
       "tanggal": "2026-12-06",
       "jam": 3,
       "waktu_wib": "2026-12-06T03:00:00+07:00",
-      "suhu_c": 19.3,
-      "rh_pct": 94.0,
+      "suhu_c": 18.9,
+      "rh_pct": 98.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.43,
-      "arah_angin_deg": 102,
+      "kec_angin_ms": 1.76,
+      "arah_angin_deg": 95,
       "indeks_uv": 0.0
     },
     {
@@ -2877,11 +2877,11 @@
       "tanggal": "2026-12-06",
       "jam": 4,
       "waktu_wib": "2026-12-06T04:00:00+07:00",
-      "suhu_c": 18.8,
-      "rh_pct": 95.0,
+      "suhu_c": 18.4,
+      "rh_pct": 99.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.22,
-      "arah_angin_deg": 99,
+      "kec_angin_ms": 1.45,
+      "arah_angin_deg": 92,
       "indeks_uv": 0.0
     },
     {
@@ -2890,11 +2890,11 @@
       "tanggal": "2026-12-06",
       "jam": 5,
       "waktu_wib": "2026-12-06T05:00:00+07:00",
-      "suhu_c": 18.4,
-      "rh_pct": 95.0,
+      "suhu_c": 17.9,
+      "rh_pct": 99.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.21,
-      "arah_angin_deg": 97,
+      "kec_angin_ms": 1.32,
+      "arah_angin_deg": 99,
       "indeks_uv": 0.0
     },
     {
@@ -2903,11 +2903,11 @@
       "tanggal": "2026-12-06",
       "jam": 6,
       "waktu_wib": "2026-12-06T06:00:00+07:00",
-      "suhu_c": 19.0,
-      "rh_pct": 92.0,
+      "suhu_c": 18.2,
+      "rh_pct": 98.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.95,
-      "arah_angin_deg": 108,
+      "kec_angin_ms": 1.86,
+      "arah_angin_deg": 95,
       "indeks_uv": 0.1
     },
     {
@@ -2916,11 +2916,11 @@
       "tanggal": "2026-12-06",
       "jam": 7,
       "waktu_wib": "2026-12-06T07:00:00+07:00",
-      "suhu_c": 22.0,
-      "rh_pct": 82.0,
+      "suhu_c": 21.8,
+      "rh_pct": 84.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.12,
-      "arah_angin_deg": 63,
+      "kec_angin_ms": 1.22,
+      "arah_angin_deg": 55,
       "indeks_uv": 1.1
     },
     {
@@ -2929,11 +2929,11 @@
       "tanggal": "2026-12-06",
       "jam": 8,
       "waktu_wib": "2026-12-06T08:00:00+07:00",
-      "suhu_c": 24.9,
-      "rh_pct": 65.0,
+      "suhu_c": 24.8,
+      "rh_pct": 67.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.72,
-      "arah_angin_deg": 56,
+      "kec_angin_ms": 0.85,
+      "arah_angin_deg": 50,
       "indeks_uv": 3.1
     },
     {
@@ -2942,11 +2942,11 @@
       "tanggal": "2026-12-06",
       "jam": 9,
       "waktu_wib": "2026-12-06T09:00:00+07:00",
-      "suhu_c": 27.3,
-      "rh_pct": 54.0,
+      "suhu_c": 27.2,
+      "rh_pct": 55.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.76,
-      "arah_angin_deg": 67,
+      "kec_angin_ms": 0.74,
+      "arah_angin_deg": 70,
       "indeks_uv": 5.5
     },
     {
@@ -2958,9 +2958,9 @@
       "suhu_c": 29.1,
       "rh_pct": 47.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.29,
-      "arah_angin_deg": 103,
-      "indeks_uv": 7.5
+      "kec_angin_ms": 1.42,
+      "arah_angin_deg": 100,
+      "indeks_uv": 7.4
     },
     {
       "id_obs": 1668,
@@ -2969,11 +2969,11 @@
       "jam": 11,
       "waktu_wib": "2026-12-06T11:00:00+07:00",
       "suhu_c": 30.3,
-      "rh_pct": 47.0,
+      "rh_pct": 46.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.66,
-      "arah_angin_deg": 115,
-      "indeks_uv": 8.9
+      "kec_angin_ms": 1.73,
+      "arah_angin_deg": 112,
+      "indeks_uv": 8.5
     },
     {
       "id_obs": 1669,
@@ -2981,12 +2981,12 @@
       "tanggal": "2026-12-06",
       "jam": 12,
       "waktu_wib": "2026-12-06T12:00:00+07:00",
-      "suhu_c": 31.5,
+      "suhu_c": 31.3,
       "rh_pct": 44.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.41,
-      "arah_angin_deg": 107,
-      "indeks_uv": 9.2
+      "kec_angin_ms": 1.5,
+      "arah_angin_deg": 116,
+      "indeks_uv": 8.9
     },
     {
       "id_obs": 1670,
@@ -2994,12 +2994,12 @@
       "tanggal": "2026-12-06",
       "jam": 13,
       "waktu_wib": "2026-12-06T13:00:00+07:00",
-      "suhu_c": 31.6,
-      "rh_pct": 44.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 1.1,
-      "arah_angin_deg": 114,
-      "indeks_uv": 9.0
+      "suhu_c": 31.7,
+      "rh_pct": 42.0,
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 1.05,
+      "arah_angin_deg": 115,
+      "indeks_uv": 8.4
     },
     {
       "id_obs": 1671,
@@ -3007,12 +3007,12 @@
       "tanggal": "2026-12-06",
       "jam": 14,
       "waktu_wib": "2026-12-06T14:00:00+07:00",
-      "suhu_c": 31.6,
+      "suhu_c": 31.8,
       "rh_pct": 43.0,
-      "hujan_mm": 0.2,
-      "kec_angin_ms": 0.86,
-      "arah_angin_deg": 80,
-      "indeks_uv": 8.1
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 1.1,
+      "arah_angin_deg": 137,
+      "indeks_uv": 7.3
     },
     {
       "id_obs": 1672,
@@ -3022,10 +3022,10 @@
       "waktu_wib": "2026-12-06T15:00:00+07:00",
       "suhu_c": 31.1,
       "rh_pct": 45.0,
-      "hujan_mm": 0.2,
-      "kec_angin_ms": 1.06,
-      "arah_angin_deg": 98,
-      "indeks_uv": 5.8
+      "hujan_mm": 0.1,
+      "kec_angin_ms": 0.54,
+      "arah_angin_deg": 124,
+      "indeks_uv": 5.3
     },
     {
       "id_obs": 1673,
@@ -3033,12 +3033,12 @@
       "tanggal": "2026-12-06",
       "jam": 16,
       "waktu_wib": "2026-12-06T16:00:00+07:00",
-      "suhu_c": 30.6,
+      "suhu_c": 30.4,
       "rh_pct": 46.0,
-      "hujan_mm": 0.0,
-      "kec_angin_ms": 1.01,
-      "arah_angin_deg": 110,
-      "indeks_uv": 1.6
+      "hujan_mm": 0.1,
+      "kec_angin_ms": 0.49,
+      "arah_angin_deg": 135,
+      "indeks_uv": 2.9
     },
     {
       "id_obs": 1674,
@@ -3046,12 +3046,12 @@
       "tanggal": "2026-12-06",
       "jam": 17,
       "waktu_wib": "2026-12-06T17:00:00+07:00",
-      "suhu_c": 28.8,
-      "rh_pct": 55.0,
+      "suhu_c": 28.6,
+      "rh_pct": 53.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.36,
-      "arah_angin_deg": 84,
-      "indeks_uv": 0.5
+      "kec_angin_ms": 1.68,
+      "arah_angin_deg": 80,
+      "indeks_uv": 0.8
     },
     {
       "id_obs": 1675,
@@ -3059,12 +3059,12 @@
       "tanggal": "2026-12-06",
       "jam": 18,
       "waktu_wib": "2026-12-06T18:00:00+07:00",
-      "suhu_c": 26.5,
-      "rh_pct": 70.0,
+      "suhu_c": 26.3,
+      "rh_pct": 67.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 0.91,
-      "arah_angin_deg": 84,
-      "indeks_uv": 0.2
+      "kec_angin_ms": 2.28,
+      "arah_angin_deg": 81,
+      "indeks_uv": 0.1
     },
     {
       "id_obs": 1676,
@@ -3072,11 +3072,11 @@
       "tanggal": "2026-12-06",
       "jam": 19,
       "waktu_wib": "2026-12-06T19:00:00+07:00",
-      "suhu_c": 25.4,
-      "rh_pct": 78.0,
-      "hujan_mm": 0.1,
-      "kec_angin_ms": 1.2,
-      "arah_angin_deg": 88,
+      "suhu_c": 25.2,
+      "rh_pct": 75.0,
+      "hujan_mm": 0.0,
+      "kec_angin_ms": 1.56,
+      "arah_angin_deg": 97,
       "indeks_uv": 0.0
     },
     {
@@ -3085,11 +3085,11 @@
       "tanggal": "2026-12-06",
       "jam": 20,
       "waktu_wib": "2026-12-06T20:00:00+07:00",
-      "suhu_c": 24.7,
-      "rh_pct": 84.0,
+      "suhu_c": 24.3,
+      "rh_pct": 83.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.17,
-      "arah_angin_deg": 100,
+      "kec_angin_ms": 0.94,
+      "arah_angin_deg": 115,
       "indeks_uv": 0.0
     },
     {
@@ -3098,11 +3098,11 @@
       "tanggal": "2026-12-06",
       "jam": 21,
       "waktu_wib": "2026-12-06T21:00:00+07:00",
-      "suhu_c": 23.9,
+      "suhu_c": 23.6,
       "rh_pct": 89.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.17,
-      "arah_angin_deg": 100,
+      "kec_angin_ms": 1.01,
+      "arah_angin_deg": 99,
       "indeks_uv": 0.0
     },
     {
@@ -3111,11 +3111,11 @@
       "tanggal": "2026-12-06",
       "jam": 22,
       "waktu_wib": "2026-12-06T22:00:00+07:00",
-      "suhu_c": 23.1,
+      "suhu_c": 22.9,
       "rh_pct": 93.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.14,
-      "arah_angin_deg": 105,
+      "kec_angin_ms": 0.95,
+      "arah_angin_deg": 108,
       "indeks_uv": 0.0
     },
     {
@@ -3124,11 +3124,11 @@
       "tanggal": "2026-12-06",
       "jam": 23,
       "waktu_wib": "2026-12-06T23:00:00+07:00",
-      "suhu_c": 22.4,
-      "rh_pct": 96.0,
+      "suhu_c": 22.3,
+      "rh_pct": 95.0,
       "hujan_mm": 0.0,
-      "kec_angin_ms": 1.41,
-      "arah_angin_deg": 98,
+      "kec_angin_ms": 1.2,
+      "arah_angin_deg": 107,
       "indeks_uv": 0.0
     }
   ]
