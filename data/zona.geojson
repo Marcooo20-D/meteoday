@@ -8,8 +8,8 @@
         "id_zona": "Z01",
         "nama_kecamatan": "Coblong",
         "luas_km2": 7.43,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 21.55,
+        "hujan_rata_16_mm": 0.35,
+        "suhu_rata_16_c": 28.6,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -58,8 +58,8 @@
         "id_zona": "Z02",
         "nama_kecamatan": "Bandung Wetan",
         "luas_km2": 3.39,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 22.1,
+        "hujan_rata_16_mm": 0.1,
+        "suhu_rata_16_c": 30.1,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -100,8 +100,8 @@
         "id_zona": "Z03",
         "nama_kecamatan": "Regol",
         "luas_km2": 4.3,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 22.1,
+        "hujan_rata_16_mm": 0.1,
+        "suhu_rata_16_c": 30.1,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -146,8 +146,8 @@
         "id_zona": "Z04",
         "nama_kecamatan": "Cimenyan",
         "luas_km2": 53.08,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 20.05,
+        "hujan_rata_16_mm": 0.6,
+        "suhu_rata_16_c": 26.1,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -196,9 +196,9 @@
         "id_zona": "Z05",
         "nama_kecamatan": "Lembang",
         "luas_km2": 95.56,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 18.5,
-        "tingkat_risiko": "Rendah"
+        "hujan_rata_16_mm": 1.9,
+        "suhu_rata_16_c": 22.2,
+        "tingkat_risiko": "Sedang"
       },
       "geometry": {
         "type": "Polygon",
@@ -254,8 +254,8 @@
         "id_zona": "Z06",
         "nama_kecamatan": "Buahbatu",
         "luas_km2": 7.93,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 22.1,
+        "hujan_rata_16_mm": 0.1,
+        "suhu_rata_16_c": 30.1,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -300,9 +300,9 @@
         "id_zona": "Z07",
         "nama_kecamatan": "Jatinangor",
         "luas_km2": 26.2,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 21.4,
-        "tingkat_risiko": "Rendah"
+        "hujan_rata_16_mm": 1.7,
+        "suhu_rata_16_c": 27.2,
+        "tingkat_risiko": "Sedang"
       },
       "geometry": {
         "type": "Polygon",
@@ -358,8 +358,8 @@
         "id_zona": "Z08",
         "nama_kecamatan": "Gedebage",
         "luas_km2": 9.58,
-        "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 21.7,
+        "hujan_rata_16_mm": 0.1,
+        "suhu_rata_16_c": 30.9,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
