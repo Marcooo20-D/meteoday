@@ -1,7 +1,7 @@
 -- ============================================================================
 -- METEODAY — Skema Basis Data Relasional 3NF (SQLite)
 -- ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026)
--- Dosen Pengampu : Mamad Tamamadin, S.Si., M.Si., Ph.D.
+-- Dosen Pengampu : Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
 -- Kelompok 8     : Atiqah Azalia Nibroos (12824054), Gias Sabik Putra Ellegi (12824055),
 --                  Yohanida Azahra Rahmadewi (12824056), Desi Natalia Sagala (12824057),
 --                  Ghazazka Razki Gunawan (12824058), Muhammad Asyrofi (12824059),

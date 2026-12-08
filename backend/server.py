@@ -1,7 +1,8 @@
-"""METEODAY — Backend Lokal Opsional Flask + SQLite 3NF (~95 baris).
+"""METEODAY — Backend Lokal Opsional Flask + SQLite 3NF.
 
 Menyajikan aset statis meteoday/ dan endpoint: /api/health, /api/cuaca, /api/laporan.
 ME3105 Sistem Informasi Meteorologi, FITB ITB (2026) — Kelompok 8.
+Dosen Pengampu: Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
 """
 
 from __future__ import annotations
@@ -23,6 +24,10 @@ app = Flask(__name__, static_folder=None)
 @app.after_request
 def attach_backend_header(response):
     response.headers["X-Meteoday-Backend"] = "flask-sqlite"
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, HEAD, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Expose-Headers"] = "X-Meteoday-Backend"
     return response
 
 
@@ -85,16 +90,18 @@ def api_cuaca():
     })
 
 
-@app.route("/api/laporan", methods=["GET", "POST"])
+@app.route("/api/laporan", methods=["GET", "POST", "OPTIONS"])
 def api_laporan():
+    if request.method == "OPTIONS":
+        return ("", 204)
     with get_db() as conn:
         if request.method == "GET":
             rows = conn.execute(
                 "SELECT id_laporan, id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor "
                 "FROM tb_laporan_warga "
-                "ORDER BY CASE WHEN id_laporan > 5 THEN id_laporan ELSE 0 END DESC, waktu_lapor DESC, id_laporan DESC;"
+                "ORDER BY CASE WHEN id_laporan > 5 THEN 1 ELSE 0 END DESC, waktu_lapor DESC, id_laporan DESC;"
             ).fetchall()
-            return jsonify([dict(r, sumber="server") for r in rows])
+            return jsonify([dict(r, sumber="seed" if int(r["id_laporan"]) <= 5 else "server") for r in rows])
 
         body = request.get_json(silent=True) or {}
         id_lokasi = str(body.get("id_lokasi", "")).strip()
@@ -107,16 +114,9 @@ def api_laporan():
         if not (2 <= len(nama) <= 60) or kondisi not in VALID_KONDISI or not (5 <= len(catatan) <= 180):
             return jsonify({"error": "Isian nama (2–60), kondisi, atau catatan (5–180) tidak valid."}), 400
 
+        # Gunakan waktu WIB aktual (real-time) saat pelaporan dikirim, bukan jam slider cuaca
         now_wib = dt.datetime.now(WIB_TZ)
-        tgl_row = conn.execute("SELECT MAX(tanggal) AS tgl FROM tb_cuaca;").fetchone()
-        tgl_aktif = tgl_row["tgl"] if tgl_row and tgl_row["tgl"] else now_wib.date().isoformat()
-        raw_jam = body.get("jam_aktif", now_wib.hour)
-        try:
-            jam_slot = int(raw_jam) % 24
-        except (TypeError, ValueError):
-            jam_slot = now_wib.hour
-        menit_detik = now_wib.strftime("%M:%S")
-        waktu_wib = f"{tgl_aktif}T{jam_slot:02d}:{menit_detik}+07:00"
+        waktu_wib = now_wib.isoformat(timespec="seconds")
         cur = conn.execute(
             "INSERT INTO tb_laporan_warga (id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor) VALUES (?, ?, ?, ?, ?);",
             (id_lokasi, nama, kondisi, catatan, waktu_wib),

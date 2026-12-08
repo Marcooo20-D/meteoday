@@ -76,7 +76,7 @@ Seluruh halaman web (footer/tentang), dokumentasi, dan header skrip wajib konsis
 - **Mata Kuliah**: ME3105 Sistem Informasi Meteorologi
 - **Program Studi / Fakultas / Institusi**: Program Studi Meteorologi, Fakultas Ilmu dan Teknologi Kebumian (FITB), Institut Teknologi Bandung (ITB)
 - **Tahun**: 2026
-- **Dosen Pengampu**: Mamad Tamamadin, S.Si., M.Si., Ph.D.
+- **Dosen Pengampu**: Mamad Tamamadin, S.Si., M.Si., Ph.D. dan Rachmy Fitriani, S.Si., M.Si.
 - **Tim Penyusun — Kelompok 8**:
 
 | No | Nama Lengkap | NIM | Peran Utama (Laporan Bab IV) |

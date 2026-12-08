@@ -12,7 +12,7 @@ Portal **WebGIS Meteorologi** berbasis standar *Swiss Atmospheric Instrument* un
 | **Mata Kuliah** | **ME3105 Sistem Informasi Meteorologi** |
 | **Program Studi / Fakultas** | Program Studi Meteorologi, Fakultas Ilmu dan Teknologi Kebumian (FITB) |
 | **Institusi & Tahun** | Institut Teknologi Bandung (ITB) — 2026 |
-| **Dosen Pengampu** | Mamad Tamamadin, S.Si., M.Si., Ph.D. |
+| **Dosen Pengampu** | Mamad Tamamadin, S.Si., M.Si., Ph.D. &amp; Rachmy Fitriani, S.Si., M.Si. |
 | **Wilayah Kajian** | Cekungan Bandung (`EPSG:4326` / WGS 84): **10 titik strategis (`LOC01`–`LOC10`)** pada **8 zona kecamatan (`Z01`–`Z08`)** |
 
 ### Daftar Anggota Kelompok 8
@@ -40,7 +40,7 @@ meteoday/
 │   └── skills/
 │       ├── meteoday-editorial-ui/       # Panduan desain Swiss Atmospheric Instrument
 │       └── meteo-scientific-viz/        # Standar palet, satuan SI & konvensi plot ilmiah
-├── index.html                           # Struktur semantik HTML5 (81 ID DOM unik, zero inline JS/CSS)
+├── index.html                           # Struktur semantik HTML5 (zero inline JS/CSS, dilengkapi Panduan Pengguna)
 ├── css/
 │   └── style.css                        # CSS3 eksternal murni (Grid, Flexbox, :root, @media responsif)
 ├── js/
@@ -85,7 +85,7 @@ meteoday/
 | **Minggu 03 & 04** — Sistem Koordinat WGS 84, DD↔DMS & Haversine | Penyimpanan `EPSG:4326` 6 desimal, konversi `DD → DMS` (`60-second carry-over guard`), jarak sferis Haversine (`R = 6371 km`), evaluasi rute terhadap buffer 2 km | `js/logic.js` (`konversiDDkeDMS`, `hitungJarakHaversine`, `evaluasiRisikoRute`), `js/map.js` |
 | **Minggu 05** — Pengolahan Data Cuaca & QC | Quality Control 1.680 observasi (0 missing values, rentang fisis suhu/RH/hujan/angin/UV, validitas koordinat Cekungan Bandung) & agregasi diurnal 7×24 | `python_pipeline/olah_data.py` (`load_and_qc_database`) |
 | **Minggu 06** — Penginderaan Jauh & GEE LST | Skrip GEE komposit `MODIS/061/MOD11A2` (`LST_Day_1km` ke °C) dan generasi raster termal `raster_lst.png` (`RdYlBu_r`, 21–35 °C) bermasker Cekungan Bandung | `python_pipeline/gee_lst_bandung.js`, `python_pipeline/olah_data.py` (`generate_dual_rasters`) |
-| **Minggu 08 & Praktikum 2** — HTML5 Semantik & CSS3 | Tata letak *Map-First Split Workstation* responsif (`1440×900`, `1280×720`, `390×844`), Flexbox & CSS Grid, `IBM Plex Sans`/`Mono` + `tabular-nums`, nol framework | `index.html`, `css/style.css` |
+| **Minggu 08 & Praktikum 2** — HTML5 Semantik & CSS3 | Tata letak *Map-First Split Workstation* responsif (`1440×900`, `1280×720`, `390×844`), Flexbox & CSS Grid, `Instrument Serif` + `General Sans` + `JetBrains Mono` (`tabular-nums`), nol framework | `index.html`, `css/style.css` |
 | **Minggu 09** — Logika Keputusan Deterministik | Penilaian skor `0–100` dengan `if...else if...else`, operator `&&`/`||`, `Array.filter()` pada `filterLokasiAman`, dan validasi ganda form (HTML5 + JS) | `js/logic.js` (`hitungSkorAktivitas`, `filterLokasiAman`, `validasiLaporanWarga`) |
 | **Minggu 13** — WebGIS Interaktif Leaflet & Keamanan | 3 basemap (`L.control.layers`), 4+1 overlay, kontrol skala metrik, panah utara SVG, legenda *collapsible*, dan anti-XSS murni (`createElement`/`textContent`, **0 `innerHTML`**) | `js/map.js`, `js/charts.js`, `js/app.js` |
 
@@ -121,7 +121,7 @@ Seluruh relasi mengaktifkan `PRAGMA foreign_keys = ON;` dan memenuhi Bentuk Norm
 Saat inisialisasi, `MeteoApp.init()` mengirim `HEAD /` (timeout `700 ms` via `AbortController`) tanpa memicu error `404` pada server statis:
 
 - **Mode `flask` (`SQLite Live`)**: Jika respons membawa header `X-Meteoday-Backend: flask-sqlite` dan `GET /api/health` mengembalikan `200 OK`, `#dataSourceBadge` menampilkan `SQLite Live`. Cuaca diambil dari `/api/cuaca`, sedangkan laporan warga dibaca dan ditulis langsung ke SQLite melalui `GET/POST /api/laporan`.
-- **Mode `static` (`Mode Statis JSON`)**: Jika berjalan di atas server statis biasa (GitHub Pages / `http.server`), `#dataSourceBadge` menampilkan `Mode Statis JSON`, seluruh 7 berkas di `data/` dimuat paralel via `Promise.all()`, dan laporan baru disimpan di `localStorage` (key `meteoday_laporan_v3`).
+- **Mode `static` (`Open-Meteo` / `Data Terkalibrasi`)**: Jika berjalan di atas server statis biasa (GitHub Pages / `http.server`), `#dataSourceBadge` menampilkan sumber data aktif beserta tanggalnya (`Open-Meteo · <tanggal>` atau `Data Terkalibrasi · <tanggal>`), seluruh 7 berkas di `data/` dimuat paralel via `Promise.all()`, dan laporan baru disimpan di `localStorage` peramban perangkat (`meteoday_laporan_v3`) dengan waktu pelaporan WIB aktual (*real-time*).
 
 ---
 
@@ -135,7 +135,7 @@ Saat inisialisasi, `MeteoApp.init()` mengirim `HEAD /` (timeout `700 ms` via `Ab
 cd meteoday
 python3 -m http.server 8080
 ```
-Buka `http://localhost:8080` di browser. Indikator `#dataSourceBadge` akan menampilkan **`Mode Statis JSON`**.
+Buka `http://localhost:8080` di browser. Indikator `#dataSourceBadge` akan menampilkan sumber dataset statis aktif (`Open-Meteo` atau `Data Terkalibrasi`).
 
 ### Opsi B — Mode Backend Opsional Flask + SQLite Live
 
@@ -161,16 +161,16 @@ python3 python_pipeline/olah_data.py
 
 ## 6. Naskah Demo 5 Menit di Depan Dosen
 
-- **Menit 0:00 – 1:00 (Pengantar Arsitektur & Mode Harian Default `16:00 WIB`)**:
-  *"Selamat pagi/siang Pak Mamad. Kami dari Kelompok 8 mempersembahkan **METEODAY**, portal WebGIS untuk perencanaan 5 aktivitas harian di Cekungan Bandung berbasis 10 titik stasiun pada 8 zona kecamatan. Pada kondisi default pukul 16:00 WIB, tampak gradien orografis yang realistis: kawasan utara seperti Lembang (`6`), Punclut (`6`), Dago Atas (`7`), dan Ciumbuleuit (`13`) berstatus Merah Tidak Disarankan dengan lingkaran Buffer Hujan 2 km karena hujan konvektif sore `>= 5 mm/jam`, Bandung Tengah berstatus Waspada, sedangkan Buah Batu dan Gedebage (`95`) berstatus Hijau Ideal."*
+- **Menit 0:00 – 1:00 (Pengantar Arsitektur, Panduan Pengguna & Mode Harian)**:
+  *"Selamat pagi/siang Pak Mamad dan Ibu Rachmy. Kami dari Kelompok 8 mempersembahkan **METEODAY**, portal WebGIS untuk perencanaan 5 aktivitas harian di Cekungan Bandung berbasis 10 titik stasiun pada 8 zona kecamatan. Di bilah atas tersedia tombol **Panduan** bagi pengguna baru. Pada skenario konveksi sore, tampak gradien orografis yang realistis: kawasan utara seperti Lembang, Punclut, Dago Atas, dan Ciumbuleuit berstatus Merah Tidak Disarankan dengan lingkaran Buffer Hujan 2 km karena hujan konvektif `>= 5 mm/jam`, sedangkan dataran selatan yang kering berstatus Hijau Ideal."*
 - **Menit 1:00 – 2:00 (Interaksi Diurnal, Aktivitas & Inspektor Grafik)**:
   *"Jika kami menggeser scrubber waktu (atau menekan panah kiri keyboard) ke `07:00 WIB`, seluruh buffer hujan sore menghilang dan 10/10 lokasi berubah Hijau Ideal. Di panel kanan, klik stasiun mana saja—misalnya `ITB Ganesha` atau `Lembang`—langsung menyinkronkan skor `0–100`, 4 parameter cuaca, rekomendasi operasional, serta 3 grafik Chart.js: tren diurnal 24 jam (garis suhu + batang hujan), radar 5 aktivitas, dan donat proporsi jam ideal. Kita juga bisa berganti tab aktivitas seperti `Komuter Motor` atau mengaktifkan filter `Hanya Ideal >= 75`."*
 - **Menit 2:00 – 3:00 (Utilitas Geospasial: DD↔DMS & Ukur Jarak Rute)**:
-  *"Untuk memenuhi aspek geodesi dan kartografi, klik di sembarang titik peta langsung mengonversi koordinat Decimal Degrees 6 desimal ke DMS beserta hemisfer LS/BT. Selanjutnya pada alat **Ukur Jarak Rute**, klik 2 titik lintas zona dari Bandung Selatan ke Utara akan menghitung jarak sferis Haversine (`km`), estimasi waktu tempuh motor, dan mengevaluasi apakah koridor rute memotong radius 2 km hujan lebat."*
+  *"Untuk memenuhi aspek geodesi dan kartografi, klik di sembarang titik peta langsung mengonversi koordinat Decimal Degrees 6 desimal ke DMS beserta hemisfer LS/BT. Selanjutnya pada alat **Ukur Jarak Rute**, klik 2 titik lintas zona dari Bandung Selatan ke Utara akan menghitung jarak sferis Haversine (`km`) dan mengevaluasi jarak minimum koridor garis rute terhadap seluruh radius 2 km hujan lebat."*
 - **Menit 3:00 – 4:00 (`Mode Analis`: Raster IDW/LST, Windrose, Boxplot & Heatmap 7×24)**:
   *"Mengaktifkan **Mode Analis** membuka overlay raster georeferensi `L.imageOverlay` dengan slider opasitas—kita dapat membandingkan sebaran hujan IDW `16:00 WIB` dan estimasi suhu permukaan lahan (LST) siang yang menampilkan fenomena Urban Heat Island di inti kota Bandung vs lereng dingin Lembang. Di bawahnya tersedia plot Matplotlib 180 DPI (Windrose 8 sektor arah asal angin dan Boxplot diurnal 3-jam) serta matriks Heatmap 7×24 jam yang dapat diswitch antara stasiun aktif dan rerata cekungan."*
 - **Menit 4:00 – 5:00 (Matriks 10 Lokasi, Pelaporan Warga Anti-XSS & Penutup Dual-Mode)**:
-  *"Di bagian bawah terdapat matriks perbandingan 10 lokasi yang bisa diurutkan dan diklik untuk `flyTo` ke stasiun, serta form laporan warga dengan validasi ganda HTML5+JS dan konstruksi DOM murni tanpa `innerHTML` sehingga kebal serangan XSS. Portal ini berjalan penuh secara statis via JSON (`Mode Statis JSON`) sekaligus siap tersambung ke backend `Flask + SQLite 3NF` (`SQLite Live`). Terima kasih, silakan apabila ada pertanyaan atau masukan, Pak."*
+  *"Di bagian bawah terdapat matriks perbandingan 10 lokasi yang bisa diurutkan dan diklik untuk `flyTo` ke stasiun, serta form laporan warga berstempel waktu WIB aktual dengan validasi ganda HTML5+JS dan konstruksi DOM murni tanpa `innerHTML` sehingga kebal serangan XSS. Portal ini berjalan penuh secara statis via JSON sekaligus siap tersambung ke backend `Flask + SQLite 3NF` (`SQLite Live`) untuk penyimpanan laporan bersama. Terima kasih, silakan apabila ada pertanyaan atau masukan, Pak dan Ibu."*
 
 ---
 

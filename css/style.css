@@ -334,6 +334,42 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
+/* Grup Kanan Topbar: Tombol Panduan + Segmented Mode Harian / Mode Analis */
+.topbar__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topbar-guide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: rgba(8, 52, 96, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.44);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.topbar-guide-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #FFFFFF;
+}
+
+.topbar-guide-btn[aria-expanded="true"],
+.topbar-guide-btn.is-active {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--accent-primary);
+}
+
 /* Segmented Control Mode Harian / Mode Analis */
 .mode-switch {
   display: inline-flex;
@@ -538,6 +574,86 @@ textarea:focus-visible {
 }
 
 /* ============================================================================
+ * 2B. PANEL PANDUAN PENGGUNA PORTAL (Swiss Atmospheric Instrument Guide)
+ * ============================================================================ */
+.guide-band {
+  margin: 10px 12px 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3.5px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background-color: var(--bg-card);
+}
+
+.guide-step {
+  padding: 13px 16px 15px;
+  border-right: 1px solid var(--border-hairline);
+  min-width: 0;
+}
+
+.guide-step:last-child {
+  border-right: 0;
+}
+
+.guide-step__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.guide-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.guide-step__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.16;
+  color: var(--text-primary);
+}
+
+.guide-step__desc {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+.guide-step__desc strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.guide-step__desc code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 1px 4px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  color: var(--text-primary);
+}
+
+/* ============================================================================
  * 3. PRIMARY SPLIT WORKSTATION (Cloud White di atas Kanvas Sky Blue #E2F1FC)
  * ============================================================================ */
 .workstation {
@@ -639,10 +755,6 @@ textarea:focus-visible {
   max-height: none;
   background-color: #DCEFFA;
   z-index: 1;
-}
-
-.leaflet-tile-pane .basemap-positron-light {
-  filter: grayscale(88%) brightness(106%) contrast(92%);
 }
 
 /* Strip Telemetri Koordinat */
@@ -1293,7 +1405,7 @@ textarea:focus-visible {
 
 .heatmap-grid {
   display: grid;
-  grid-template-columns: 52px repeat(24, minmax(28px, 1fr));
+  grid-template-columns: 74px repeat(24, minmax(28px, 1fr));
   gap: 2px;
   width: max-content;
   min-width: 100%;
@@ -1657,6 +1769,26 @@ textarea:focus-visible {
   height: 22px;
   padding: 0 7px;
   font-size: 0.68rem;
+}
+
+.report-storage-notice {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  font-size: 0.73rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: var(--radius-sm);
+}
+
+.report-storage-notice[data-mode="flask"] {
+  border-left-color: var(--status-ideal);
+}
+
+.report-storage-notice[data-mode="restricted"] {
+  border-left-color: var(--status-waspada-accent);
 }
 
 .report-log-list {
@@ -2325,7 +2457,27 @@ textarea:focus-visible {
   }
 }
 
+@media (max-width: 1220px) {
+  .topbar__sep,
+  .topbar__region {
+    display: none;
+  }
+}
+
 @media (max-width: 1180px) {
+  .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .guide-step:nth-child(2) {
+    border-right: 0;
+  }
+
+  .guide-step:nth-child(1),
+  .guide-step:nth-child(2) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
   .workstation {
     grid-template-columns: minmax(0, 1.22fr) minmax(404px, 1fr);
   }
@@ -2495,6 +2647,12 @@ textarea:focus-visible {
     padding: 2px 6px;
   }
 
+  .topbar-guide-btn {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
   .mode-switch__btn {
     height: 28px;
     padding: 0 8px;
@@ -2542,12 +2700,26 @@ textarea:focus-visible {
     justify-content: center;
   }
 
+  .guide-band,
   .workstation,
   .analis-band,
   .ledger-section,
   .community-section,
   .site-footer {
     margin: 8px 8px;
+  }
+
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-step {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .guide-step:last-child {
+    border-bottom: 0;
   }
 
   .synoptic-strip {

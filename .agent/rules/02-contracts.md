@@ -261,7 +261,7 @@ Dokumen ini mengunci secara eksak seluruh entitas spasial, skema basis data 3NF,
   - `GET /api/health` → `{ "status": "ok", "db": "meteoday.db" }`
   - `GET /api/cuaca` (query opsional `?jam=8&id_lokasi=LOC01`) → JOIN `tb_lokasi` + `tb_cuaca` Hari Aktif, skema identik `cuaca.json`
   - `GET /api/laporan` → JSON Array objek `LaporanWarga` (`sumber: "server"`)
-  - `POST /api/laporan` → body `{ id_lokasi, nama_pelapor, kondisi, catatan, jam_aktif? }` (`catatan` `5..180` karakter; `jam_aktif` opsional `0..23` untuk sinkronisasi jam slider) → HTTP `201` mengembalikan objek `LaporanWarga` tersimpan.
+  - `POST /api/laporan` → body `{ id_lokasi, nama_pelapor, kondisi, catatan }` (`catatan` `5..180` karakter; `waktu_lapor` dicatat otomatis memakai waktu aktual WIB `UTC+7` saat pelaporan) → HTTP `201` mengembalikan objek `LaporanWarga` tersimpan.
 
 ---
 
@@ -273,7 +273,8 @@ Seluruh 70 ID di bawah ini unik dan terkunci 1:1 dengan `index.html`, `css/style
 |---|---|---|
 | **Topbar** | `#topbar`, `#dataSourceBadge` | `<header class="topbar">` sticky Sky Blue, badge sumber data |
 | | `#btnPrevHour`, `#timeSlider`, `#btnNextHour`, `#timeLabel` | `-1j`, `<input type="range" min="0" max="23" value="16">`, `+1j`, `<output>` |
-| | `#btnModeHarian`, `#btnModeAnalis` | Segmented sakelar mode (`data-mode="harian|analis"`) |
+| | `#btnModeHarian`, `#btnModeAnalis`, `#btnPanduan` | Segmented sakelar mode (`data-mode="harian|analis"`) + tombol pembuka Panduan Pengguna |
+| **Panduan User** | `#panelPanduan`, `#btnTutupPanduan` | Panel ringkas Panduan Pengguna Portal (`hidden` default) + tombol tutup |
 | **Control Strip** | `#controlStrip`, `#activityTabs` | `<nav class="control-strip">`, pembungkus 5 tab aktivitas |
 | | `#tabOlahraga`, `#tabMotor`, `#tabJemur`, `#tabWisata`, `#tabLapangan` | 5 tombol tab `data-activity` |
 | | `#chkHanyaIdeal`, `#idealCountBadge` | `<input type="checkbox">` `Hanya Ideal ≥ 75` + counter |
@@ -282,7 +283,7 @@ Seluruh 70 ID di bawah ini unik dan terkunci 1:1 dengan `index.html`, `css/style
 | | `#synopticStrip`, `#synopticTempRange`, `#synopticMaxRain`, `#synopticIdealCount` | Strip Ringkasan Sinoptik Cekungan di atas peta (suhu min–maks, hujan maks, stasiun ideal) |
 | | `#coordTelemetryBar`, `#coordSourceLabel`, `#coordDD`, `#coordDMS` | strip telemetri koordinat DD (6 desimal) & DMS |
 | **Strip Rute** | `#routePanel`, `#routeEndpoints`, `#btnHapusRute` | strip rute (`hidden` default), label asal→tujuan, tombol hapus |
-| | `#routeDistanceVal`, `#routeMotorVal`, `#routeRiskBadge`, `#routeRiskMessage` | jarak `km`, estimasi motor, badge & pesan risiko hujan rute |
+| | `#routeDistanceVal`, `#routeRiskBadge`, `#routeRiskMessage` | jarak geodetis `km`, badge & pesan risiko hujan rute (tanpa estimasi menit tempuh) |
 | **Strip Raster** | `#rasterControlPanel`, `#btnRasterIdw`, `#btnRasterLst`, `#btnRasterOff` | strip khusus Mode Analis (`hidden` di Mode Harian) + pemilih layer |
 | | `#opacitySlider`, `#opacityValue`, `#rasterLegend` | slider `0–100`, `<output>` `%`, ramp warna numerik `legendStops` |
 | **Inspector Stasiun** | `#inspectorPanel`, `#detailCard` | `<aside>` kanan scrollable + header stasiun aktif |
@@ -294,7 +295,7 @@ Seluruh 70 ID di bawah ini unik dan terkunci 1:1 dengan `index.html`, `css/style
 | | `#imgWindrose`, `#captionWindrose`, `#imgBoxplot`, `#captionBoxplot` | `<img>` + `<figcaption>` Windrose & Boxplot 180 DPI |
 | | `#selectHeatmapScope`, `#heatmapGrid`, `#heatmapLegend` | cakupan heatmap, matriks 7×24 full-width, legenda `mm/jam` |
 | **Tabel 10 Lokasi** | `#bagianTabel`, `#selectSortTabel`, `#tabelPerbandingan`, `#tbodyPerbandingan` | seksi ledger, pengurut, `<table>`, `<tbody>` 10 lokasi |
-| **Warga & Edukasi** | `#bagianKomunitas`, `#formLaporan`, `#formStatus`, `#listLaporan` | grid 2 kolom, `<form>`, status validasi inline, log 5 laporan |
+| **Warga & Edukasi** | `#bagianKomunitas`, `#formLaporan`, `#formStatus`, `#reportStorageNotice`, `#listLaporan`, `#btnToggleSemuaLaporan` | grid 2 kolom, `<form>`, status validasi inline, keterangan mode penyimpanan laporan, log laporan warga, tombol tampilkan semua/ringkas |
 | | `#inputLokasiLaporan`, `#inputNamaPelapor`, `#inputKondisiLaporan`, `#inputCatatanLaporan`, `#btnKirimLaporan` | `<select>` lokasi, `<input>` (2–60), `<select>` kondisi, `<textarea>` (5–180), submit |
 | | `#videoEdukasiFrame` | `<iframe>` 16:9 responsif video edukasi cuaca ekstrem BMKG |
 | **Footer** | `#siteFooter` | `<footer class="site-footer">` 3 kolom kolofon akademik |
@@ -324,9 +325,9 @@ Mendukung Browser (`window.MeteoLogic`) & Node.js (`module.exports`).
 - `konversiDDkeDMS(lat, lon)`
   - Presisi + 60-second carry-over guard. Return: `{ lat, lon, formatted, ddFormatted }`.
 - `hitungJarakHaversine(lat1, lon1, lat2, lon2)`
-  - Return: `{ jarakKm: number, menitMotor: number, menitSepeda: number }`.
+  - Return: `{ jarakKm: number }`.
 - `evaluasiRisikoRute(titikA, titikB, daftarLokasi, mapCuacaJamAktif)`
-  - Evaluasi titik awal, midpoint, dan tujuan terhadap radius 2 km hujan `>= 5 mm/jam`.
+  - Evaluasi jarak geodetis minimum segmen garis koridor rute `A → B` terhadap radius 2 km seluruh stasiun berhujan `>= 5 mm/jam`.
   - Return: `{ status: string, warna: string, pesan: string, titikTerdampak: Array }`.
 - `arahAnginKeKompas(deg)`
   - Return: `{ kode: 'U'|'TL'|'T'|'TG'|'S'|'BD'|'B'|'BL', nama: string }`.

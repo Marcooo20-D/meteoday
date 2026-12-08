@@ -154,12 +154,13 @@
     return source;
   }
 
-  function formatWaktuSingkat(isoStr, isNew) {
-    if (!isoStr) return 'Baru saja';
-    const parts = String(isoStr).split('T');
-    if (parts.length < 2) return String(isoStr);
+  function formatWaktuSingkat(isoStr) {
+    if (!isoStr) return '—';
+    const raw = String(isoStr).trim();
+    const parts = raw.split('T');
+    if (parts.length < 2) return raw;
     const jamMenit = parts[1].slice(0, 5);
-    return isNew ? `Baru saja · ${parts[0]} ${jamMenit} WIB` : `${parts[0]} ${jamMenit} WIB`;
+    return `${parts[0]} ${jamMenit} WIB`;
   }
 
   /**
@@ -415,7 +416,7 @@
       createEl(
         'div',
         'map-tooltip-mono',
-        `${jarak.jarakKm.toFixed(2)} km · Motor ~${jarak.menitMotor} mnt · ${risiko.status}`
+        `Jarak ${jarak.jarakKm.toFixed(2)} km · Risiko: ${risiko.status}`
       )
     );
     line.bindTooltip(routeTooltip, { sticky: true });
@@ -525,11 +526,14 @@
     }
 
     // 3 Basemap Resmi via L.control.layers
-    const basemapPositron = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors &middot; Positron Light',
-      maxZoom: 19,
-      className: 'basemap-positron-light',
-    });
+    const basemapPositron = L.tileLayer(
+      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+      {
+        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+        subdomains: 'abcd',
+        maxZoom: 20,
+      }
+    );
     const basemapOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 19,
@@ -972,12 +976,11 @@
       popupWrap.appendChild(
         createEl('p', 'citizen-popup-title', `${rep.kondisi} — ${loc.nama_lokasi}`)
       );
-      const isUserReport = rep.sumber === 'warga' || Number(rep.id_laporan) > 5;
       popupWrap.appendChild(
         createEl(
           'p',
           'citizen-popup-meta',
-          `Pelapor: ${rep.nama_pelapor} · ${formatWaktuSingkat(rep.waktu_lapor, isUserReport)}`
+          `Pelapor: ${rep.nama_pelapor} · ${formatWaktuSingkat(rep.waktu_lapor)}`
         )
       );
       popupWrap.appendChild(

@@ -14,6 +14,7 @@ Turut mengekspor backup SQL ke data/seed_cuaca.sql serta metadata sumber data
 ke data/ingest_meta.json untuk konsumsi tahap olah_data.py (Fase 2).
 
 ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8.
+Dosen Pengampu: Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
 """
 
 from __future__ import annotations
@@ -100,9 +101,23 @@ def load_locations(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 
 
 def init_database(db_path: pathlib.Path, schema_path: pathlib.Path) -> sqlite3.Connection:
-    """Membangun ulang SQLite DB dari schema.sql dengan foreign keys aktif."""
+    """Membangun ulang SQLite DB dari schema.sql sambil mempertahankan laporan warga (id_laporan > 5)."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
+    preserved_user_reports: list[tuple[Any, ...]] = []
     if db_path.exists():
+        try:
+            with sqlite3.connect(str(db_path)) as old_conn:
+                rows = old_conn.execute(
+                    """
+                    SELECT id_laporan, id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor
+                    FROM tb_laporan_warga
+                    WHERE id_laporan > 5
+                    ORDER BY id_laporan ASC
+                    """
+                ).fetchall()
+                preserved_user_reports = [tuple(r) for r in rows]
+        except sqlite3.Error:
+            preserved_user_reports = []
         try:
             db_path.unlink()
         except PermissionError:
@@ -114,18 +129,29 @@ def init_database(db_path: pathlib.Path, schema_path: pathlib.Path) -> sqlite3.C
     schema_sql = schema_path.read_text(encoding="utf-8")
     conn.executescript(schema_sql)
     conn.execute("PRAGMA foreign_keys = ON;")
+    if preserved_user_reports:
+        conn.executemany(
+            """
+            INSERT INTO tb_laporan_warga (
+                id_laporan, id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor
+            ) VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            preserved_user_reports,
+        )
     conn.commit()
     return conn
 
 
 def build_openmeteo_url(locations: list[dict[str, Any]]) -> str:
-    """Membentuk URL batch Open-Meteo untuk seluruh 10 koordinat Cekungan Bandung."""
+    """Membentuk URL batch Open-Meteo untuk seluruh 10 koordinat & elevasi stasiun Cekungan Bandung."""
     lats = ",".join(f"{loc['lat_dd']:.6f}" for loc in locations)
     lons = ",".join(f"{loc['lon_dd']:.6f}" for loc in locations)
+    elevs = ",".join(str(int(loc["elevasi_m"])) for loc in locations)
     params = urllib.parse.urlencode(
         {
             "latitude": lats,
             "longitude": lons,
+            "elevation": elevs,
             "hourly": OPEN_METEO_HOURLY_VARS,
             "wind_speed_unit": "ms",
             "timezone": "Asia/Jakarta",

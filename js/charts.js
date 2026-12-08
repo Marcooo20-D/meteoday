@@ -404,14 +404,14 @@
           max: 100,
           beginAtZero: true,
           ticks: {
-            stepSize: 50,
+            stepSize: 25,
             backdropColor: 'rgba(255,255,255,0.85)',
             showLabelBackdrop: true,
             backdropPadding: 2,
             color: COLOR.axis,
             font: { family: FONT_MONO, size: 9, weight: '500' },
             callback: function (val) {
-              return val === 50 || val === 100 ? val : '';
+              return val === 50 || val === 75 || val === 100 ? val : '';
             },
           },
           grid: { color: COLOR.grid },

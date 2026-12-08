@@ -53,9 +53,20 @@
       <output id="timeLabel" for="timeSlider" class="time-readout">--:00 WIB</output>
     </div>
 
-    <div class="mode-switch" role="group" aria-label="Mode antarmuka portal">
-      <button id="btnModeHarian" type="button" class="mode-switch__btn is-active" data-mode="harian" aria-pressed="true">Mode Harian</button>
-      <button id="btnModeAnalis" type="button" class="mode-switch__btn" data-mode="analis" aria-pressed="false">Mode Analis</button>
+    <div class="topbar__actions">
+      <button id="btnPanduan" type="button" class="topbar-guide-btn" aria-expanded="false" aria-controls="panelPanduan">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.6 6.2a1.5 1.5 0 1 1 2.2 1.32c-.52.28-.8.62-.8 1.23v.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="8" cy="11.5" r="0.85" fill="currentColor"/>
+        </svg>
+        <span>Panduan</span>
+      </button>
+
+      <div class="mode-switch" role="group" aria-label="Mode antarmuka portal">
+        <button id="btnModeHarian" type="button" class="mode-switch__btn is-active" data-mode="harian" aria-pressed="true">Mode Harian</button>
+        <button id="btnModeAnalis" type="button" class="mode-switch__btn" data-mode="analis" aria-pressed="false">Mode Analis</button>
+      </div>
     </div>
   </header>
 
@@ -92,6 +103,53 @@
       </button>
     </div>
   </nav>
+
+  <!-- 2B. PANEL PANDUAN PENGGUNA PORTAL (Dibuka lewat tombol Panduan di bilah atas) -->
+  <section id="panelPanduan" class="guide-band" hidden aria-label="Panduan penggunaan portal METEODAY">
+    <header class="section-bar">
+      <div class="section-bar__title-group">
+        <h2 class="section-heading">Panduan Penggunaan Portal METEODAY</h2>
+        <p class="section-subtitle">Langkah cepat membaca kelayakan aktivitas harian, alat pemetaan spasial, dan panel analisis meteorologi.</p>
+      </div>
+      <div class="section-bar__actions">
+        <button id="btnTutupPanduan" type="button" class="step-btn">Tutup Panduan</button>
+      </div>
+    </header>
+
+    <div class="guide-grid">
+      <article class="guide-step">
+        <div class="guide-step__head">
+          <span class="guide-step__num mono-val">01</span>
+          <h3 class="guide-step__title">Pilih Jam &amp; Aktivitas Harian</h3>
+        </div>
+        <p class="guide-step__desc">Geser pengatur waktu di bilah atas (atau tekan tombol panah kiri/kanan pada papan ketik) untuk memilih jam pengamatan <code>00:00–23:00 WIB</code>. Pilih satu dari lima tab aktivitas serta centang <strong>Hanya Ideal &ge; 75</strong> untuk menyaring lokasi yang aman.</p>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-step__head">
+          <span class="guide-step__num mono-val">02</span>
+          <h3 class="guide-step__title">Baca Skor &amp; Peta Interaktif</h3>
+        </div>
+        <p class="guide-step__desc">Klik lingkaran angka pada peta atau baris pada tabel <strong>Perbandingan 10 Lokasi</strong> untuk melihat rincian suhu, curah hujan, kelembapan, angin, rekomendasi operasional, serta tiga grafik 24 jam. Skor terbagi atas <strong>Ideal (75–100)</strong>, <strong>Waspada (45–74)</strong>, dan <strong>Tidak Disarankan (&lt; 45)</strong>.</p>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-step__head">
+          <span class="guide-step__num mono-val">03</span>
+          <h3 class="guide-step__title">Koordinat DD/DMS &amp; Jarak Rute</h3>
+        </div>
+        <p class="guide-step__desc">Klik titik mana pun di peta untuk mengonversi koordinat <em>Decimal Degrees</em> (DD) ke <em>Degrees-Minutes-Seconds</em> (DMS). Gunakan tombol <strong>Ukur Jarak Rute</strong> lalu klik titik asal dan tujuan untuk menghitung jarak geodetis <em>Haversine</em> (<code>km</code>) dan mendeteksi irisan <strong>Buffer Hujan 2 km</strong>.</p>
+      </article>
+
+      <article class="guide-step">
+        <div class="guide-step__head">
+          <span class="guide-step__num mono-val">04</span>
+          <h3 class="guide-step__title">Mode Analis &amp; Laporan Lapangan</h3>
+        </div>
+        <p class="guide-step__desc">Beralih ke <strong>Mode Analis</strong> di kanan atas untuk mengaktifkan layer raster interpolasi hujan IDW dan estimasi suhu permukaan (LST), grafik Mawar Angin, <em>Boxplot</em> suhu diurnal, serta matriks hujan 7 hari. Gunakan formulir di bagian bawah untuk mencatat laporan cuaca aktual berstempel waktu WIB.</p>
+      </article>
+    </div>
+  </section>
 
   <!-- 3. PRIMARY SPLIT WORKSTATION -->
   <main id="workstation" class="workstation">
@@ -147,10 +205,6 @@
           <div class="route-kv">
             <span class="field-tag">Jarak Geodetis</span>
             <span id="routeDistanceVal" class="mono-val">— km</span>
-          </div>
-          <div class="route-kv">
-            <span class="field-tag">Estimasi Motor</span>
-            <span id="routeMotorVal" class="mono-val">— mnt</span>
           </div>
           <div class="route-kv">
             <span class="field-tag">Risiko Hujan Rute</span>
@@ -430,10 +484,12 @@
         <div class="report-log-head">
           <h3 class="report-log-heading js-report-log-heading">Laporan Terbaru (5 Observasi)</h3>
           <div class="report-log-actions">
+            <button id="btnToggleSemuaLaporan" type="button" class="step-btn step-btn--compact" hidden>Tampilkan Semua</button>
             <button type="button" class="step-btn step-btn--compact js-clear-local-reports" hidden>Reset Lokal</button>
             <span class="chart-block__unit">Tersinkron ke peta</span>
           </div>
         </div>
+        <p id="reportStorageNotice" class="report-storage-notice">Memeriksa mode penyimpanan laporan...</p>
         <ul id="listLaporan" class="report-log-list"></ul>
       </div>
     </div>
@@ -509,7 +565,7 @@
     <div class="footer-col">
       <h2 class="footer-heading">Identitas Mata Kuliah</h2>
       <p class="footer-text"><strong>ME3105 Sistem Informasi Meteorologi</strong><br>Program Studi Meteorologi<br>Fakultas Ilmu dan Teknologi Kebumian (FITB)<br>Institut Teknologi Bandung — 2026</p>
-      <p class="footer-text">Dosen Pengampu: <strong>Mamad Tamamadin, S.Si., M.Si., Ph.D.</strong></p>
+      <p class="footer-text">Dosen Pengampu:<br><strong>Mamad Tamamadin, S.Si., M.Si., Ph.D.</strong><br><strong>Rachmy Fitriani, S.Si., M.Si.</strong></p>
     </div>
 
     <div class="footer-col">

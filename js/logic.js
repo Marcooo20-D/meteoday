@@ -220,7 +220,22 @@
     const hujan = Math.max(0, Number(obs.hujan_mm ?? 0));
     const angin = Math.max(0, Number(obs.kec_angin_ms ?? obs.angin_ms ?? 2));
     const arah = Number(obs.arah_angin_deg ?? 0);
-    return { suhu, rh, hujan, angin, arah };
+    let jam = null;
+    if (obs.jam !== undefined && obs.jam !== null && Number.isFinite(Number(obs.jam))) {
+      jam = ((Math.round(Number(obs.jam)) % 24) + 24) % 24;
+    } else if (
+      obs.jam_wib !== undefined &&
+      obs.jam_wib !== null &&
+      Number.isFinite(Number(obs.jam_wib))
+    ) {
+      jam = ((Math.round(Number(obs.jam_wib)) % 24) + 24) % 24;
+    } else if (typeof obs.waktu_wib === 'string' && obs.waktu_wib.includes('T')) {
+      const hPart = Number(obs.waktu_wib.split('T')[1].slice(0, 2));
+      if (Number.isFinite(hPart)) {
+        jam = ((Math.round(hPart) % 24) + 24) % 24;
+      }
+    }
+    return { suhu, rh, hujan, angin, arah, jam };
   }
 
   function bentukHasil(kodeAktivitas, statusSlug, skorMentah, faktorPenalti, rekomendasi) {
@@ -250,6 +265,7 @@
     const tMinWasp = rule.suhu_waspada_min ?? 15.0;
     const tMaxWasp = rule.suhu_waspada_max ?? 31.0;
     const rhIdeal = rule.rh_ideal_max ?? 85.0;
+    const rhWasp = rule.rh_waspada_max ?? 92.0;
 
     let skor = 100;
     const penalti = [];
@@ -297,7 +313,7 @@
       obs.hujan <= hIdeal &&
       obs.suhu >= tMinIdeal &&
       obs.suhu <= tMaxIdeal &&
-      obs.rh < rhIdeal
+      obs.rh <= rhIdeal
     ) {
       if (obs.rh >= 78) {
         skor -= Math.round((obs.rh - 78) * 1.1);
@@ -317,7 +333,7 @@
       const hasRain = obs.hujan > hIdeal && obs.hujan <= hWasp;
       const hasWarm = obs.suhu > tMaxIdeal && obs.suhu <= tMaxWasp;
       const hasCool = obs.suhu >= tMinWasp && obs.suhu < tMinIdeal;
-      const hasHumid = obs.rh >= rhIdeal;
+      const hasHumid = obs.rh > rhIdeal;
 
       skor -= 30;
       if (hasRain) {
@@ -332,8 +348,13 @@
         penalti.push(`Suhu cukup dingin ${obs.suhu.toFixed(1)} °C`);
       }
       if (hasHumid) {
-        skor -= 10;
-        penalti.push(`Kelembapan tinggi (${obs.rh.toFixed(0)}% >= ${rhIdeal}%)`);
+        if (obs.rh > rhWasp) {
+          skor -= 16;
+          penalti.push(`Kelembapan sangat jenuh (${obs.rh.toFixed(0)}% > ${rhWasp}%)`);
+        } else {
+          skor -= 10;
+          penalti.push(`Kelembapan tinggi (${obs.rh.toFixed(0)}% > ${rhIdeal}%)`);
+        }
       }
 
       let rek;
@@ -453,13 +474,19 @@
     const rhWasp = rule.rh_waspada_max ?? 82.0;
     const wMinIdeal = rule.angin_ideal_min ?? 2.0;
     const wMaxIdeal = rule.angin_ideal_max ?? 5.0;
+    const wMaxWasp = rule.angin_waspada_max ?? 8.0;
+
+    const hasHour = obs.jam !== null && obs.jam !== undefined;
+    const isNight = hasHour && (obs.jam < 6 || obs.jam >= 18);
+    const isLowSun = hasHour && (obs.jam === 6 || obs.jam === 17);
 
     let skor = 100;
     const penalti = [];
 
-    if (obs.hujan > hWasp || obs.rh > rhWasp) {
+    if (obs.hujan > hWasp || obs.rh > rhWasp || obs.angin > wMaxWasp) {
       const hasRain = obs.hujan > hWasp;
       const hasHighRh = obs.rh > rhWasp;
+      const hasStrongWind = obs.angin > wMaxWasp;
       skor -= 62;
       if (hasRain) {
         skor -= Math.min(28, (obs.hujan - hWasp) * 4);
@@ -469,6 +496,14 @@
         skor -= (obs.rh - rhWasp) * 1.8;
         penalti.push(`Kelembapan udara jenuh (${obs.rh.toFixed(0)}% > ${rhWasp}%)`);
       }
+      if (hasStrongWind) {
+        skor -= (obs.angin - wMaxWasp) * 4;
+        penalti.push(`Angin kencang ${obs.angin.toFixed(1)} m/s (> ${wMaxWasp} m/s)`);
+      }
+      if (isNight) {
+        skor -= 10;
+        penalti.push('Malam hari tanpa penyinaran matahari');
+      }
 
       let rek;
       if (hasRain && hasHighRh) {
@@ -476,18 +511,36 @@
           'Jangan menjemur di area terbuka; curah hujan dan kelembapan jenuh menghambat pengeringan pakaian.';
       } else if (hasRain) {
         rek = 'Hindari menjemur di luar ruang karena hujan akan langsung membasahi pakaian.';
+      } else if (hasStrongWind) {
+        rek =
+          'Hindari menjemur di ruang terbuka; angin kencang berisiko menerbangkan atau menjatuhkan jemuran.';
       } else {
         rek =
           'Jangan menjemur di area terbuka; kelembapan udara jenuh menghambat penguapan air dari pakaian.';
       }
       return bentukHasil('jemur', 'tidak_disarankan', skor, penalti, rek);
-    } else if (obs.hujan <= hIdeal && obs.rh < rhIdeal) {
+    } else if (isNight) {
+      // Malam hari tanpa radiasi surya: tidak boleh diklasifikasikan Ideal untuk menjemur luar ruang
+      skor -= 44;
+      penalti.push('Malam hari tanpa penyinaran matahari');
+      if (obs.rh >= rhIdeal) {
+        skor -= Math.round((obs.rh - rhIdeal) * 1.1);
+        penalti.push(`Kelembapan malam (${obs.rh.toFixed(0)}%)`);
+      }
+      return bentukHasil(
+        'jemur',
+        'waspada',
+        skor,
+        penalti,
+        'Tidak ada penyinaran matahari pada malam hari; jemur di bawah atap berventilasi baik atau tunda hingga pagi.'
+      );
+    } else if (!isLowSun && obs.hujan <= hIdeal && obs.rh < rhIdeal) {
       if (obs.angin < wMinIdeal || obs.angin > wMaxIdeal) {
         skor -= 10;
         penalti.push(
           obs.angin < wMinIdeal
             ? `Angin tenang (${obs.angin.toFixed(1)} m/s < ${wMinIdeal} m/s), pengeringan sedikit lebih lambat`
-            : `Angin agak kencang (${obs.angin.toFixed(1)} m/s > ${wMaxIdeal} m/s), perkuat penjepit jemuran`
+            : `Angin cukup kencang (${obs.angin.toFixed(1)} m/s > ${wMaxIdeal} m/s), perkuat penjepit jemuran`
         );
       }
       if (obs.rh >= 62) {
@@ -498,12 +551,16 @@
         'ideal',
         skor,
         penalti,
-        'Udara relatif kering tanpa hujan; kondisi mendukung pengeringan pakaian secara optimal.'
+        'Udara relatif kering dengan penyinaran siang baik; kondisi mendukung pengeringan pakaian secara optimal.'
       );
     } else {
       const hasDrizzle = obs.hujan > hIdeal && obs.hujan <= hWasp;
       const hasModRh = obs.rh >= rhIdeal && obs.rh <= rhWasp;
       skor -= 32;
+      if (isLowSun) {
+        skor -= 8;
+        penalti.push('Sudut penyinaran matahari rendah (awal pagi / menjelang petang)');
+      }
       if (hasDrizzle) {
         skor -= 14;
         penalti.push(`Gerimis tipis ${obs.hujan.toFixed(1)} mm/jam`);
@@ -523,6 +580,9 @@
           'Gunakan jemuran beratap dengan sirkulasi angin baik karena gerimis tipis dan kelembapan sedang–tinggi.';
       } else if (hasDrizzle) {
         rek = 'Terdapat gerimis tipis; pindahkan jemuran ke teras beratap agar pakaian tidak kembali basah.';
+      } else if (isLowSun) {
+        rek =
+          'Sinar matahari masih lemah pada jam transisi; letakkan pakaian di area beratap berangin atau tunggu matahari naik.';
       } else if (hasModRh) {
         rek =
           'Cuaca kering namun kelembapan udara cukup tinggi; beri jarak antar-pakaian di ruang bersirkulasi agar pengeringan tetap berjalan.';
@@ -538,14 +598,24 @@
     const hWasp = rule.hujan_waspada_max ?? 2.0;
     const tMinIdeal = rule.suhu_ideal_min ?? 20.0;
     const tMaxIdeal = rule.suhu_ideal_max ?? 28.0;
+    const tMinWasp = rule.suhu_waspada_min ?? 17.0;
+    const tMaxWasp = rule.suhu_waspada_max ?? 30.0;
+    const wIdeal = rule.angin_ideal_max ?? 6.0;
     const wMax = rule.angin_waspada_max ?? 9.0;
 
     let skor = 100;
     const penalti = [];
 
-    if (obs.hujan > hWasp || obs.angin > wMax) {
+    if (
+      obs.hujan > hWasp ||
+      obs.angin > wMax ||
+      obs.suhu < tMinWasp ||
+      obs.suhu > tMaxWasp
+    ) {
       const hasHeavyRain = obs.hujan > hWasp;
       const hasStrongWind = obs.angin > wMax;
+      const hasExtremeCold = obs.suhu < tMinWasp;
+      const hasExtremeHot = obs.suhu > tMaxWasp;
       skor -= 62;
       if (hasHeavyRain) {
         skor -= Math.min(25, obs.hujan * 2.2);
@@ -555,6 +625,13 @@
         skor -= (obs.angin - wMax) * 5;
         penalti.push(`Angin kencang ${obs.angin.toFixed(1)} m/s (> ${wMax} m/s)`);
       }
+      if (hasExtremeCold) {
+        skor -= (tMinWasp - obs.suhu) * 4.5;
+        penalti.push(`Suhu terlalu dingin ${obs.suhu.toFixed(1)} °C (< ${tMinWasp} °C)`);
+      } else if (hasExtremeHot) {
+        skor -= (obs.suhu - tMaxWasp) * 5;
+        penalti.push(`Suhu terlalu terik ${obs.suhu.toFixed(1)} °C (> ${tMaxWasp} °C)`);
+      }
 
       let rek;
       if (hasHeavyRain && hasStrongWind) {
@@ -562,19 +639,25 @@
           'Alihkan agenda wisata atau nongkrong ke ruang dalam; hujan dan embusan angin kencang mengganggu kenyamanan area terbuka.';
       } else if (hasHeavyRain) {
         rek = 'Alihkan agenda wisata atau nongkrong ke ruang dalam karena hujan sedang–lebat.';
-      } else {
+      } else if (hasStrongWind) {
         rek = 'Embusan angin kencang kurang nyaman di area terbuka; pilih lokasi yang terlindung.';
+      } else if (hasExtremeCold) {
+        rek =
+          'Udara luar ruang terlalu dingin untuk bersantai lama; pilih kafe/ruang tertutup atau kenakan pakaian hangat tebal.';
+      } else {
+        rek =
+          'Suhu siang terlalu terik di ruang terbuka; pilih lokasi indoor berpendingin atau geser kunjungan ke pagi/sore hari.';
       }
       return bentukHasil('wisata', 'tidak_disarankan', skor, penalti, rek);
     } else if (
       obs.hujan <= hIdeal &&
       obs.suhu >= tMinIdeal &&
       obs.suhu <= tMaxIdeal &&
-      obs.angin <= wMax
+      obs.angin <= wIdeal
     ) {
-      if (obs.angin > 6.0) {
-        skor -= Math.round((obs.angin - 6.0) * 4);
-        penalti.push(`Angin berembus cukup terasa (${obs.angin.toFixed(1)} m/s)`);
+      if (obs.angin >= 4.5) {
+        skor -= Math.round((obs.angin - 4.5) * 3);
+        penalti.push(`Angin sepoi–sedang (${obs.angin.toFixed(1)} m/s)`);
       }
       return bentukHasil(
         'wisata',
@@ -585,8 +668,9 @@
       );
     } else {
       const hasRain = obs.hujan > hIdeal && obs.hujan <= hWasp;
-      const hasCool = obs.suhu < tMinIdeal;
-      const hasWarm = obs.suhu > tMaxIdeal;
+      const hasCool = obs.suhu >= tMinWasp && obs.suhu < tMinIdeal;
+      const hasWarm = obs.suhu > tMaxIdeal && obs.suhu <= tMaxWasp;
+      const hasWind = obs.angin > wIdeal && obs.angin <= wMax;
       skor -= 30;
       if (hasRain) {
         skor -= obs.hujan * 8;
@@ -599,6 +683,10 @@
         skor -= (obs.suhu - tMaxIdeal) * 4.5;
         penalti.push(`Suhu terasa hangat (${obs.suhu.toFixed(1)} °C > ${tMaxIdeal} °C)`);
       }
+      if (hasWind) {
+        skor -= (obs.angin - wIdeal) * 4;
+        penalti.push(`Angin cukup kuat (${obs.angin.toFixed(1)} m/s > ${wIdeal} m/s)`);
+      }
 
       let rek;
       if (hasRain && hasCool) {
@@ -607,6 +695,8 @@
         rek = 'Terdapat gerimis ringan di tengah udara hangat; pilih area berkanopi dan siapkan payung ringkas.';
       } else if (hasRain) {
         rek = 'Gerimis ringan teramati; pilih ruang terbuka berkanopi atau siapkan payung ringkas.';
+      } else if (hasWind) {
+        rek = 'Cuaca kering namun angin berembus cukup kuat; pilih meja/area yang terlindung dari terpaan angin.';
       } else if (hasCool) {
         rek = 'Cuaca kering namun udara terasa sejuk–dingin; kenakan jaket hangat saat berada di ruang terbuka.';
       } else if (hasWarm) {
@@ -916,7 +1006,7 @@
   }
 
   /**
-   * 6. Menghitung jarak sferis Haversine (km) serta estimasi waktu tempuh motor & sepeda.
+   * 6. Menghitung jarak sferis Haversine (km) antar-dua koordinat WGS 84.
    */
   function hitungJarakHaversine(lat1, lon1, lat2, lon2) {
     const R = 6371.0;
@@ -930,11 +1020,31 @@
     const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     const rawKm = R * c;
     const jarakKm = Number(rawKm.toFixed(2));
+    return { jarakKm };
+  }
 
-    // Kecepatan rata-rata perkotaan Cekungan Bandung: motor ~30 km/jam, sepeda ~15 km/jam
-    const menitMotor = rawKm < 0.01 ? 0 : Math.max(1, Math.round((rawKm / 30) * 60));
-    const menitSepeda = rawKm < 0.01 ? 0 : Math.max(1, Math.round((rawKm / 15) * 60));
-    return { jarakKm, menitMotor, menitSepeda };
+  function hitungJarakTitikKeSegmenKm(latP, lonP, latA, lonA, latB, lonB) {
+    const meanLatRad = (((latA + latB) / 2) * Math.PI) / 180;
+    const kmPerDegLat = 110.574;
+    const kmPerDegLon = 111.32 * Math.cos(meanLatRad);
+
+    const abX = (lonB - lonA) * kmPerDegLon;
+    const abY = (latB - latA) * kmPerDegLat;
+    const apX = (lonP - lonA) * kmPerDegLon;
+    const apY = (latP - latA) * kmPerDegLat;
+    const abLen2 = abX * abX + abY * abY;
+
+    let t = 0;
+    if (abLen2 > 1e-12) {
+      t = clamp((apX * abX + apY * abY) / abLen2, 0, 1);
+    }
+    const projLat = latA + t * (latB - latA);
+    const projLon = lonA + t * (lonB - lonA);
+    const { jarakKm } = hitungJarakHaversine(latP, lonP, projLat, projLon);
+    let segmen = 'tengah';
+    if (t <= 0.25) segmen = 'awal';
+    else if (t >= 0.75) segmen = 'tujuan';
+    return { jarakKm, t, segmen };
   }
 
   function lookupObs(mapCuacaJamAktif, idLokasi) {
@@ -952,7 +1062,7 @@
   }
 
   /**
-   * 7. Evaluasi risiko hujan pada titik awal, titik tengah (midpoint), dan tujuan
+   * 7. Evaluasi risiko hujan sepanjang segmen garis koridor rute A -> B
    *    terhadap buffer radius 2 km seluruh stasiun yang sedang hujan >= 5 mm/jam.
    */
   function evaluasiRisikoRute(titikA, titikB, daftarLokasi, mapCuacaJamAktif) {
@@ -960,14 +1070,6 @@
     const lonA = Number(titikA.lon_dd ?? titikA.lon);
     const latB = Number(titikB.lat_dd ?? titikB.lat);
     const lonB = Number(titikB.lon_dd ?? titikB.lon);
-    const midLat = (latA + latB) / 2;
-    const midLon = (lonA + lonB) / 2;
-
-    const checkpoints = [
-      { segmen: 'awal', lat: latA, lon: lonA },
-      { segmen: 'tengah', lat: midLat, lon: midLon },
-      { segmen: 'tujuan', lat: latB, lon: lonB },
-    ];
 
     const titikTerdampak = [];
     const lokasiArr = Array.isArray(daftarLokasi) ? daftarLokasi : [];
@@ -977,23 +1079,22 @@
       const obs = lookupObs(mapCuacaJamAktif, st.id_lokasi);
       if (!obs || Number(obs.hujan_mm) < 5.0) continue;
 
-      let minDist = Infinity;
-      const segmenKena = [];
-      for (let j = 0; j < checkpoints.length; j += 1) {
-        const cp = checkpoints[j];
-        const { jarakKm } = hitungJarakHaversine(cp.lat, cp.lon, st.lat_dd, st.lon_dd);
-        if (jarakKm <= 2.0) {
-          segmenKena.push(cp.segmen);
-          if (jarakKm < minDist) minDist = jarakKm;
-        }
-      }
+      const proj = hitungJarakTitikKeSegmenKm(
+        Number(st.lat_dd),
+        Number(st.lon_dd),
+        latA,
+        lonA,
+        latB,
+        lonB
+      );
 
-      if (segmenKena.length > 0) {
+      if (proj.jarakKm <= 2.0) {
+        const segmenKena = [proj.segmen];
         titikTerdampak.push({
           id_lokasi: st.id_lokasi,
           nama_lokasi: st.nama_lokasi,
           hujan_mm: Number(obs.hujan_mm),
-          jarak_min_km: Number(minDist.toFixed(2)),
+          jarak_min_km: Number(proj.jarakKm.toFixed(2)),
           segmen: segmenKena,
         });
       }

@@ -17,11 +17,15 @@
   'use strict';
 
   const STORAGE_KEY = 'meteoday_laporan_v3';
+  const WINDOW_NAME_PREFIX = '__METEODAY_REPORTS_V3__:';
   const HEALTH_TIMEOUT_MS = 700;
   const AUTO_REFRESH_MS = 10 * 60 * 1000; // Refresh otomatis berkala tiap 10 menit
   const VISIBILITY_REFRESH_MS = 5 * 60 * 1000;
 
   let _userPickedHour = false;
+  let _userAdjustedOpacity = false;
+  let _showAllReports = false;
+  let _storageTier = 'local';
   let _lastRefreshEpoch = 0;
   let _autoRefreshTimer = null;
   let _isRefreshing = false;
@@ -33,7 +37,7 @@
     hanyaAman: false,
     modeAnalis: false,
     jenisRaster: 'idw',
-    rasterOpacity: 0.65,
+    rasterOpacity: 0.72,
     modeUkurJarak: false,
     heatmapScope: 'lokasi_aktif',
     tableSort: 'skor_desc',
@@ -114,36 +118,22 @@
     };
   }
 
-  function getActiveDatasetDate() {
-    return (_data.cuacaMeta && _data.cuacaMeta.tanggal_aktif) || getCurrentWibParts().tanggal;
-  }
-
-  function buildDatasetWibTimestamp(dateObj, jamOverride) {
+  function buildRealtimeWibTimestamp(dateObj) {
     const parts = getCurrentWibParts(dateObj);
-    const jamVal =
-      typeof jamOverride === 'number' && Number.isFinite(jamOverride)
-        ? ((Math.round(jamOverride) % 24) + 24) % 24
-        : parts.jam;
-    const hh = String(jamVal).padStart(2, '0');
+    const hh = String(parts.jam).padStart(2, '0');
     const mm = String(parts.menit).padStart(2, '0');
     const ss = String(parts.detik).padStart(2, '0');
-    return `${getActiveDatasetDate()}T${hh}:${mm}:${ss}+07:00`;
+    return `${parts.tanggal}T${hh}:${mm}:${ss}+07:00`;
   }
 
   function normalizeReportTimestamp(isoStr) {
-    const tglAktif = getActiveDatasetDate();
-    if (!isoStr) return `${tglAktif}T00:00:00+07:00`;
+    if (!isoStr) return buildRealtimeWibTimestamp(new Date());
     const raw = String(isoStr).trim();
     if (raw.endsWith('Z')) {
       const parsed = new Date(raw);
       if (!Number.isNaN(parsed.getTime())) {
-        return buildDatasetWibTimestamp(parsed);
+        return buildRealtimeWibTimestamp(parsed);
       }
-    }
-    const parts = raw.split('T');
-    if (parts.length < 2) return raw;
-    if (parts[0] !== tglAktif) {
-      return `${tglAktif}T${parts[1]}`;
     }
     return raw;
   }
@@ -151,16 +141,18 @@
   function formatWaktuLaporan(repOrIso) {
     const isObj = repOrIso && typeof repOrIso === 'object';
     const isoStr = isObj ? repOrIso.waktu_lapor : repOrIso;
-    if (!isoStr) return 'Baru saja';
+    if (!isoStr) return '—';
     const normalized = normalizeReportTimestamp(isoStr);
     const parts = String(normalized).split('T');
     if (parts.length < 2) return String(normalized);
+    const tglLabel = formatTanggalRingkas(parts[0]) || parts[0];
     const jamMenit = parts[1].slice(0, 5);
-    const isUserSubmitted =
-      isObj && (repOrIso.sumber === 'warga' || Number(repOrIso.id_laporan) > 5);
-    return isUserSubmitted
-      ? `Baru saja · ${parts[0]} ${jamMenit} WIB`
-      : `${parts[0]} ${jamMenit} WIB`;
+    const parsedEpoch = Date.parse(normalized);
+    const ageMs = Number.isFinite(parsedEpoch) ? Date.now() - parsedEpoch : Infinity;
+    const isJustNow = ageMs >= -60000 && ageMs <= 5 * 60 * 1000;
+    return isJustNow
+      ? `Baru saja · ${tglLabel} ${jamMenit} WIB`
+      : `${tglLabel} ${jamMenit} WIB`;
   }
 
   // ---------------------------------------------------------------------------
@@ -261,24 +253,125 @@
     return res.json();
   }
 
-  function loadLocalReports() {
+  function probeLocalStorageAvailable() {
     try {
-      const raw = root.localStorage ? root.localStorage.getItem(STORAGE_KEY) : null;
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!root.localStorage) return false;
+      const probeKey = '__meteoday_storage_probe__';
+      root.localStorage.setItem(probeKey, '1');
+      const ok = root.localStorage.getItem(probeKey) === '1';
+      root.localStorage.removeItem(probeKey);
+      return ok;
     } catch (_err) {
-      return [];
+      return false;
     }
   }
 
-  function saveLocalReports(list) {
+  function loadLocalReports() {
+    // 1. Prioritas utama: localStorage permanen peramban
     try {
       if (root.localStorage) {
-        root.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        const raw = root.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            _storageTier = 'local';
+            return parsed;
+          }
+        }
       }
     } catch (_err) {
-      // Abaikan apabila mode privat membatasi kuota storage
+      // Lanjut ke fallback sessionStorage / window.name
+    }
+
+    // 2. Fallback sesi tab: sessionStorage (bertahan saat Refresh F5 di mode privat/WebView)
+    try {
+      if (root.sessionStorage) {
+        const rawSession = root.sessionStorage.getItem(STORAGE_KEY);
+        if (rawSession) {
+          const parsedSession = JSON.parse(rawSession);
+          if (Array.isArray(parsedSession)) {
+            _storageTier = probeLocalStorageAvailable() ? 'local' : 'session';
+            return parsedSession;
+          }
+        }
+      }
+    } catch (_err) {
+      // Lanjut ke fallback window.name
+    }
+
+    // 3. Fallback memori tab lintas-refresh: window.name
+    try {
+      if (typeof root.name === 'string' && root.name.indexOf(WINDOW_NAME_PREFIX) === 0) {
+        const rawWin = root.name.slice(WINDOW_NAME_PREFIX.length);
+        const parsedWin = JSON.parse(rawWin);
+        if (Array.isArray(parsedWin)) {
+          _storageTier = probeLocalStorageAvailable() ? 'local' : 'session';
+          return parsedWin;
+        }
+      }
+    } catch (_err) {
+      // Abaikan apabila kosong/korup
+    }
+
+    _storageTier = probeLocalStorageAvailable() ? 'local' : 'restricted';
+    return [];
+  }
+
+  function saveLocalReports(list) {
+    const serialized = JSON.stringify(Array.isArray(list) ? list : []);
+    let savedPermanent = false;
+
+    try {
+      if (root.localStorage) {
+        root.localStorage.setItem(STORAGE_KEY, serialized);
+        savedPermanent = root.localStorage.getItem(STORAGE_KEY) === serialized;
+      }
+    } catch (_err) {
+      savedPermanent = false;
+    }
+
+    let savedSession = false;
+    try {
+      if (root.sessionStorage) {
+        root.sessionStorage.setItem(STORAGE_KEY, serialized);
+        savedSession = root.sessionStorage.getItem(STORAGE_KEY) === serialized;
+      }
+    } catch (_err) {
+      savedSession = false;
+    }
+
+    if (!savedPermanent) {
+      try {
+        if (typeof root.name === 'string') {
+          root.name = WINDOW_NAME_PREFIX + serialized;
+          savedSession = true;
+        }
+      } catch (_err) {
+        // Abaikan jika lingkungan tidak mengizinkan
+      }
+    }
+
+    _storageTier = savedPermanent ? 'local' : savedSession ? 'session' : 'restricted';
+    return { savedPermanent, savedSession, tier: _storageTier };
+  }
+
+  function clearAllLocalReportsStorage() {
+    try {
+      if (root.localStorage) root.localStorage.removeItem(STORAGE_KEY);
+    } catch (_err) {
+      // Abaikan
+    }
+    try {
+      if (root.sessionStorage) root.sessionStorage.removeItem(STORAGE_KEY);
+    } catch (_err) {
+      // Abaikan
+    }
+    try {
+      if (typeof root.name === 'string' && root.name.indexOf(WINDOW_NAME_PREFIX) === 0) {
+        root.name = '';
+      }
+    } catch (_err) {
+      // Abaikan
     }
   }
 
@@ -308,10 +401,9 @@
       const aUser = isUserReport(a) ? 1 : 0;
       const bUser = isUserReport(b) ? 1 : 0;
       if (bUser !== aUser) return bUser - aUser;
-      if (aUser && bUser) {
-        return Number(b.id_laporan || 0) - Number(a.id_laporan || 0);
-      }
-      return String(b.waktu_lapor || '').localeCompare(String(a.waktu_lapor || ''));
+      const cmpTime = String(b.waktu_lapor || '').localeCompare(String(a.waktu_lapor || ''));
+      if (cmpTime !== 0) return cmpTime;
+      return Number(b.id_laporan || 0) - Number(a.id_laporan || 0);
     });
     return merged;
   }
@@ -403,6 +495,24 @@
     if (zona) _data.zonaGeoJson = zona;
     if (rasterMeta) {
       _data.rasterMeta = applyRasterCacheBust(rasterMeta, _data.cuacaMeta.diperbarui_wib);
+      const idwMeta = _data.rasterMeta.layers && _data.rasterMeta.layers.idw;
+      const btnIdw = byId('btnRasterIdw');
+      if (btnIdw && idwMeta && idwMeta.waktu_referensi_wib && idwMeta.waktu_referensi_wib.includes('T')) {
+        const refHhMm = idwMeta.waktu_referensi_wib.split('T')[1].slice(0, 5);
+        btnIdw.textContent = `IDW Curah Hujan (${refHhMm} WIB)`;
+      }
+      if (!_userAdjustedOpacity && _data.rasterMeta.layers && _data.rasterMeta.layers[_state.jenisRaster]) {
+        const defOp = Number(_data.rasterMeta.layers[_state.jenisRaster].opacity_default);
+        if (Number.isFinite(defOp)) {
+          _state.rasterOpacity = Math.max(0, Math.min(1, defOp));
+          const opSlider = byId('opacitySlider');
+          if (opSlider) {
+            const pct = Math.round(_state.rasterOpacity * 100);
+            opSlider.value = String(pct);
+            setText('opacityValue', `${pct}%`);
+          }
+        }
+      }
     }
     if (heatmap) _data.heatmap = heatmap;
 
@@ -755,16 +865,61 @@
       stopsWrap.appendChild(stopEl);
     }
     box.appendChild(stopsWrap);
+
+    if (meta.waktu_referensi_wib && meta.waktu_referensi_wib.includes('T')) {
+      const refHour = Number(meta.waktu_referensi_wib.split('T')[1].slice(0, 2));
+      if (Number.isFinite(refHour) && refHour !== _state.jamAktif) {
+        const refLabel = `${String(refHour).padStart(2, '0')}:00 WIB`;
+        box.appendChild(
+          createEl(
+            'span',
+            null,
+            `· Snapshot raster pukul ${refLabel} (geser jam ke ${refLabel} untuk menyamakan marker)`
+          )
+        );
+      }
+    }
+  }
+
+  function updateReportStorageNotice() {
+    const noticeEl = byId('reportStorageNotice');
+    if (!noticeEl) return;
+    if (_state.backendMode === 'flask') {
+      noticeEl.setAttribute('data-mode', 'flask');
+      noticeEl.textContent =
+        'Mode Basis Data Bersama (SQLite Live): Laporan tersimpan di server dengan waktu WIB aktual dan terlihat oleh seluruh pengguna.';
+      return;
+    }
+    if (_storageTier === 'local') {
+      noticeEl.setAttribute('data-mode', 'local');
+      noticeEl.textContent =
+        'Mode Statis Peramban: Laporan dicatat dengan waktu WIB aktual dan tersimpan permanen di peramban perangkat ini. Untuk berbagi laporan lintas perangkat, jalankan server backend/server.py.';
+      return;
+    }
+    noticeEl.setAttribute('data-mode', 'restricted');
+    noticeEl.textContent =
+      'Mode Sesi Peramban: Penyimpanan localStorage dibatasi oleh peramban ini (mode privat/in-app); laporan tetap bertahan saat di-refresh selama tab ini terbuka.';
   }
 
   function renderReportFeed() {
+    const localReports = loadLocalReports();
+    updateReportStorageNotice();
+
     const clearBtn = document.querySelector('.js-clear-local-reports');
     if (clearBtn) {
-      clearBtn.hidden = !(_state.backendMode === 'static' && loadLocalReports().length > 0);
+      clearBtn.hidden = !(_state.backendMode === 'static' && localReports.length > 0);
     }
 
     const totalReports = _data.laporanSemua.length;
-    const recent = _data.laporanSemua.slice(0, 5);
+    const recent = _showAllReports ? _data.laporanSemua.slice() : _data.laporanSemua.slice(0, 5);
+    const toggleAllBtn = byId('btnToggleSemuaLaporan');
+    if (toggleAllBtn) {
+      toggleAllBtn.hidden = totalReports <= 5;
+      toggleAllBtn.textContent = _showAllReports
+        ? 'Ringkas (5 Terbaru)'
+        : `Tampilkan Semua (${totalReports})`;
+    }
+
     const logHeading = document.querySelector('.js-report-log-heading');
     if (logHeading) {
       logHeading.textContent =
@@ -825,6 +980,9 @@
     });
     root.MeteoMap.renderBufferHujan(_data.lokasi, snapshot.obsMap, 5.0);
 
+    if (_state.modeAnalis) {
+      renderRasterLegend();
+    }
     renderStationInspector(snapshot);
     renderComparisonTable(snapshot);
   }
@@ -932,14 +1090,13 @@
     }
 
     let savedReport;
+    let storageOutcome = null;
     if (_state.backendMode === 'flask') {
       try {
         const res = await fetch('/api/laporan', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(
-            Object.assign({}, check.sanitized, { jam_aktif: _state.jamAktif })
-          ),
+          body: JSON.stringify(check.sanitized),
         });
         const body = await res.json();
         if (!res.ok) {
@@ -961,12 +1118,12 @@
         nama_pelapor: check.sanitized.nama_pelapor,
         kondisi: check.sanitized.kondisi,
         catatan: check.sanitized.catatan,
-        waktu_lapor: buildDatasetWibTimestamp(new Date(), _state.jamAktif),
+        waktu_lapor: buildRealtimeWibTimestamp(new Date()),
         sumber: 'warga',
       };
       const localList = loadLocalReports();
       localList.unshift(savedReport);
-      saveLocalReports(localList);
+      storageOutcome = saveLocalReports(localList);
     }
 
     _data.laporanSemua = mergeAndSortReports([savedReport], _data.laporanSemua);
@@ -976,10 +1133,14 @@
     const locName = _data.lokasiById[savedReport.id_lokasi]
       ? _data.lokasiById[savedReport.id_lokasi].nama_lokasi
       : savedReport.id_lokasi;
-    const okMsg =
-      _state.backendMode === 'flask'
-        ? `Laporan untuk ${locName} tersimpan ke SQLite dan ditampilkan pada peta.`
-        : `Laporan untuk ${locName} tersimpan lokal dan ditampilkan pada peta.`;
+    let okMsg;
+    if (_state.backendMode === 'flask') {
+      okMsg = `Laporan untuk ${locName} tersimpan ke SQLite dengan jam WIB aktual dan ditampilkan pada peta.`;
+    } else if (storageOutcome && storageOutcome.savedPermanent) {
+      okMsg = `Laporan untuk ${locName} tersimpan di peramban ini dengan jam WIB aktual dan ditampilkan pada peta.`;
+    } else {
+      okMsg = `Laporan untuk ${locName} ditampilkan pada peta (tersimpan untuk sesi tab ini karena peramban membatasi localStorage).`;
+    }
     if (statusEl) {
       statusEl.setAttribute('data-state', 'ok');
       statusEl.textContent = okMsg;
@@ -1000,7 +1161,6 @@
         res && res.pointA ? `${res.pointA.nama_lokasi} → pilih titik tujuan` : 'Pilih 2 titik pada peta'
       );
       setText('routeDistanceVal', '— km');
-      setText('routeMotorVal', '— mnt');
       const badge = byId('routeRiskBadge');
       if (badge) {
         badge.textContent = 'Menunggu Titik B';
@@ -1015,10 +1175,6 @@
 
     setText('routeEndpoints', `${res.pointA.nama_lokasi} → ${res.pointB.nama_lokasi}`);
     setText('routeDistanceVal', `${res.jarak.jarakKm.toFixed(2)} km`);
-    setText(
-      'routeMotorVal',
-      `~${res.jarak.menitMotor} mnt (sepeda ~${res.jarak.menitSepeda} mnt)`
-    );
 
     const badge = byId('routeRiskBadge');
     if (badge) {
@@ -1037,7 +1193,6 @@
   function resetRouteReadout() {
     setText('routeEndpoints', 'Pilih 2 titik lokasi pada peta');
     setText('routeDistanceVal', '— km');
-    setText('routeMotorVal', '— mnt');
     const badge = byId('routeRiskBadge');
     if (badge) {
       badge.textContent = 'Siap Ukur';
@@ -1047,6 +1202,16 @@
       'routeRiskMessage',
       'Klik marker lokasi asal lalu klik marker lokasi tujuan untuk menghitung jarak sferis Haversine dan mengevaluasi irisan buffer hujan 2 km.'
     );
+  }
+
+  function setPanduanOpen(shouldOpen) {
+    const panel = byId('panelPanduan');
+    const btn = byId('btnPanduan');
+    if (!panel || !btn) return;
+    const open = Boolean(shouldOpen);
+    panel.hidden = !open;
+    btn.classList.toggle('is-active', open);
+    btn.setAttribute('aria-expanded', String(open));
   }
 
   function bindControls() {
@@ -1109,6 +1274,30 @@
     if (btnHarian) btnHarian.addEventListener('click', () => setMode('harian'));
     if (btnAnalis) btnAnalis.addEventListener('click', () => setMode('analis'));
 
+    const btnPanduan = byId('btnPanduan');
+    const btnTutupPanduan = byId('btnTutupPanduan');
+    if (btnPanduan) {
+      btnPanduan.addEventListener('click', function () {
+        const panel = byId('panelPanduan');
+        setPanduanOpen(Boolean(panel && panel.hidden));
+      });
+    }
+    if (btnTutupPanduan) {
+      btnTutupPanduan.addEventListener('click', function () {
+        setPanduanOpen(false);
+        if (btnPanduan) btnPanduan.focus();
+      });
+    }
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        const panel = byId('panelPanduan');
+        if (panel && !panel.hidden) {
+          setPanduanOpen(false);
+          if (btnPanduan) btnPanduan.focus();
+        }
+      }
+    });
+
     // Kontrol Raster (Mode Analis)
     const rasterBtns = [byId('btnRasterIdw'), byId('btnRasterLst'), byId('btnRasterOff')];
     for (let i = 0; i < rasterBtns.length; i += 1) {
@@ -1117,6 +1306,24 @@
       rBtn.addEventListener('click', function () {
         const jenis = rBtn.getAttribute('data-raster') || 'none';
         _state.jenisRaster = jenis;
+        if (
+          !_userAdjustedOpacity &&
+          jenis !== 'none' &&
+          _data.rasterMeta &&
+          _data.rasterMeta.layers &&
+          _data.rasterMeta.layers[jenis]
+        ) {
+          const defOp = Number(_data.rasterMeta.layers[jenis].opacity_default);
+          if (Number.isFinite(defOp)) {
+            _state.rasterOpacity = Math.max(0, Math.min(1, defOp));
+            const sliderEl = byId('opacitySlider');
+            if (sliderEl) {
+              const pct = Math.round(_state.rasterOpacity * 100);
+              sliderEl.value = String(pct);
+              setText('opacityValue', `${pct}%`);
+            }
+          }
+        }
         for (let k = 0; k < rasterBtns.length; k += 1) {
           if (rasterBtns[k]) {
             rasterBtns[k].classList.toggle('is-active', rasterBtns[k] === rBtn);
@@ -1134,6 +1341,7 @@
       opSlider.value = String(Math.round(_state.rasterOpacity * 100));
       setText('opacityValue', `${opSlider.value}%`);
       opSlider.addEventListener('input', function () {
+        _userAdjustedOpacity = true;
         const pct = Number(opSlider.value);
         _state.rasterOpacity = Math.max(0, Math.min(1, pct / 100));
         setText('opacityValue', `${pct}%`);
@@ -1218,14 +1426,19 @@
       });
     }
 
+    const toggleAllBtn = byId('btnToggleSemuaLaporan');
+    if (toggleAllBtn) {
+      toggleAllBtn.addEventListener('click', function () {
+        _showAllReports = !_showAllReports;
+        renderReportFeed();
+      });
+    }
+
     const clearLocalBtn = document.querySelector('.js-clear-local-reports');
     if (clearLocalBtn) {
       clearLocalBtn.addEventListener('click', function () {
-        try {
-          if (root.localStorage) root.localStorage.removeItem(STORAGE_KEY);
-        } catch (_err) {
-          // Abaikan pembatasan storage
-        }
+        clearAllLocalReportsStorage();
+        _showAllReports = false;
         _data.laporanSemua = _data.laporanSeed.slice();
         renderReportFeed();
         root.MeteoMap.renderMarkerLaporan(_data.laporanSemua, _data.lokasiById);

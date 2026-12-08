@@ -18,6 +18,7 @@ Membaca basis data SQLite 3NF (data/meteoday.db) dan menjalankan:
      - img/analitik/boxplot_<id_lokasi>.png  (10 file, 8 blok 3 jam diurnal 7 hari)
 
 ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8.
+Dosen Pengampu: Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
 """
 
 from __future__ import annotations
@@ -497,35 +498,40 @@ def export_vector_and_json_datasets(
         json.dumps(aturan_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.5 data/laporan_awal.json (5 laporan seed dari tb_laporan_warga)
+    # 3.5 data/laporan_awal.json (laporan seed & warga dari tb_laporan_warga)
     laporan_list = []
     for _, r in df_laporan.iterrows():
+        rep_id = int(r["id_laporan"])
         laporan_list.append(
             {
-                "id_laporan": int(r["id_laporan"]),
+                "id_laporan": rep_id,
                 "id_lokasi": str(r["id_lokasi"]),
                 "nama_pelapor": str(r["nama_pelapor"]),
                 "kondisi": str(r["kondisi"]),
                 "catatan": str(r["catatan"]) if not pd.isna(r["catatan"]) else "",
                 "waktu_lapor": str(r["waktu_lapor"]),
-                "sumber": "seed",
+                "sumber": "seed" if rep_id <= 5 else "server",
             }
         )
     (data_dir / "laporan_awal.json").write_text(
         json.dumps(laporan_list, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.6 data/heatmap_mingguan.json (Matriks 7 hari Sen-Min x 24 jam per lokasi & rata Cekungan)
-    df_hm = df_cuaca.copy()
-    df_hm["weekday_idx"] = pd.to_datetime(df_hm["tanggal"]).dt.weekday  # 0=Sen .. 6=Min
+    # 3.6 data/heatmap_mingguan.json (Matriks 7 hari kronologis H-6..Hari Aktif x 24 jam)
+    weekday_names_id = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
+    sorted_dates = sorted(str(d) for d in df_cuaca["tanggal"].unique())
+    chrono_labels: list[str] = []
+    for iso_d in sorted_dates:
+        d_obj = dt.date.fromisoformat(iso_d)
+        chrono_labels.append(f"{weekday_names_id[d_obj.weekday()]} {d_obj.day:02d}/{d_obj.month:02d}")
 
     per_lokasi_hm: dict[str, list[list[float]]] = {}
     all_matrices = []
     for lid in df_lokasi["id_lokasi"]:
-        sub = df_hm[df_hm["id_lokasi"] == lid]
+        sub = df_cuaca[df_cuaca["id_lokasi"] == lid]
         piv = (
-            sub.pivot_table(index="weekday_idx", columns="jam", values="hujan_mm", aggfunc="mean")
-            .reindex(index=range(7), columns=range(24), fill_value=0.0)
+            sub.pivot_table(index="tanggal", columns="jam", values="hujan_mm", aggfunc="mean")
+            .reindex(index=sorted_dates, columns=range(24), fill_value=0.0)
             .fillna(0.0)
         )
         mat = [[round(float(v), 2) for v in row] for row in piv.to_numpy()]
@@ -540,7 +546,8 @@ def export_vector_and_json_datasets(
         "meta": {
             "parameter": "curah_hujan_rerata_mm",
             "satuan": "mm/jam",
-            "hari_labels": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+            "hari_labels": chrono_labels,
+            "tanggal_urut": sorted_dates,
             "jam_labels": list(range(24)),
             "nilai_min": 0.0,
             "nilai_max": max_val,
