@@ -3,7 +3,7 @@
  * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8
  *
  * Fitur Kartografi & Spasial (Materi Minggu 03, 04, 13):
- *   - 3 Basemap via L.control.layers: CartoDB Positron (default), OSM Standard, Google Satellite
+ *   - 3 Basemap via L.control.layers: Esri World Topo (default), OSM Standard, Google Satellite
  *   - Anatomi Peta: Skala metrik, Panah Utara SVG minimalis, Legenda Kartografi Collapsible
  *   - 4 Overlay Layer utama + Laporan Warga:
  *       1) layerMarker  : 10 lencana skor L.divIcon (tanpa pin default Leaflet)
@@ -525,13 +525,13 @@
       _resizeObserver.observe(_map.getContainer());
     }
 
-    // 3 Basemap Resmi via L.control.layers
-    const basemapPositron = L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    // 3 Basemap Resmi via L.control.layers (bebas API key)
+    const basemapEsriTopo = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
-        attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-        subdomains: 'abcd',
-        maxZoom: 20,
+        attribution:
+          'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+        maxZoom: 18,
       }
     );
     const basemapOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -547,7 +547,7 @@
       }
     );
 
-    basemapPositron.addTo(_map);
+    basemapEsriTopo.addTo(_map);
 
     // 4 Overlay Layer Utama + Laporan Warga
     _layerZona = L.layerGroup().addTo(_map);
@@ -559,7 +559,7 @@
     _layerLaporan = L.layerGroup().addTo(_map);
 
     const baseLayers = {
-      'CartoDB Positron': basemapPositron,
+      'Esri World Topo': basemapEsriTopo,
       'OpenStreetMap Standard': basemapOsm,
       'Google Satellite': basemapSatellite,
     };

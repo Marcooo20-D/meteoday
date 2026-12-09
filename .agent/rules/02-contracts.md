@@ -338,7 +338,7 @@ Mendukung Browser (`window.MeteoLogic`) & Node.js (`module.exports`).
 
 - `init(containerId, options)`
   - Input: `containerId` (default `'map'`), `options` (`{ onSelectLokasi: (id_lokasi) => void, onMapClickCoord: (dmsRes, lat, lng, sourceLabel) => void, onRouteMeasured: (res) => void, onRouteCleared: () => void, rasterMeta?: object }`).
-  - Setup pusat `[-6.889487, 107.609931]`, `zoom: 12`, `minZoom: 10`, `maxZoom: 18`, 3 basemap (`CartoDB Positron`, `OpenStreetMap Standard`, `Google Satellite`), 4+ overlay layer, skala metrik, panah utara SVG, legenda collapsible. Return: `L.Map`.
+  - Setup pusat `[-6.889487, 107.609931]`, `zoom: 12`, `minZoom: 10`, `maxZoom: 18`, 3 basemap (`Esri World Topo`, `OpenStreetMap Standard`, `Google Satellite`), 4+ overlay layer, skala metrik, panah utara SVG, legenda collapsible. Return: `L.Map`.
 - `renderMarkers(daftarLokasi, mapCuacaJamAktif, skorByLokasi, options)`
   - Input: `daftarLokasi`, `mapCuacaJamAktif`, `skorByLokasi` (`Record<id_lokasi, { obs, hasil }>`), `options` (`{ activeLocationId: string, hanyaAman: boolean, batasSkor?: number }`). Return: `void`.
 - `renderZonaChoropleth(zonaGeoJson, statsByZona)`
