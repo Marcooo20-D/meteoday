@@ -1,10 +1,3 @@
-"""METEODAY — Backend Lokal Opsional Flask + SQLite 3NF.
-
-Menyajikan aset statis meteoday/ dan endpoint: /api/health, /api/cuaca, /api/laporan.
-ME3105 Sistem Informasi Meteorologi, FITB ITB (2026) — Kelompok 8.
-Dosen Pengampu: Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
-"""
-
 from __future__ import annotations
 
 import datetime as dt
@@ -114,7 +107,6 @@ def api_laporan():
         if not (2 <= len(nama) <= 60) or kondisi not in VALID_KONDISI or not (5 <= len(catatan) <= 180):
             return jsonify({"error": "Isian nama (2–60), kondisi, atau catatan (5–180) tidak valid."}), 400
 
-        # Gunakan waktu WIB aktual (real-time) saat pelaporan dikirim, bukan jam slider cuaca
         now_wib = dt.datetime.now(WIB_TZ)
         waktu_wib = now_wib.isoformat(timespec="seconds")
         cur = conn.execute(

@@ -1,34 +1,11 @@
--- ============================================================================
--- METEODAY — Skema Basis Data Relasional 3NF (SQLite)
--- ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026)
--- Dosen Pengampu : Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
--- Kelompok 8     : Atiqah Azalia Nibroos (12824054), Gias Sabik Putra Ellegi (12824055),
---                  Yohanida Azahra Rahmadewi (12824056), Desi Natalia Sagala (12824057),
---                  Ghazazka Razki Gunawan (12824058), Muhammad Asyrofi (12824059),
---                  Abiel Diva Ayu Nurani (12824064)
--- ============================================================================
--- Kaidah Normalisasi (1NF -> 2NF -> 3NF):
---   * 1NF : Setiap kolom bersifat atomik (koordinat terpisah lat_dd/lon_dd,
---           waktu terpecah tanggal/jam/waktu_wib, 1 observasi per baris).
---   * 2NF : Tidak ada ketergantungan parsial terhadap kunci primer.
---   * 3NF : Tidak ada ketergantungan transitif (atribut kecamatan seperti
---           nama_kecamatan & luas_km2 hanya tersimpan pada tb_zona, bukan
---           diduplikasi pada tb_lokasi maupun tb_cuaca).
--- Sistem Referensi Koordinat: WGS 84 (EPSG:4326)
--- ============================================================================
-
 PRAGMA foreign_keys = ON;
 
--- Bersihkan tabel secara aman (urutan terbalik dari ketergantungan FK)
 DROP TABLE IF EXISTS tb_laporan_warga;
 DROP TABLE IF EXISTS tb_cuaca;
 DROP TABLE IF EXISTS tb_aturan_aktivitas;
 DROP TABLE IF EXISTS tb_lokasi;
 DROP TABLE IF EXISTS tb_zona;
 
--- ============================================================================
--- 1. TABEL ZONA KECAMATAN (tb_zona) — 8 Zona Cekungan Bandung (Z01-Z08)
--- ============================================================================
 CREATE TABLE tb_zona (
     id_zona        TEXT PRIMARY KEY,
     nama_kecamatan TEXT NOT NULL UNIQUE,
@@ -36,9 +13,6 @@ CREATE TABLE tb_zona (
     geom_polygon   TEXT NOT NULL
 );
 
--- ============================================================================
--- 2. TABEL TITIK LOKASI AKTIVITAS (tb_lokasi) — 10 Titik Strategis (LOC01-LOC10)
--- ============================================================================
 CREATE TABLE tb_lokasi (
     id_lokasi   TEXT PRIMARY KEY,
     id_zona     TEXT NOT NULL
@@ -52,9 +26,6 @@ CREATE TABLE tb_lokasi (
     elevasi_m   INTEGER NOT NULL CHECK (elevasi_m > 0)
 );
 
--- ============================================================================
--- 3. TABEL OBSERVASI CUACA PER JAM (tb_cuaca) — 10 Lokasi x 7 Hari x 24 Jam
--- ============================================================================
 CREATE TABLE tb_cuaca (
     id_obs         INTEGER PRIMARY KEY AUTOINCREMENT,
     id_lokasi      TEXT NOT NULL
@@ -76,9 +47,6 @@ CREATE TABLE tb_cuaca (
 CREATE INDEX idx_cuaca_lokasi_tgl_jam
     ON tb_cuaca (id_lokasi, tanggal, jam);
 
--- ============================================================================
--- 4. TABEL ATURAN AMBANG BATAS AKTIVITAS (tb_aturan_aktivitas) — Tabel 2 Laporan
--- ============================================================================
 CREATE TABLE tb_aturan_aktivitas (
     id_aktivitas      TEXT PRIMARY KEY,
     nama_aktivitas    TEXT NOT NULL,
@@ -96,9 +64,6 @@ CREATE TABLE tb_aturan_aktivitas (
     catatan_bahaya    TEXT
 );
 
--- ============================================================================
--- 5. TABEL LAPORAN CUACA WARGA (tb_laporan_warga)
--- ============================================================================
 CREATE TABLE tb_laporan_warga (
     id_laporan   INTEGER PRIMARY KEY AUTOINCREMENT,
     id_lokasi    TEXT NOT NULL
@@ -120,9 +85,6 @@ CREATE TABLE tb_laporan_warga (
     waktu_lapor  TEXT NOT NULL
 );
 
--- ============================================================================
--- DATA MASTER 1: 8 ZONA KECAMATAN (Poligon GeoJSON RFC 7946 [lon, lat], WGS 84)
--- ============================================================================
 INSERT INTO tb_zona (id_zona, nama_kecamatan, luas_km2, geom_polygon) VALUES
 ('Z01', 'Coblong', 7.43,
  '{"type":"Polygon","coordinates":[[[107.5975,-6.8640],[107.6130,-6.8630],[107.6245,-6.8745],[107.6230,-6.8940],[107.6140,-6.8975],[107.6010,-6.8960],[107.5965,-6.8810],[107.5975,-6.8640]]]}'),
@@ -141,9 +103,6 @@ INSERT INTO tb_zona (id_zona, nama_kecamatan, luas_km2, geom_polygon) VALUES
 ('Z08', 'Gedebage', 9.58,
  '{"type":"Polygon","coordinates":[[[107.6820,-6.9275],[107.7190,-6.9265],[107.7280,-6.9445],[107.7220,-6.9625],[107.6850,-6.9635],[107.6800,-6.9440],[107.6820,-6.9275]]]}');
 
--- ============================================================================
--- DATA MASTER 2: 10 TITIK LOKASI STRATEGIS CEKUNGAN BANDUNG (LOC01-LOC10)
--- ============================================================================
 INSERT INTO tb_lokasi (id_lokasi, id_zona, nama_lokasi, kategori, lat_dd, lon_dd, elevasi_m) VALUES
 ('LOC01', 'Z01', 'ITB Ganesha',        'Kampus',         -6.889487, 107.609931,  768),
 ('LOC02', 'Z02', 'Lapangan Gasibu',    'Olahraga',       -6.900320, 107.618740,  735),
@@ -156,9 +115,6 @@ INSERT INTO tb_lokasi (id_lokasi, id_zona, nama_lokasi, kategori, lat_dd, lon_dd
 ('LOC09', 'Z04', 'Punclut',            'Wisata Alam',    -6.842800, 107.622400, 1120),
 ('LOC10', 'Z08', 'Gedebage',           'Dataran Rendah', -6.943500, 107.702000,  668);
 
--- ============================================================================
--- DATA MASTER 3: 5 ATURAN KELAYAKAN AKTIVITAS HARIAN (Tabel 2 Laporan ME3105)
--- ============================================================================
 INSERT INTO tb_aturan_aktivitas (
     id_aktivitas, nama_aktivitas,
     hujan_ideal_max, hujan_waspada_max,
@@ -208,9 +164,6 @@ INSERT INTO tb_aturan_aktivitas (
     'Hujan > 5 mm/jam atau angin > 12 m/s. Disertai kewaspadaan tinggi terhadap potensi sambaran petir dan gangguan instrumen.'
 );
 
--- ============================================================================
--- DATA AWAL 4: 5 LAPORAN CUACA WARGA / MAHASISWA CEKUNGAN BANDUNG
--- ============================================================================
 INSERT INTO tb_laporan_warga (id_lokasi, nama_pelapor, kondisi, catatan, waktu_lapor) VALUES
 ('LOC01', 'Nabila R.',       'Gerimis',       'Gerbang depan ITB sama sekitaran Labtek udah mulai gerimis merata, aspal agak licin.', '2026-04-15T15:40:00+07:00'),
 ('LOC05', 'Siti Nurhaliza',  'Hujan Lebat',   'Sekitar Alun-Alun Lembang hujan deras banget, berkabut tipis, jarak pandang pendek.', '2026-04-15T15:52:00+07:00'),

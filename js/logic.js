@@ -1,15 +1,3 @@
-/**
- * METEODAY — Mesin Logika Aktivitas & Utilitas Geospasial (window.MeteoLogic)
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8
- *
- * Materi:
- *   - Minggu 03: Sistem Koordinat & Konversi Presisi DD ke DMS (carry-over guard 60")
- *   - Minggu 04: Analisis Spasial (Jarak Haversine, Evaluasi Buffer Rute 2 km)
- *   - Minggu 09: Percabangan if-else & Operator Logika (&&, ||), Array.filter()
- *
- * Mendukung Browser (window.MeteoLogic) dan Node.js (module.exports) tanpa akses DOM.
- * Kontrak antarmuka publik: .agent/rules/02-contracts.md
- */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) {
@@ -68,7 +56,6 @@
     'Genangan',
   ]);
 
-  // Fallback default identik Tabel 2 Laporan ME3105 & data/aturan.json
   const DEFAULT_ATURAN = Object.freeze({
     kategori_skor: { ideal_min: 75, waspada_min: 45 },
     aktivitas: [
@@ -169,9 +156,6 @@
     };
   }
 
-  /**
-   * Memuat konfigurasi ambang batas dari data/aturan.json (array aktivitas atau objek penuh).
-   */
   function setAturan(daftarAturan) {
     if (!daftarAturan) {
       _aturanAktif = cloneAturan(DEFAULT_ATURAN);
@@ -520,7 +504,6 @@
       }
       return bentukHasil('jemur', 'tidak_disarankan', skor, penalti, rek);
     } else if (isNight) {
-      // Malam hari tanpa radiasi surya: tidak boleh diklasifikasikan Ideal untuk menjemur luar ruang
       skor -= 44;
       penalti.push('Malam hari tanpa penyinaran matahari');
       if (obs.rh >= rhIdeal) {
@@ -785,9 +768,6 @@
     }
   }
 
-  /**
-   * 2. Menghitung skor kelayakan 1 aktivitas harian berdasarkan Tabel 2 Laporan ME3105.
-   */
   function hitungSkorAktivitas(dataCuaca, kodeAktivitas, aturanOpsional) {
     const rule = resolveRule(kodeAktivitas, aturanOpsional);
     if (!rule) {
@@ -804,9 +784,6 @@
     throw new Error(`Evaluator tidak tersedia untuk: ${kodeAktivitas}`);
   }
 
-  /**
-   * 3. Menghitung skor kelayakan untuk kelima aktivitas harian sekaligus.
-   */
   function hitungSemuaAktivitas(dataCuaca, aturanOpsional) {
     const out = {};
     for (let i = 0; i < ACTIVITIES.length; i += 1) {
@@ -869,9 +846,6 @@
     return ranked[0];
   }
 
-  /**
-   * 4. Menghitung proporsi jam Ideal, Waspada, Tidak Disarankan dalam 24 jam + rentang jam terbaik fisis.
-   */
   function hitungProporsiJam24(arrayCuaca24Jam, kodeAktivitas, aturanOpsional) {
     const list = Array.isArray(arrayCuaca24Jam) ? arrayCuaca24Jam : [];
     let ideal = 0;
@@ -898,12 +872,9 @@
     let bestRun = null;
 
     if (kodeAktivitas === 'jemur') {
-      // Jemur WAJIB hanya memilih jendela radiasi matahari efektif 08:00–15:00 WIB
       const jemurIdeal = idealEntries.filter((e) => e.jam >= 8 && e.jam <= 15);
       bestRun = pilihRentangTerbaik(bangunRentangKontigu(jemurIdeal));
     } else if (kodeAktivitas === 'olahraga') {
-      // Prioritaskan jendela pagi (05:00–09:00 WIB, toleransi kontigu hingga 10:00) atau sore (16:00–18:00)
-      // dan hindari memilih tengah hari (11:00–14:00) bila pagi/sore sama-sama Ideal
       const pagiInti = idealEntries.filter((e) => e.jam >= 5 && e.jam <= 9);
       const pagiExt = idealEntries.filter((e) => e.jam >= 5 && e.jam <= 10);
       const sore = idealEntries.filter((e) => e.jam >= 16 && e.jam <= 18);
@@ -925,13 +896,11 @@
         bestRun = pilihRentangTerbaik(bangunRentangKontigu(idealEntries));
       }
     } else if (kodeAktivitas === 'wisata' || kodeAktivitas === 'lapangan') {
-      // Prioritaskan jam terang 06:00–17:00 WIB
       const terangIdeal = idealEntries.filter((e) => e.jam >= 6 && e.jam <= 17);
       bestRun =
         pilihRentangTerbaik(bangunRentangKontigu(terangIdeal)) ||
         pilihRentangTerbaik(bangunRentangKontigu(idealEntries));
     } else {
-      // Komuter motor: prioritaskan jam aktivitas 06:00–20:00 WIB
       const aktifIdeal = idealEntries.filter((e) => e.jam >= 6 && e.jam <= 20);
       bestRun =
         pilihRentangTerbaik(bangunRentangKontigu(aktifIdeal)) ||
@@ -969,7 +938,6 @@
     let min = Math.floor(minFloat);
     let sec = Number(((minFloat - min) * 60).toFixed(2));
 
-    // 60-second carry-over guard: cegah 59.999" tampil sebagai 60.00"
     if (sec >= 60) {
       sec = 0;
       min += 1;
@@ -990,9 +958,6 @@
     };
   }
 
-  /**
-   * 5. Konversi presisi Decimal Degrees (DD) ke Degrees-Minutes-Seconds (DMS).
-   */
   function konversiDDkeDMS(lat, lon) {
     const latDms = komponenDDkeDMS(lat, 'LU', 'LS');
     const lonDms = komponenDDkeDMS(lon, 'BT', 'BB');
@@ -1005,9 +970,6 @@
     };
   }
 
-  /**
-   * 6. Menghitung jarak sferis Haversine (km) antar-dua koordinat WGS 84.
-   */
   function hitungJarakHaversine(lat1, lon1, lat2, lon2) {
     const R = 6371.0;
     const toRad = (deg) => (Number(deg) * Math.PI) / 180;
@@ -1061,10 +1023,6 @@
     return null;
   }
 
-  /**
-   * 7. Evaluasi risiko hujan sepanjang segmen garis koridor rute A -> B
-   *    terhadap buffer radius 2 km seluruh stasiun yang sedang hujan >= 5 mm/jam.
-   */
   function evaluasiRisikoRute(titikA, titikB, daftarLokasi, mapCuacaJamAktif) {
     const latA = Number(titikA.lat_dd ?? titikA.lat);
     const lonA = Number(titikA.lon_dd ?? titikA.lon);
@@ -1134,9 +1092,6 @@
     };
   }
 
-  /**
-   * 8. Menyaring lokasi aman/ideal menggunakan Array.prototype.filter() (Materi Minggu 09).
-   */
   function filterLokasiAman(daftarLokasi, mapCuacaJamAktif, kodeAktivitas, batasSkor = 75) {
     const lokasiArr = Array.isArray(daftarLokasi) ? daftarLokasi : [];
     const hasil = [];
@@ -1153,9 +1108,6 @@
     return hasil.length === lolos.length ? hasil : hasil;
   }
 
-  /**
-   * 9. Konversi derajat arah asal angin (0–359°) ke 8 arah mata angin Indonesia.
-   */
   function arahAnginKeKompas(deg) {
     const norm = ((Number(deg) % 360) + 360) % 360;
     const sektor = [
@@ -1172,9 +1124,6 @@
     return sektor[idx];
   }
 
-  /**
-   * Validasi ganda formulir laporan cuaca warga sesuai schema.sql & 02-contracts.md.
-   */
   function validasiLaporanWarga(payload, lokasiList) {
     const errors = [];
     const data = payload || {};

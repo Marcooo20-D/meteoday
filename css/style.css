@@ -1,15 +1,4 @@
-/*
- * ============================================================================
- * METEODAY — Stylesheet Utama (CSS3 Eksternal Murni, Zero Framework)
- * Identitas : Sky Blue, Cloud White, & Scarlet Red (Swiss Atmospheric Instrument)
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026)
- * Kontrak   : .agent/rules/02-contracts.md
- * Panduan   : .agent/skills/meteoday-editorial-ui/SKILL.md
- * ============================================================================
- */
-
 :root {
-  /* Sky Blue — Fondasi & Atmosfer Utama */
   --bg-canvas: #E2F1FC;
   --bg-surface: #FBFDFF;
   --bg-card: #FFFFFF;
@@ -18,7 +7,6 @@
   --border-hairline: #B9D7EE;
   --border-strong: #6A9AC0;
 
-  /* Topbar & Aksen Interaktif Sky Blue */
   --topbar-bg: #0B6EC4;
   --topbar-bg-end: #1580D8;
   --topbar-border: #08559A;
@@ -27,24 +15,20 @@
   --accent-tint: #EDF6FD;
   --accent-tint-strong: #DCEFFA;
 
-  /* Tinta Tipografi (Biru-Laut Gelap, bukan abu-abu Tailwind generik) */
   --text-primary: #0D2235;
   --text-secondary: #3C556E;
   --text-muted: #5A748E;
 
-  /* Scarlet Red — Aksen Fokal Tegas & Peringatan Cuaca */
   --scarlet: #DC2626;
   --scarlet-bright: #E02424;
   --scarlet-dark: #B91C1C;
 
-  /* Status Kelayakan (Buletin Teknis Tajam — Nol Soft Pastel) */
   --status-ideal: #15803D;
   --status-waspada: #C27803;
   --status-waspada-accent: #D97706;
   --status-bahaya: #DC2626;
   --status-bahaya-dark: #B91C1C;
 
-  /* Tipografi & Geometri */
   --font-heading: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'General Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
@@ -52,7 +36,6 @@
   --radius-md: 6px;
 }
 
-/* Reset & Dasar Dokumen */
 *,
 *::before,
 *::after {
@@ -108,7 +91,6 @@ textarea:focus-visible {
   outline-offset: 1px;
 }
 
-/* Utilitas Tipografi Numerik & Aksesibilitas */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -121,7 +103,6 @@ textarea:focus-visible {
   border: 0;
 }
 
-/* JetBrains Mono + tabular-nums khusus untuk angka & data teknis */
 .mono-val,
 .time-readout,
 .score-readout,
@@ -143,9 +124,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* ============================================================================
- * 1. TOP COMMAND BAR (Sky Blue Solid/Atmosfer Halus + Garis Atas Scarlet Red)
- * ============================================================================ */
 .topbar {
   position: sticky;
   top: 0;
@@ -222,7 +200,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Scrubber Waktu Diurnal di atas Sky Blue */
 .topbar__scrubber {
   display: flex;
   align-items: center;
@@ -334,7 +311,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Grup Kanan Topbar: Tombol Panduan + Segmented Mode Harian / Mode Analis */
 .topbar__actions {
   display: inline-flex;
   align-items: center;
@@ -370,7 +346,6 @@ textarea:focus-visible {
   color: var(--accent-primary);
 }
 
-/* Segmented Control Mode Harian / Mode Analis */
 .mode-switch {
   display: inline-flex;
   border: 1px solid rgba(255, 255, 255, 0.44);
@@ -406,7 +381,6 @@ textarea:focus-visible {
   color: var(--accent-primary);
 }
 
-/* Banner non-intrusif saat dibuka lewat protokol file:// */
 .file-protocol-banner {
   display: flex;
   align-items: center;
@@ -442,9 +416,6 @@ textarea:focus-visible {
   gap: 8px;
 }
 
-/* ============================================================================
- * 2. ACTIVITY & SPATIAL ACTION BAR (Cloud White di bawah Sky Blue Topbar)
- * ============================================================================ */
 .control-strip {
   display: flex;
   align-items: center;
@@ -525,7 +496,6 @@ textarea:focus-visible {
   accent-color: var(--accent-primary);
 }
 
-/* Counter teknis tajam (putih + aksen hijau, nol pastel) */
 .count-pill {
   padding: 1px 6px;
   font-size: 0.7rem;
@@ -573,9 +543,6 @@ textarea:focus-visible {
   color: #FFFFFF;
 }
 
-/* ============================================================================
- * 2B. PANEL PANDUAN PENGGUNA PORTAL (Swiss Atmospheric Instrument Guide)
- * ============================================================================ */
 .guide-band {
   margin: 10px 12px 0;
   background-color: var(--bg-surface);
@@ -653,9 +620,6 @@ textarea:focus-visible {
   color: var(--text-primary);
 }
 
-/* ============================================================================
- * 3. PRIMARY SPLIT WORKSTATION (Cloud White di atas Kanvas Sky Blue #E2F1FC)
- * ============================================================================ */
 .workstation {
   position: relative;
   z-index: 1;
@@ -669,7 +633,6 @@ textarea:focus-visible {
   overflow: clip;
 }
 
-/* --- Panel Kiri: Spatial Canvas --- */
 .spatial-panel {
   display: flex;
   flex-direction: column;
@@ -678,7 +641,6 @@ textarea:focus-visible {
   border-right: 1px solid var(--border-hairline);
 }
 
-/* Strip Ringkasan Sinoptik Cekungan (1 baris kompak di atas peta) */
 .synoptic-strip {
   display: flex;
   align-items: center;
@@ -757,7 +719,6 @@ textarea:focus-visible {
   z-index: 1;
 }
 
-/* Strip Telemetri Koordinat */
 .telemetry-strip {
   display: flex;
   align-items: center;
@@ -801,7 +762,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Strip Pengukuran Rute */
 .route-strip {
   padding: 10px 14px;
   background-color: var(--bg-subtle);
@@ -840,7 +800,6 @@ textarea:focus-visible {
   color: var(--text-secondary);
 }
 
-/* Strip Kontrol Raster (Mode Analis) */
 .raster-strip {
   padding: 8px 12px;
   background-color: var(--bg-subtle);
@@ -945,7 +904,6 @@ textarea:focus-visible {
   border-radius: 2px;
 }
 
-/* --- Panel Kanan: Station Telemetry & Charts Inspector --- */
 .inspector-panel {
   display: flex;
   flex-direction: column;
@@ -1009,9 +967,6 @@ textarea:focus-visible {
   color: var(--text-primary);
 }
 
-/* ============================================================================
- * INDIKATOR STATUS BULETIN TEKNIS TAJAM (Nol Soft Pastel AI Badges)
- * ============================================================================ */
 .category-badge,
 .status-tag {
   display: inline-flex;
@@ -1025,7 +980,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Ideal (75-100): putih bersih, border 1.5px #15803D, garis kiri 3.5px #15803D, teks gelap */
 .category-badge[data-status="ideal"],
 .status-tag[data-status="ideal"] {
   color: var(--text-primary);
@@ -1034,7 +988,6 @@ textarea:focus-visible {
   border-left: 3.5px solid var(--status-ideal);
 }
 
-/* Waspada (45-74): putih bersih, border 1.5px #C27803, garis kiri 3.5px #D97706, teks gelap */
 .category-badge[data-status="waspada"],
 .status-tag[data-status="waspada"] {
   color: var(--text-primary);
@@ -1043,7 +996,6 @@ textarea:focus-visible {
   border-left: 3.5px solid var(--status-waspada-accent);
 }
 
-/* Tidak Disarankan (< 45): solid Scarlet Red #DC2626 dengan teks Cloud White #FFFFFF */
 .category-badge[data-status="tidak_disarankan"],
 .status-tag[data-status="tidak_disarankan"] {
   color: #FFFFFF;
@@ -1051,7 +1003,6 @@ textarea:focus-visible {
   border: 1.5px solid var(--scarlet-dark);
 }
 
-/* Strip 4 Parameter Meteorologi (Grid 4 Kolom Hairline 1px) */
 .meteo-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1086,7 +1037,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-/* Blok Rekomendasi Operasional */
 .advisory-block {
   padding: 8px 14px;
   border-bottom: 1px solid var(--border-hairline);
@@ -1133,7 +1083,6 @@ textarea:focus-visible {
   color: var(--text-muted);
 }
 
-/* Blok 3 Grafik Chart.js (Tinggi Terkalibrasi 1440x900 & 1280x720) */
 .chart-block {
   padding: 7px 14px;
   border-bottom: 1px solid var(--border-hairline);
@@ -1223,9 +1172,6 @@ textarea:focus-visible {
   color: var(--border-strong);
 }
 
-/* ============================================================================
- * HEADER SEKSI STANDAR (Title Case Natural — Nol Eyebrow Monospace)
- * ============================================================================ */
 .section-bar {
   display: flex;
   align-items: flex-end;
@@ -1288,9 +1234,6 @@ textarea:focus-visible {
   border-color: var(--accent-primary);
 }
 
-/* ============================================================================
- * 4. MODE ANALIS DRAWER / BAND
- * ============================================================================ */
 .analis-band {
   margin: 10px 12px;
   background-color: var(--bg-surface);
@@ -1356,7 +1299,6 @@ textarea:focus-visible {
   border-top: 1px solid var(--border-hairline);
 }
 
-/* Matriks Heatmap 7 Hari x 24 Jam Selebar Penuh */
 .heatmap-band {
   width: 100%;
   max-width: 100%;
@@ -1503,9 +1445,6 @@ textarea:focus-visible {
   border-radius: 2px;
 }
 
-/* ============================================================================
- * 5. MATRIKS PERBANDINGAN 10 LOKASI (Scientific Ledger)
- * ============================================================================ */
 .ledger-section {
   margin: 10px 12px;
   background-color: var(--bg-surface);
@@ -1623,9 +1562,6 @@ textarea:focus-visible {
   color: var(--text-secondary);
 }
 
-/* ============================================================================
- * 6. OBSERVASI WARGA & EDUKASI CUACA EKSTREM (Grid 2 Kolom 1:1)
- * ============================================================================ */
 .community-section {
   position: relative;
   z-index: 1;
@@ -1735,7 +1671,6 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
-/* Feed 5 Laporan Terbaru */
 .report-log-wrap {
   margin-top: 16px;
   border-top: 1px solid var(--border-hairline);
@@ -1849,7 +1784,6 @@ textarea:focus-visible {
   line-height: 1.44;
 }
 
-/* Video 16:9 Responsif — Facade Thumbnail Asli YouTube + Tombol Play Scarlet Red */
 .video-aspect-box {
   position: relative;
   z-index: 1;
@@ -2017,9 +1951,6 @@ textarea:focus-visible {
   border-radius: 3px;
 }
 
-/* ============================================================================
- * 7. FOOTER KOLOFON AKADEMIK (3 Kolom)
- * ============================================================================ */
 .site-footer {
   display: grid;
   grid-template-columns: 1.1fr 1fr 1.15fr;
@@ -2089,9 +2020,6 @@ textarea:focus-visible {
   color: var(--text-primary);
 }
 
-/* ============================================================================
- * KUSTOMISASI KONTROL & MARKER LEAFLET (Cartographic Precision)
- * ============================================================================ */
 .leaflet-container {
   font-family: var(--font-sans);
   font-size: 0.78rem;
@@ -2159,7 +2087,6 @@ textarea:focus-visible {
   box-shadow: none;
 }
 
-/* Marker Laporan Warga: Berlian #0284C7 */
 .citizen-diamond-pin {
   width: 13px;
   height: 13px;
@@ -2169,7 +2096,6 @@ textarea:focus-visible {
   box-shadow: 0 1px 2px rgba(13, 34, 53, 0.35);
 }
 
-/* Pin Titik A / B Mode Ukur Rute */
 .route-endpoint-pin {
   display: flex;
   align-items: center;
@@ -2186,7 +2112,6 @@ textarea:focus-visible {
   box-shadow: 0 1px 3px rgba(13, 34, 53, 0.32);
 }
 
-/* Legenda Kartografi Collapsible */
 .map-overlay-legend {
   background-color: rgba(251, 253, 255, 0.96);
   border: 1px solid var(--border-hairline);
@@ -2339,9 +2264,6 @@ textarea:focus-visible {
   color: var(--text-primary);
 }
 
-/* ============================================================================
- * BREAKPOINT RESPONSIF (Laptop 720p, Intermediate 1180px/1040px & Mobile)
- * ============================================================================ */
 @media (min-width: 1041px) and (max-height: 780px) {
   .topbar {
     min-height: 44px;

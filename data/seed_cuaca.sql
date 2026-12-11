@@ -1,10 +1,3 @@
--- ============================================================================
--- METEODAY — Backup Data Observasi Cuaca (tb_cuaca)
--- Sumber Data   : openmeteo
--- Tanggal Aktif : 2026-12-11
--- Jumlah Baris  : 1680
--- Dihasilkan otomatis oleh python_pipeline/ingest_data.py
--- ============================================================================
 PRAGMA foreign_keys = ON;
 BEGIN TRANSACTION;
 DELETE FROM tb_cuaca;

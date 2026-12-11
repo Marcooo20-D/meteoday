@@ -1,29 +1,9 @@
-/**
- * ============================================================================
- * METEODAY — Skrip Google Earth Engine (GEE) Ekstraksi MODIS LST Cekungan Bandung
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026)
- * Dosen Pengampu : Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
- * Kelompok 8     : Atiqah Azalia Nibroos (12824054), Gias Sabik Putra Ellegi (12824055),
- *                  Yohanida Azahra Rahmadewi (12824056), Desi Natalia Sagala (12824057),
- *                  Ghazazka Razki Gunawan (12824058), Muhammad Asyrofi (12824059),
- *                  Abiel Diva Ayu Nurani (12824064)
- * ============================================================================
- * Petunjuk Eksekusi:
- *   Salin dan jalankan skrip ini langsung di Google Earth Engine Code Editor
- *   (https://code.earthengine.google.com/). Hasil ekspor offline berformat
- *   EPSG:4326 digunakan sebagai rujukan layer img/raster_lst.png di portal METEODAY.
- * ============================================================================
- */
-
-// 1. Region of Interest (ROI) Cekungan Bandung — Seragam dengan data/raster_meta.json
-//    Format GEE Rectangle: [west_lon, south_lat, east_lon, north_lat] (WGS 84 / EPSG:4326)
 var roiBandung = ee.Geometry.Rectangle(
   [107.560, -6.985, 107.810, -6.780],
   'EPSG:4326',
   false
 );
 
-// 2. Titik 10 Lokasi Strategis METEODAY (LOC01-LOC10) untuk Verifikasi Visual & Sampling
 var stasiunList = [
   ee.Feature(ee.Geometry.Point([107.609931, -6.889487]), {id_lokasi: 'LOC01', nama: 'ITB Ganesha', elevasi_m: 768}),
   ee.Feature(ee.Geometry.Point([107.618740, -6.900320]), {id_lokasi: 'LOC02', nama: 'Lapangan Gasibu', elevasi_m: 735}),
@@ -38,7 +18,6 @@ var stasiunList = [
 ];
 var fcStasiun = ee.FeatureCollection(stasiunList);
 
-// 3. Akuisisi Koleksi MODIS/061/MOD11A2 (Komposit 8-Harian Land Surface Temperature 1 km)
 var startDate = '2025-10-01';
 var endDate   = '2026-04-16';
 
@@ -46,15 +25,9 @@ var modisCol = ee.ImageCollection('MODIS/061/MOD11A2')
   .filterDate(startDate, endDate)
   .filterBounds(roiBandung);
 
-/**
- * Konversi DN MODIS LST_Day_1km -> Derajat Celsius:
- *   T(°C) = (DN * 0.02) - 273.15
- * Saring piksel valid (LST_Day_1km > 0) dan masking awan kasar melalui QC_Day bit 0-1 <= 1.
- */
 function preprocessModisLst(img) {
   var lstRaw = img.select('LST_Day_1km');
   var qc = img.select('QC_Day');
-  // Bit 0-1 (Mandatory QA flags): 0 = Good quality, 1 = Other quality (usable)
   var qaMask = qc.bitwiseAnd(3).lte(1);
   var validMask = lstRaw.gt(0).and(qaMask);
 
@@ -70,10 +43,8 @@ function preprocessModisLst(img) {
 var lstCollection = modisCol.map(preprocessModisLst);
 print('Jumlah citra MODIS/061/MOD11A2 dalam rentang waktu:', lstCollection.size());
 
-// Komposit median musiman (tahan terhadap outlier tutupan awan tropis) dipotong ke ROI
 var lstMedian = lstCollection.median().clip(roiBandung).rename('LST_Day_C');
 
-// 4. Visualisasi di Peta GEE (Palet Termal RdYlBu_r, rentang 21-35 °C seragam web METEODAY)
 var lstVisParams = {
   min: 21.0,
   max: 35.0,
@@ -94,7 +65,6 @@ Map.addLayer(
   '10 Lokasi Strategis METEODAY'
 );
 
-// 5. Statistik Deskriptif (Min, Max, Mean) pada ROI Cekungan Bandung di Console
 var statsReducer = ee.Reducer.minMax().combine({
   reducer2: ee.Reducer.mean(),
   sharedInputs: true
@@ -113,7 +83,6 @@ print('=== STATISTIK MODIS LST SIANG CEKUNGAN BANDUNG (°C) ===');
 print('ROI Bounds [W, S, E, N] :', [107.560, -6.985, 107.810, -6.780]);
 print('Statistik Min/Max/Mean  :', lstStats);
 
-// Ekstraksi sampel nilai LST pada ke-10 titik lokasi METEODAY
 var stasiunLst = lstMedian.sampleRegions({
   collection: fcStasiun,
   scale: 1000,
@@ -121,7 +90,6 @@ var stasiunLst = lstMedian.sampleRegions({
 });
 print('Sampel LST (°C) pada 10 Titik Lokasi METEODAY:', stasiunLst);
 
-// 6. Ekspor ke Google Drive dalam EPSG:4326 (Data Ilmiah GeoTIFF & Visual RGB untuk Leaflet)
 Export.image.toDrive({
   image: lstMedian.toFloat(),
   description: 'METEODAY_MODIS_LST_Bandung_C_EPSG4326',

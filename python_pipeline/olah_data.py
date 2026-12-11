@@ -1,26 +1,3 @@
-#!/usr/bin/env python3
-"""METEODAY — Pipeline Pengolahan Spasial GIS, Raster IDW/LST & Plot Analitik (Fase 2).
-
-Membaca basis data SQLite 3NF (data/meteoday.db) dan menjalankan:
-  1. Quality Control (missing values, rentang fisis, koordinat WGS 84).
-  2. Pembentukan 8 poligon kecamatan Cekungan Bandung (Z01-Z08) halus & non-overlapping
-     berbasis kliping Voronoi (Sutherland-Hodgman) pada batas organik Cekungan Bandung,
-     sinkronisasi kembali ke tb_zona.geom_polygon di meteoday.db, serta uji wajib
-     ray-casting Point-in-Polygon untuk 10/10 titik tb_lokasi.
-  3. Ekspor 7 berkas data JSON/GeoJSON sesuai kontrak .agent/rules/02-contracts.md:
-     zona.geojson, lokasi.json, cuaca.json, aturan.json, laporan_awal.json,
-     heatmap_mingguan.json, dan raster_meta.json.
-  4. Generasi Dual Raster Overlay (240x240, lat [-6.985, -6.780], lon [107.560, 107.810]):
-     - img/raster_idw.png : Interpolasi IDW (p=2, jarak metrik cos(phi)) hujan 16:00 WIB.
-     - img/raster_lst.png : Estimasi Suhu Permukaan Lahan (LST) siang + koreksi elevasi/UHI.
-  5. Generasi 20 plot analitik publikasi (180 DPI) sesuai meteo-scientific-viz/SKILL.md:
-     - img/analitik/windrose_<id_lokasi>.png (10 file, 8 arah, 4 kelas kecepatan)
-     - img/analitik/boxplot_<id_lokasi>.png  (10 file, 8 blok 3 jam diurnal 7 hari)
-
-ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8.
-Dosen Pengampu: Mamad Tamamadin, S.Si., M.Si., Ph.D. & Rachmy Fitriani, S.Si., M.Si.
-"""
-
 from __future__ import annotations
 
 import datetime as dt
@@ -32,7 +9,7 @@ import sys
 from typing import Any
 
 import matplotlib
-matplotlib.use("Agg")  # Headless backend aman lintas OS
+matplotlib.use("Agg")
 import matplotlib.colors as mcolors
 import matplotlib.path as mpath
 import matplotlib.pyplot as plt
@@ -40,22 +17,18 @@ import numpy as np
 import pandas as pd
 
 
-# ============================================================================
-# KONSTANTA SPASIAL & STANDAR VISUALISASI (Terkunci dengan 02-contracts.md)
-# ============================================================================
 SOUTH_LAT = -6.985
 NORTH_LAT = -6.780
 WEST_LON = 107.560
 EAST_LON = 107.810
 RASTER_BOUNDS = [[SOUTH_LAT, WEST_LON], [NORTH_LAT, EAST_LON]]
 GRID_N = 240
-REF_LAT_DEG = (SOUTH_LAT + NORTH_LAT) / 2.0  # -6.8825 deg
+REF_LAT_DEG = (SOUTH_LAT + NORTH_LAT) / 2.0
 COS_PHI = math.cos(math.radians(REF_LAT_DEG))
 KM_PER_DEG_LAT = 110.574
 KM_PER_DEG_LON = 111.320 * COS_PHI
 WIB_TZ = dt.timezone(dt.timedelta(hours=7))
 
-# Standar Matplotlib (Sky Blue, Cloud White, & Scarlet Red / meteo-scientific-viz)
 plt.rcParams.update(
     {
         "font.family": "sans-serif",
@@ -71,9 +44,6 @@ plt.rcParams.update(
     }
 )
 
-# Batas organik multi-vertex Cekungan Bandung (WGS 84 [lon, lat], CCW, tertutup)
-# Mengikuti lengkung geografis: utara Lembang/Cimenyan, timur Jatinangor, selatan
-# Gedebage/Buahbatu, dan tepi barat Coblong/Regol (di dalam bbox raster).
 BASIN_OUTER_RING: list[tuple[float, float]] = [
     (107.574, -6.805),
     (107.590, -6.792),
@@ -102,13 +72,9 @@ BASIN_OUTER_RING: list[tuple[float, float]] = [
 ]
 
 
-# ============================================================================
-# 1. QUALITY CONTROL & PEMBACAAN BASIS DATA 3NF
-# ============================================================================
 def load_and_qc_database(
     db_path: pathlib.Path,
 ) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Membaca 5 tabel SQLite 3NF dan melakukan Quality Control ketat."""
     if not db_path.exists():
         raise FileNotFoundError(f"Basis data tidak ditemukan: {db_path}. Jalankan ingest_data.py dahulu.")
 
@@ -130,13 +96,11 @@ def load_and_qc_database(
     finally:
         conn.close()
 
-    # QC 1: Jumlah entitas master & kelengkapan observasi
     assert len(df_zona) == 8, f"Expected 8 zona, ditemukan {len(df_zona)}"
     assert len(df_lokasi) == 10, f"Expected 10 lokasi, ditemukan {len(df_lokasi)}"
     assert len(df_aturan) == 5, f"Expected 5 aturan aktivitas, ditemukan {len(df_aturan)}"
     assert len(df_cuaca) == 1680, f"Expected 1680 baris cuaca, ditemukan {len(df_cuaca)}"
 
-    # QC 2: Missing values (wajib 0 NaN pada seluruh kolom wajib)
     required_cuaca_cols = [
         "id_lokasi", "tanggal", "jam", "waktu_wib",
         "suhu_c", "rh_pct", "hujan_mm", "kec_angin_ms", "arah_angin_deg", "indeks_uv",
@@ -145,7 +109,6 @@ def load_and_qc_database(
     assert null_count == 0, f"QC GAGAL: ditemukan {null_count} nilai kosong pada tb_cuaca"
     assert int(df_lokasi.isna().sum().sum()) == 0, "QC GAGAL: nilai kosong pada tb_lokasi"
 
-    # QC 3: Validasi rentang fisis meteorologi & koordinat WGS 84
     assert df_cuaca["suhu_c"].between(5.0, 45.0).all(), "QC GAGAL: suhu_c di luar [5, 45] °C"
     assert df_cuaca["rh_pct"].between(10.0, 100.0).all(), "QC GAGAL: rh_pct di luar [10, 100] %"
     assert (df_cuaca["hujan_mm"] >= 0.0).all(), "QC GAGAL: hujan_mm negatif"
@@ -162,9 +125,6 @@ def load_and_qc_database(
     return df_zona, df_lokasi, df_cuaca, df_aturan, df_laporan
 
 
-# ============================================================================
-# 2. GEOMETRI VORONOI NON-OVERLAPPING & UJI WAJIB POINT-IN-POLYGON
-# ============================================================================
 def _clip_polygon_halfplane(
     poly: list[tuple[float, float]],
     ax: float,
@@ -172,12 +132,6 @@ def _clip_polygon_halfplane(
     bx: float,
     by: float,
 ) -> list[tuple[float, float]]:
-    """Kliping poligon dengan setengah-bidang Voronoi yang lebih dekat ke A daripada B.
-
-    Dalam ruang planar terkoreksi metrik (x = lon * cos(phi), y = lat):
-    Titik P = (x, y) lebih dekat ke A = (ax, ay) daripada B = (bx, by) iff:
-      (B - A) · (P - M) <= 0,  dengan M = (A + B) / 2.
-    """
     mx = 0.5 * (ax + bx)
     my = 0.5 * (ay + by)
     nx = bx - ax
@@ -216,7 +170,6 @@ def _clip_polygon_halfplane(
 
 
 def _dedupe_ring(coords: list[tuple[float, float]], tol: float = 1e-6) -> list[list[float]]:
-    """Membersihkan simpul duplikat berdekatan dan menutup ring GeoJSON [lon, lat]."""
     cleaned: list[list[float]] = []
     for lon, lat in coords:
         pt = [round(lon, 6), round(lat, 6)]
@@ -232,12 +185,6 @@ def _dedupe_ring(coords: list[tuple[float, float]], tol: float = 1e-6) -> list[l
 def build_voronoi_zone_polygons(
     df_zona: pd.DataFrame, df_lokasi: pd.DataFrame
 ) -> dict[str, dict[str, Any]]:
-    """Membangun 8 poligon zona Cekungan Bandung halus & 100% non-overlapping.
-
-    Setiap zona dihitung sebagai sel Voronoi metrik berbasis sentroid titik lokasinya
-    dan dipotong terhadap batas organik multi-vertex Cekungan Bandung (BASIN_OUTER_RING).
-    """
-    # Hitung titik benih (sentroid lokasi) per zona dalam ruang terkoreksi cos(phi)
     zone_seeds: dict[str, tuple[float, float]] = {}
     for id_zona in df_zona["id_zona"]:
         sub = df_lokasi[df_lokasi["id_zona"] == id_zona]
@@ -258,7 +205,6 @@ def build_voronoi_zone_polygons(
             bx, by = zone_seeds[other_id]
             poly = _clip_polygon_halfplane(poly, ax, ay, bx, by)
 
-        # Kembalikan ke WGS 84 (lon_dd, lat_dd)
         wgs84_pts = [(x / COS_PHI, y) for x, y in poly]
         ring = _dedupe_ring(wgs84_pts)
         polygons[zid] = {"type": "Polygon", "coordinates": [ring]}
@@ -267,7 +213,6 @@ def build_voronoi_zone_polygons(
 
 
 def point_in_polygon(lon: float, lat: float, polygon_geojson: dict[str, Any]) -> bool:
-    """Algoritma Ray-Casting Point-in-Polygon (WGS 84 [lon, lat])."""
     ring = polygon_geojson["coordinates"][0]
     inside = False
     n = len(ring)
@@ -287,7 +232,6 @@ def sync_polygons_and_verify_pip(
     polygons: dict[str, dict[str, Any]],
     df_lokasi: pd.DataFrame,
 ) -> None:
-    """Menyimpan 8 poligon Voronoi ke tb_zona.geom_polygon dan menjalankan uji wajib PIP."""
     conn = sqlite3.connect(str(db_path))
     conn.execute("PRAGMA foreign_keys = ON;")
     try:
@@ -297,7 +241,6 @@ def sync_polygons_and_verify_pip(
                     "UPDATE tb_zona SET geom_polygon = ? WHERE id_zona = ?",
                     (json.dumps(geom, separators=(",", ":")), zid),
                 )
-        # Baca ulang langsung dari SQLite untuk verifikasi integritas end-to-end
         db_geoms = {
             row[0]: json.loads(row[1])
             for row in conn.execute("SELECT id_zona, geom_polygon FROM tb_zona").fetchall()
@@ -315,7 +258,6 @@ def sync_polygons_and_verify_pip(
             f"Point-in-Polygon GAGAL: {loc['id_lokasi']} ({loc['nama_lokasi']}) "
             f"[{lat}, {lon}] di luar poligon {zid}!"
         )
-        # Pastikan non-overlapping: titik tidak boleh masuk poligon zona lain
         other_hits = [
             oid for oid, ogeom in db_geoms.items() if oid != zid and point_in_polygon(lon, lat, ogeom)
         ]
@@ -327,9 +269,6 @@ def sync_polygons_and_verify_pip(
     print(f"[PIP PASS] {passed}/{len(df_lokasi)} lokasi LULUS uji Point-in-Polygon (0 overlap).")
 
 
-# ============================================================================
-# 3. EKSPOR 6 BERKAS JSON/GEOJSON UTAMA SESUAI 02-contracts.md
-# ============================================================================
 def classify_zone_risk(hujan_rata_16_mm: float) -> str:
     if hujan_rata_16_mm >= 6.0:
         return "Tinggi"
@@ -347,11 +286,9 @@ def export_vector_and_json_datasets(
     df_laporan: pd.DataFrame,
     polygons: dict[str, dict[str, Any]],
 ) -> tuple[str, int, str, pd.DataFrame, pd.DataFrame]:
-    """Mengekspor zona.geojson, lokasi.json, cuaca.json, aturan.json, laporan_awal.json, heatmap_mingguan.json."""
     tanggal_aktif = str(df_cuaca["tanggal"].max())
     df_active = df_cuaca[df_cuaca["tanggal"] == tanggal_aktif].copy()
 
-    # Baca metadata sumber data & jam referensi WIB dari ingest_meta.json bila tersedia
     ingest_meta_path = data_dir / "ingest_meta.json"
     if ingest_meta_path.exists():
         ingest_meta = json.loads(ingest_meta_path.read_text(encoding="utf-8"))
@@ -367,7 +304,6 @@ def export_vector_and_json_datasets(
         ref_jam = int(df_active["jam"].max())
         df_active_ref = df_active[df_active["jam"] == ref_jam].copy()
 
-    # 3.1 data/zona.geojson (8 poligon + agregat hujan/suhu jam referensi + tingkat_risiko)
     merged_ref = df_active_ref.merge(df_lokasi[["id_lokasi", "id_zona"]], on="id_lokasi", how="inner")
     zone_agg = (
         merged_ref.groupby("id_zona", as_index=False)
@@ -403,7 +339,6 @@ def export_vector_and_json_datasets(
         json.dumps(zona_geojson, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.2 data/lokasi.json (10 lokasi + JOIN nama_kecamatan + path aset plot analitik)
     zona_name_map = dict(zip(df_zona["id_zona"], df_zona["nama_kecamatan"]))
     lokasi_list = []
     for _, row in df_lokasi.iterrows():
@@ -427,7 +362,6 @@ def export_vector_and_json_datasets(
         json.dumps(lokasi_list, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.3 data/cuaca.json (meta + 240 observasi Hari Aktif: 10 lokasi x 24 jam)
     observasi_list = []
     for _, row in df_active.sort_values(["id_lokasi", "jam"]).iterrows():
         observasi_list.append(
@@ -463,7 +397,6 @@ def export_vector_and_json_datasets(
         json.dumps(cuaca_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.4 data/aturan.json (5 aturan aktivitas selaras 1:1 tb_aturan_aktivitas)
     order_ids = ["olahraga", "motor", "jemur", "wisata", "lapangan"]
     df_aturan_ord = df_aturan.set_index("id_aktivitas").loc[order_ids].reset_index()
 
@@ -498,7 +431,6 @@ def export_vector_and_json_datasets(
         json.dumps(aturan_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.5 data/laporan_awal.json (laporan seed & warga dari tb_laporan_warga)
     laporan_list = []
     for _, r in df_laporan.iterrows():
         rep_id = int(r["id_laporan"])
@@ -517,7 +449,6 @@ def export_vector_and_json_datasets(
         json.dumps(laporan_list, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 3.6 data/heatmap_mingguan.json (Matriks 7 hari kronologis H-6..Hari Aktif x 24 jam)
     weekday_names_id = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
     sorted_dates = sorted(str(d) for d in df_cuaca["tanggal"].unique())
     chrono_labels: list[str] = []
@@ -566,9 +497,6 @@ def export_vector_and_json_datasets(
     return tanggal_aktif, ref_jam, sumber_data, df_active, df_active_ref
 
 
-# ============================================================================
-# 4. DUAL RASTER OVERLAY (IDW CURAH HUJAN + LST SUHU PERMUKAAN, 240x240)
-# ============================================================================
 def _idw_interpolate_grid(
     station_lons: np.ndarray,
     station_lats: np.ndarray,
@@ -578,8 +506,7 @@ def _idw_interpolate_grid(
     power: float = 2.0,
     eps_km2: float = 0.08,
 ) -> np.ndarray:
-    """Interpolasi IDW (p=2) berbasis jarak metrik terkoreksi cos(phi) lintang Bandung."""
-    lon_2d, lat_2d = np.meshgrid(grid_lons, grid_lats)  # shape (GRID_N, GRID_N), baris 0 = Utara
+    lon_2d, lat_2d = np.meshgrid(grid_lons, grid_lats)
     dx = (lon_2d[:, :, None] - station_lons[None, None, :]) * KM_PER_DEG_LON
     dy = (lat_2d[:, :, None] - station_lats[None, None, :]) * KM_PER_DEG_LAT
     dist2 = dx * dx + dy * dy + eps_km2
@@ -588,9 +515,7 @@ def _idw_interpolate_grid(
 
 
 def _save_georeferenced_rgba_png(rgba: np.ndarray, out_path: pathlib.Path) -> None:
-    """Menyimpan matriks RGBA ke PNG transparan tanpa margin/sumbu/teks untuk L.imageOverlay."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    # Render pada kanvas tepat 0..1 tanpa sumbu/margin dengan resolusi 480x480 halus
     fig = plt.figure(figsize=(4.0, 4.0), dpi=120)
     fig.patch.set_alpha(0.0)
     ax = fig.add_axes([0.0, 0.0, 1.0, 1.0])
@@ -615,17 +540,13 @@ def generate_dual_rasters(
     tanggal_aktif: str,
     ref_jam: int = 16,
 ) -> None:
-    """Membangun img/raster_idw.png, img/raster_lst.png, dan data/raster_meta.json."""
-    # Grid 240x240 berorientasi Utara-di-atas (baris 0 = NORTH_LAT, baris 239 = SOUTH_LAT)
     grid_lats = np.linspace(NORTH_LAT, SOUTH_LAT, GRID_N)
     grid_lons = np.linspace(WEST_LON, EAST_LON, GRID_N)
     lon_2d, lat_2d = np.meshgrid(grid_lons, grid_lats)
 
-    # Masker organik Cekungan Bandung (1.0 di dalam BASIN_OUTER_RING, tepi halus 4 piksel di luar)
     basin_path = mpath.Path(BASIN_OUTER_RING)
     pts_flat = np.column_stack((lon_2d.ravel(), lat_2d.ravel()))
     inside_mask = basin_path.contains_points(pts_flat, radius=0.004).reshape((GRID_N, GRID_N)).astype(float)
-    # Penghalusan tepi kotak 5x5 sederhana tanpa mengaburkan interior
     padded = np.pad(inside_mask, 2, mode="edge")
     smooth_mask = sum(
         padded[2 + dy : 2 + dy + GRID_N, 2 + dx : 2 + dx + GRID_N]
@@ -634,7 +555,6 @@ def generate_dual_rasters(
     ) / 25.0
     basin_alpha_weight = np.where(inside_mask > 0.5, 1.0, smooth_mask)
 
-    # Gabungkan koordinat & elevasi dengan observasi jam referensi & 13:00 WIB
     df_ref = df_lokasi.merge(df_active_ref, on="id_lokasi", how="inner")
     df_13 = df_lokasi.merge(df_active[df_active["jam"] == 13], on="id_lokasi", how="inner")
 
@@ -643,24 +563,21 @@ def generate_dual_rasters(
     st_elev = df_ref["elevasi_m"].to_numpy(dtype=float)
     st_rain_ref = df_ref["hujan_mm"].to_numpy(dtype=float)
 
-    # --- RASTER 1: IDW CURAH HUJAN (Jam Referensi WIB) ---
     idw_rain = _idw_interpolate_grid(st_lons, st_lats, st_rain_ref, grid_lons, grid_lats, power=2.0)
 
-    # Ramp warna curah hujan ilmiah: biru muda -> cobalt -> ungu tua -> merah tua
     rain_cmap = mcolors.LinearSegmentedColormap.from_list(
         "meteoday_rain_idw",
         [
-            (0.00, "#93C5FD"),  # Biru muda (0,3 mm/jam)
-            (0.22, "#2563EB"),  # Cobalt (~3,5 mm/jam)
-            (0.55, "#5B21B6"),  # Ungu tua (~8,4 mm/jam)
-            (1.00, "#991B1B"),  # Merah tua (15,0 mm/jam)
+            (0.00, "#93C5FD"),
+            (0.22, "#2563EB"),
+            (0.55, "#5B21B6"),
+            (1.00, "#991B1B"),
         ],
     )
     idw_vmax = 15.0
     rain_norm = np.clip((idw_rain - 0.3) / (idw_vmax - 0.3), 0.0, 1.0)
     rgba_idw = rain_cmap(rain_norm)
 
-    # Transparan penuh (alpha = 0) pada nilai < 0.3 mm/jam, transisi halus 0.3-1.8 mm/jam ke 0.62-0.88
     feather = np.clip((idw_rain - 0.3) / 1.5, 0.0, 1.0)
     intensity = np.clip((idw_rain - 0.3) / (idw_vmax - 0.3), 0.0, 1.0)
     alpha_idw = np.where(
@@ -671,26 +588,18 @@ def generate_dual_rasters(
     rgba_idw[:, :, 3] = alpha_idw * basin_alpha_weight
     _save_georeferenced_rgba_png(rgba_idw, img_dir / "raster_idw.png")
 
-    # --- RASTER 2: ESTIMASI LST SIANG HARI (Cekungan Bandung + UHI & Elevasi) ---
-    # 1) Interpolasi medan elevasi (mdpl) dan suhu udara siang jam 13:00 WIB
     df_13_ord = df_13.set_index("id_lokasi").loc[df_ref["id_lokasi"]].reset_index()
     st_temp13 = df_13_ord["suhu_c"].to_numpy(dtype=float)
 
     elev_grid = _idw_interpolate_grid(st_lons, st_lats, st_elev, grid_lons, grid_lats, power=2.0, eps_km2=0.35)
     temp13_grid = _idw_interpolate_grid(st_lons, st_lats, st_temp13, grid_lons, grid_lats, power=2.0, eps_km2=0.35)
 
-    # 2) Model selisih permukaan-udara (LST - T_air) berbasis elevasi & Urban Heat Island (UHI):
-    #    - Pusat kota & dataran rendah (Alun-Alun, Buah Batu, Gedebage, Gasibu): UHI kuat (+3,6 s.d. +4,8 C -> LST 31-35 C)
-    #    - Perbukitan bervegetasi utara (Lembang, Punclut, Tahura > 1050 m): kanopi hutan dingin (-2,0 s.d. -4,2 C -> LST 21-25 C)
-    # Jarak dari inti urban pusat kota Bandung (-6.922, 107.618) dan koridor dataran rendah timur-selatan (-6.944, 107.685)
     d_core = np.sqrt(((lon_2d - 107.618) * KM_PER_DEG_LON) ** 2 + ((lat_2d - (-6.922)) * KM_PER_DEG_LAT) ** 2)
     d_east = np.sqrt(((lon_2d - 107.688) * KM_PER_DEG_LON) ** 2 + ((lat_2d - (-6.944)) * KM_PER_DEG_LAT) ** 2)
     uhi_bonus = 3.8 * np.exp(-0.5 * (d_core / 5.2) ** 2) + 2.8 * np.exp(-0.5 * (d_east / 5.8) ** 2)
 
-    # Faktor pendinginan vegetasi perbukitan utara (meningkat di atas 850 mdpl)
     elev_factor = np.clip((elev_grid - 700.0) / 620.0, 0.0, 1.0)
     canopy_cooling = -4.2 * (elev_factor ** 1.15)
-    # Gradien topografi lereng utara ekstra pada lintang > -6.84
     north_ridge_cool = -1.6 * np.clip((lat_2d - (-6.84)) / 0.06, 0.0, 1.0)
 
     lst_grid = np.clip(temp13_grid + 1.0 + uhi_bonus + canopy_cooling + north_ridge_cool, 21.0, 35.0)
@@ -699,10 +608,9 @@ def generate_dual_rasters(
     lst_cmap = plt.get_cmap("RdYlBu_r")
     lst_norm = np.clip((lst_grid - lst_vmin) / (lst_vmax - lst_vmin), 0.0, 1.0)
     rgba_lst = lst_cmap(lst_norm)
-    rgba_lst[:, :, 3] = 0.85 * basin_alpha_weight  # Alpha seragam 0.85 di dalam batas Cekungan Bandung
+    rgba_lst[:, :, 3] = 0.85 * basin_alpha_weight
     _save_georeferenced_rgba_png(rgba_lst, img_dir / "raster_lst.png")
 
-    # --- EKSPOR data/raster_meta.json ---
     def _cmap_hex(cmap_obj: Any, frac: float) -> str:
         return mcolors.to_hex(cmap_obj(frac)).upper()
 
@@ -762,13 +670,9 @@ def generate_dual_rasters(
     )
 
 
-# ============================================================================
-# 5. 20 PLOT ANALITIK PUBLIKASI (10 WINDROSE + 10 BOXPLOT, 180 DPI)
-# ============================================================================
 def generate_windrose_plots(
     analitik_dir: pathlib.Path, df_lokasi: pd.DataFrame, df_cuaca: pd.DataFrame
 ) -> None:
-    """Membuat 10 plot Windrose polar (8 arah mata angin, 4 kelas kecepatan, konvensi meteorologi)."""
     analitik_dir.mkdir(parents=True, exist_ok=True)
     dir_labels = ["U", "TL", "T", "TG", "S", "BD", "B", "BL"]
     dir_angles_deg = np.arange(0, 360, 45)
@@ -787,7 +691,6 @@ def generate_windrose_plots(
         spds = sub["kec_angin_ms"].to_numpy(dtype=float)
         total = max(len(dirs), 1)
 
-        # Pemetaan ke 8 sektor arah (U: [337.5..360) U [0..22.5), TL: [22.5..67.5), dst.)
         sector_idx = (((dirs + 22.5) % 360.0) // 45.0).astype(int)
 
         freq = np.zeros((len(speed_bins), 8), dtype=float)
@@ -801,11 +704,10 @@ def generate_windrose_plots(
                 freq[b_i, s_i] = (np.sum(mask) / total) * 100.0
             class_totals[b_i] = float(freq[b_i].sum())
 
-        # Kanvas seragam 6.4 x 4.2 inci (1152 x 756 px pada 180 DPI), selaras 1:1 dengan Boxplot
         fig = plt.figure(figsize=(6.4, 4.2), dpi=180, facecolor="#FBFDFF")
         ax = fig.add_axes([0.04, 0.07, 0.48, 0.75], projection="polar", facecolor="#FBFDFF")
-        ax.set_theta_zero_location("N")   # 0° Utara di atas
-        ax.set_theta_direction(-1)        # Searah jarum jam (konvensi meteorologi)
+        ax.set_theta_zero_location("N")
+        ax.set_theta_direction(-1)
         ax.set_thetagrids(dir_angles_deg, dir_labels, fontsize=9.2, fontweight="bold", color="#0D2235")
         ax.tick_params(axis="x", pad=5)
 
@@ -829,7 +731,6 @@ def generate_windrose_plots(
         ax.set_ylim(0, max_r)
         ax.set_yticks(rticks)
         ax.set_yticklabels([f"{t:.0f}%" for t in rticks], fontsize=7.8, color="#3C556E")
-        # Letakkan label radial di celah antar-dua-sektor terendah + halo putih di atas layer bar
         gap_heights = [max(float(bottom[s]), float(bottom[(s + 1) % 8])) for s in range(8)]
         best_gap_idx = int(np.argmin(gap_heights))
         rlabel_deg = (best_gap_idx * 45.0 + 22.5) % 360.0
@@ -846,7 +747,6 @@ def generate_windrose_plots(
         mean_spd = float(spds.mean())
         max_spd = float(spds.max())
 
-        # Header analitik ringkas (tanpa duplikasi judul kartu HTML)
         fig.text(
             0.04,
             0.935,
@@ -855,11 +755,9 @@ def generate_windrose_plots(
             color="#3C556E",
         )
 
-        # Panel Telemetri & Kelas Kecepatan di kolom kanan kanvas (menghilangkan ruang kosong)
         ax_info = fig.add_axes([0.62, 0.08, 0.34, 0.78])
         ax_info.set_axis_off()
 
-        # Garis pemisah vertikal tipis bernuansa langit
         ax_info.plot([0.0, 0.0], [0.02, 0.96], color="#B9D7EE", linewidth=0.9, transform=ax_info.transAxes, clip_on=False)
 
         ax_info.text(0.08, 0.92, "Kelas Kecepatan", fontsize=8.4, fontweight="bold", color="#0D2235", transform=ax_info.transAxes)
@@ -900,7 +798,6 @@ def generate_boxplot_plots(
     df_cuaca: pd.DataFrame,
     strict_diurnal: bool = True,
 ) -> None:
-    """Membuat 10 plot Boxplot suhu diurnal 7 hari per blok 3 jam (00-03 s.d. 21-24 WIB)."""
     analitik_dir.mkdir(parents=True, exist_ok=True)
     block_labels = [
         "00–03", "03–06", "06–09", "09–12",
@@ -916,7 +813,6 @@ def generate_boxplot_plots(
             for b in range(8)
         ]
 
-        # Verifikasi fisika diurnal: median siang (12-15 WIB) > median petang (18-21 WIB)
         med_12_15 = float(np.median(groups[4]))
         med_18_21 = float(np.median(groups[6]))
         if med_12_15 <= med_18_21:
@@ -928,7 +824,6 @@ def generate_boxplot_plots(
                 raise AssertionError(f"FISIKA DIURNAL GAGAL: {msg}")
             print(f"[WARN] {msg} (data riil berawan/hujan).")
 
-        # Kanvas seragam 6.4 x 4.2 inci (1152 x 756 px pada 180 DPI), selaras 1:1 dengan Windrose
         fig = plt.figure(figsize=(6.4, 4.2), dpi=180, facecolor="#FBFDFF")
         ax = fig.add_axes([0.10, 0.14, 0.86, 0.73], facecolor="#FBFDFF")
 
@@ -951,7 +846,6 @@ def generate_boxplot_plots(
         )
         _ = bp
 
-        # Hapus top & right spines sesuai standar Swiss Atmospheric Instrument
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
         ax.spines["left"].set_color("#B9D7EE")
@@ -981,9 +875,6 @@ def generate_boxplot_plots(
         plt.close(fig)
 
 
-# ============================================================================
-# ENTRY POINT UTAMA
-# ============================================================================
 def main() -> int:
     root_dir = pathlib.Path(__file__).resolve().parent.parent
     data_dir = root_dir / "data"
@@ -994,21 +885,17 @@ def main() -> int:
     print("=== METEODAY FASE 2: PIPELINE PENGOLAHAN SPASIAL & ANALITIK ===")
     df_zona, df_lokasi, df_cuaca, df_aturan, df_laporan = load_and_qc_database(db_path)
 
-    # 1. Poligon Voronoi halus & uji wajib Point-in-Polygon
     polygons = build_voronoi_zone_polygons(df_zona, df_lokasi)
     sync_polygons_and_verify_pip(db_path, polygons, df_lokasi)
 
-    # 2. Ekspor 6 berkas JSON/GeoJSON
     tanggal_aktif, ref_jam, sumber_data, df_active, df_active_ref = export_vector_and_json_datasets(
         data_dir, df_zona, df_lokasi, df_cuaca, df_aturan, df_laporan, polygons
     )
 
-    # 3. Dual Raster Overlay (IDW jam referensi + LST siang + raster_meta.json)
     generate_dual_rasters(
         img_dir, data_dir, df_lokasi, df_active, df_active_ref, tanggal_aktif, ref_jam
     )
 
-    # 4. 20 Plot Analitik Matplotlib (10 Windrose + 10 Boxplot, 180 DPI)
     generate_windrose_plots(analitik_dir, df_lokasi, df_cuaca)
     generate_boxplot_plots(
         analitik_dir, df_lokasi, df_cuaca, strict_diurnal=(sumber_data != "openmeteo")

@@ -1,25 +1,10 @@
-/**
- * METEODAY — Orkestrator Utama Aplikasi & State UI (window.MeteoApp)
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8
- *
- * Fitur Utama:
- *   - Auto-Detecting Data Adapter: uji GET /api/health (AbortController timeout 700 ms)
- *       * 200 OK -> mode 'flask' ("SQLite Live"), baca/tulis via /api/cuaca & /api/laporan
- *       * Gagal  -> mode 'static' ("Mode Statis JSON"), Promise.all JSON/GeoJSON + localStorage ('meteoday_laporan_v3')
- *       * file:// -> banner non-intrusif instruksi "python3 -m http.server 8080"
- *   - State Terpusat & Sinkronisasi Penuh: peta Leaflet, 3 grafik Chart.js, tabel 10 lokasi,
- *     panel analis (Windrose/Boxplot/Heatmap 7x24), scrubber waktu + ArrowLeft/ArrowRight,
- *     ukur rute 2-klik, dan form laporan warga anti-XSS (createElement/textContent).
- *
- * Kontrak antarmuka publik: .agent/rules/02-contracts.md
- */
 (function (root) {
   'use strict';
 
   const STORAGE_KEY = 'meteoday_laporan_v3';
   const WINDOW_NAME_PREFIX = '__METEODAY_REPORTS_V3__:';
   const HEALTH_TIMEOUT_MS = 700;
-  const AUTO_REFRESH_MS = 10 * 60 * 1000; // Refresh otomatis berkala tiap 10 menit
+  const AUTO_REFRESH_MS = 10 * 60 * 1000;
   const VISIBILITY_REFRESH_MS = 5 * 60 * 1000;
 
   let _userPickedHour = false;
@@ -60,9 +45,6 @@
 
   let _coordOverrideFromMap = false;
 
-  // ---------------------------------------------------------------------------
-  // Utilitas DOM Aman (0 innerHTML)
-  // ---------------------------------------------------------------------------
   function byId(id) {
     return document.getElementById(id);
   }
@@ -155,9 +137,6 @@
       : `${tglLabel} ${jamMenit} WIB`;
   }
 
-  // ---------------------------------------------------------------------------
-  // Auto-Detect Data Adapter & Penyimpanan Laporan
-  // ---------------------------------------------------------------------------
   function showFileProtocolBanner() {
     if (byId('fileProtocolBanner')) return;
     const banner = createEl('div', 'file-protocol-banner');
@@ -267,7 +246,6 @@
   }
 
   function loadLocalReports() {
-    // 1. Prioritas utama: localStorage permanen peramban
     try {
       if (root.localStorage) {
         const raw = root.localStorage.getItem(STORAGE_KEY);
@@ -280,10 +258,8 @@
         }
       }
     } catch (_err) {
-      // Lanjut ke fallback sessionStorage / window.name
     }
 
-    // 2. Fallback sesi tab: sessionStorage (bertahan saat Refresh F5 di mode privat/WebView)
     try {
       if (root.sessionStorage) {
         const rawSession = root.sessionStorage.getItem(STORAGE_KEY);
@@ -296,10 +272,8 @@
         }
       }
     } catch (_err) {
-      // Lanjut ke fallback window.name
     }
 
-    // 3. Fallback memori tab lintas-refresh: window.name
     try {
       if (typeof root.name === 'string' && root.name.indexOf(WINDOW_NAME_PREFIX) === 0) {
         const rawWin = root.name.slice(WINDOW_NAME_PREFIX.length);
@@ -310,7 +284,6 @@
         }
       }
     } catch (_err) {
-      // Abaikan apabila kosong/korup
     }
 
     _storageTier = probeLocalStorageAvailable() ? 'local' : 'restricted';
@@ -347,7 +320,6 @@
           savedSession = true;
         }
       } catch (_err) {
-        // Abaikan jika lingkungan tidak mengizinkan
       }
     }
 
@@ -359,19 +331,16 @@
     try {
       if (root.localStorage) root.localStorage.removeItem(STORAGE_KEY);
     } catch (_err) {
-      // Abaikan
     }
     try {
       if (root.sessionStorage) root.sessionStorage.removeItem(STORAGE_KEY);
     } catch (_err) {
-      // Abaikan
     }
     try {
       if (typeof root.name === 'string' && root.name.indexOf(WINDOW_NAME_PREFIX) === 0) {
         root.name = '';
       }
     } catch (_err) {
-      // Abaikan
     }
   }
 
@@ -579,7 +548,6 @@
       root.MeteoMap.renderMarkerLaporan(_data.laporanSemua, _data.lokasiById);
       syncAllVisuals();
     } catch (_err) {
-      // Pertahankan data terakhir apabila koneksi sementara terputus
     } finally {
       _isRefreshing = false;
     }
@@ -605,9 +573,6 @@
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // Komputasi Frame Jam Aktif & Render Komponen
-  // ---------------------------------------------------------------------------
   function buildHourlySnapshot(jam) {
     const obsMap = {};
     const skorMap = {};
@@ -757,12 +722,10 @@
       renderTelemetryCoordFromLocation(loc);
     }
 
-    // Sinkronkan 3 grafik Chart.js (update('none') mulus tanpa kedip)
     root.MeteoCharts.renderGrafikKombinasi(series24, _state.jamAktif);
     root.MeteoCharts.renderGrafikRadar(semua5);
     root.MeteoCharts.renderGrafikDonat(prop24);
 
-    // Sinkronkan Panel Analis (gambar & heatmap 7x24)
     const hmMeta = (_data.heatmap && _data.heatmap.meta) || {};
     const hmMatrix =
       _state.heatmapScope === 'rata_cekungan'
@@ -987,9 +950,6 @@
     renderComparisonTable(snapshot);
   }
 
-  // ---------------------------------------------------------------------------
-  // Aksi Publik State Controller
-  // ---------------------------------------------------------------------------
   function setMode(mode) {
     const isAnalis = mode === 'analis' || mode === true;
     _state.modeAnalis = isAnalis;
@@ -1148,9 +1108,6 @@
     return { ok: true, message: okMsg, laporan: savedReport };
   }
 
-  // ---------------------------------------------------------------------------
-  // Binding Kontrol DOM & Shortcut Presentasi
-  // ---------------------------------------------------------------------------
   function handleRouteEvent(res) {
     const panel = byId('routePanel');
     if (panel) panel.hidden = false;
@@ -1236,7 +1193,6 @@
       });
     }
 
-    // Shortcut ArrowLeft / ArrowRight untuk presentasi (abaikan saat mengetik di form)
     document.addEventListener('keydown', function (ev) {
       if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
       if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
@@ -1298,7 +1254,6 @@
       }
     });
 
-    // Kontrol Raster (Mode Analis)
     const rasterBtns = [byId('btnRasterIdw'), byId('btnRasterLst'), byId('btnRasterOff')];
     for (let i = 0; i < rasterBtns.length; i += 1) {
       const rBtn = rasterBtns[i];
@@ -1349,7 +1304,6 @@
       });
     }
 
-    // Alat Ukur Rute & Reset Peta
     const btnUkur = byId('btnUkurJarak');
     const routePanel = byId('routePanel');
     if (btnUkur) {
@@ -1388,7 +1342,6 @@
       });
     }
 
-    // Heatmap scope & Table sort
     const selHmScope = byId('selectHeatmapScope');
     if (selHmScope) {
       selHmScope.addEventListener('change', function () {
@@ -1405,7 +1358,6 @@
       });
     }
 
-    // Form Laporan Warga
     const form = byId('formLaporan');
     if (form) {
       form.addEventListener('submit', async function (ev) {

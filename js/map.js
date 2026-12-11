@@ -1,28 +1,11 @@
-/**
- * METEODAY — Modul WebGIS Leaflet.js v1.9.4 (window.MeteoMap)
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8
- *
- * Fitur Kartografi & Spasial (Materi Minggu 03, 04, 13):
- *   - 3 Basemap via L.control.layers: Esri World Topo (default), OSM Standard, Google Satellite
- *   - Anatomi Peta: Skala metrik, Panah Utara SVG minimalis, Legenda Kartografi Collapsible
- *   - 4 Overlay Layer utama + Laporan Warga:
- *       1) layerMarker  : 10 lencana skor L.divIcon (tanpa pin default Leaflet)
- *       2) layerZona    : Choropleth 8 kecamatan GeoJSON (fillOpacity 0.22 / hover 0.38)
- *       3) layerRaster  : Dual Raster IDW & LST via L.imageOverlay (bounds raster_meta.json)
- *       4) layerBuffer  : Buffer hujan radius 2 km (>= 5 mm/jam) & alat ukur rute 2-klik
- *       5) layerLaporan : Pin berlian laporan warga #0284C7 dengan popup 100% bebas innerHTML
- *
- * Keamanan DOM: 0 penggunaan innerHTML; seluruh elemen dibangun dengan createElement/textContent.
- * Kontrak antarmuka publik: .agent/rules/02-contracts.md
- */
 (function (root) {
   'use strict';
 
-  const DEFAULT_CENTER = [-6.889487, 107.609931]; // ITB Ganesha
+  const DEFAULT_CENTER = [-6.889487, 107.609931];
   const DEFAULT_ZOOM = 12;
   const DEFAULT_STATION_BOUNDS = [
-    [-6.9488, 107.6048],   // SW (LOC06 lat, LOC07 lon)
-    [-6.8115, 107.768816], // NE (LOC05 lat, LOC08 lon)
+    [-6.9488, 107.6048],
+    [-6.8115, 107.768816],
   ];
   const MIN_ZOOM = 10;
   const MAX_ZOOM = 18;
@@ -37,7 +20,6 @@
     onRouteCleared: null,
   };
 
-  // Layer Groups & Overlays
   let _layerMarker = null;
   let _layerZona = null;
   let _zonaGeoLayer = null;
@@ -49,7 +31,6 @@
   let _activeRasterOverlay = null;
   let _layerControl = null;
 
-  // State Internal Spasial
   let _rasterMeta = null;
   let _activeRasterKey = 'none';
   let _activeRasterOpacity = 0.72;
@@ -163,9 +144,6 @@
     return `${parts[0]} ${jamMenit} WIB`;
   }
 
-  /**
-   * Membangun kontrol Panah Utara SVG minimalis (pojok kanan atas di bawah layer switcher).
-   */
   function createNorthArrowControl() {
     const NorthControl = L.Control.extend({
       options: { position: 'topright' },
@@ -206,12 +184,6 @@
     return new NorthControl();
   }
 
-  /**
-   * Membangun Legenda Kartografi Collapsible:
-   * - Desktop (> 768px): pojok kiri bawah, terbuka default ('Legenda Peta')
-   * - Mobile (<= 768px): pojok kiri atas (di bawah tombol zoom +/-), terlipat default ('Legenda')
-   *   agar tidak menutupi marker Buah Batu di selatan Cekungan Bandung.
-   */
   function createCollapsibleLegendControl() {
     const checkCompact = function () {
       return typeof window !== 'undefined' && window.innerWidth <= 768;
@@ -266,7 +238,6 @@
 
         const body = createEl('div', 'map-legend-body');
 
-        // 1. Skor Aktivitas
         body.appendChild(createEl('span', 'map-legend-group-label', 'Skor Aktivitas'));
         const scoreItems = [
           { color: '#15803D', label: 'Ideal (75–100)' },
@@ -282,7 +253,6 @@
           body.appendChild(row);
         }
 
-        // 2. Choropleth Zona
         body.appendChild(createEl('span', 'map-legend-group-label', 'Risiko Hujan Zona'));
         body.appendChild(createEl('span', 'map-legend-note', '(Poligon cakupan zona stasiun)'));
         const zoneItems = [
@@ -299,7 +269,6 @@
           body.appendChild(row);
         }
 
-        // 3. Buffer & Laporan Warga
         body.appendChild(createEl('span', 'map-legend-group-label', 'Analisis & Warga'));
         const bufRow = createEl('div', 'map-legend-row');
         bufRow.appendChild(createEl('span', 'map-legend-buffer'));
@@ -346,7 +315,6 @@
   function handleRoutePointSelection(pointObj) {
     if (!_routeOverlayGroup || !root.MeteoLogic) return;
 
-    // Jika rute sudah lengkap (A & B ada), klik ke-3 memulai pengukuran baru dari titik A
     if (_routePointA && _routePointB) {
       _routeOverlayGroup.clearLayers();
       _routePointA = null;
@@ -437,9 +405,6 @@
     }
   }
 
-  /**
-   * 1. Inisialisasi peta Leaflet v1.9.4, 3 basemap, 4+ overlay layer, dan elemen kartografi.
-   */
   function init(containerId, options) {
     if (typeof L === 'undefined') {
       throw new Error('Leaflet.js v1.9.4 belum dimuat sebelum MeteoMap.init().');
@@ -525,7 +490,6 @@
       _resizeObserver.observe(_map.getContainer());
     }
 
-    // 3 Basemap Resmi via L.control.layers (bebas API key)
     const basemapEsriTopo = L.tileLayer(
       'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
       {
@@ -549,9 +513,8 @@
 
     basemapEsriTopo.addTo(_map);
 
-    // 4 Overlay Layer Utama + Laporan Warga
     _layerZona = L.layerGroup().addTo(_map);
-    _layerRaster = L.layerGroup(); // Nonaktif di Mode Harian, aktif otomatis di Mode Analis
+    _layerRaster = L.layerGroup();
     _layerBuffer = L.layerGroup().addTo(_map);
     _bufferCirclesGroup = L.layerGroup().addTo(_layerBuffer);
     _routeOverlayGroup = L.layerGroup().addTo(_layerBuffer);
@@ -576,7 +539,6 @@
       .layers(baseLayers, overlayLayers, { position: 'topright', collapsed: true })
       .addTo(_map);
 
-    // Anatomi Kartografi Wajib
     L.control.scale({ imperial: false, metric: true, position: 'bottomright' }).addTo(_map);
     createNorthArrowControl().addTo(_map);
     createCollapsibleLegendControl().addTo(_map);
@@ -592,7 +554,6 @@
       }
     });
 
-    // Interaksi Klik Peta: selalu konversi DD->DMS & dukung 2-klik rute
     _map.on('click', function (ev) {
       const lat = ev.latlng.lat;
       const lng = ev.latlng.lng;
@@ -611,9 +572,6 @@
     return _map;
   }
 
-  /**
-   * Layer 1: Merender 10 marker stasiun L.divIcon berkode warna status & skor tabular-nums.
-   */
   function renderMarkers(daftarLokasi, mapCuacaJamAktif, skorByLokasi, options) {
     if (!_layerMarker) return;
     _daftarLokasi = Array.isArray(daftarLokasi) ? daftarLokasi.slice() : [];
@@ -659,7 +617,6 @@
         title: `${loc.nama_lokasi} (${skor} — ${kategori})`,
       });
 
-      // Tooltip stasiun (100% DOM murni tanpa innerHTML)
       const tip = createEl('div', 'map-tooltip-card');
       tip.appendChild(createEl('strong', null, `${loc.nama_lokasi} (${loc.nama_kecamatan})`));
       tip.appendChild(
@@ -705,9 +662,6 @@
     return '#15803D';
   }
 
-  /**
-   * Layer 2: Merender Choropleth GeoJSON 8 kecamatan dengan warna kalem & tooltip detail.
-   */
   function renderZonaChoropleth(zonaGeoJson, statsByZona) {
     if (!_layerZona || !zonaGeoJson) return;
     _layerZona.clearLayers();
@@ -776,9 +730,6 @@
     }
   }
 
-  /**
-   * Layer 3: Dual Raster Overlay (IDW Curah Hujan & LST Suhu Permukaan via L.imageOverlay).
-   */
   function setRasterMeta(rasterMeta) {
     _rasterMeta = rasterMeta || null;
   }
@@ -840,9 +791,6 @@
     }
   }
 
-  /**
-   * Layer 4A: Menggambar Buffer Hujan radius 2 km untuk setiap titik dengan hujan_mm >= 5.
-   */
   function renderBufferHujan(daftarLokasi, mapCuacaJamAktif, thresholdMm) {
     if (!_bufferCirclesGroup) return 0;
     const lokasiArr = Array.isArray(daftarLokasi) ? daftarLokasi : _daftarLokasi;
@@ -874,9 +822,6 @@
     return count;
   }
 
-  /**
-   * Layer 4B: Mengaktifkan/mematikan Mode Ukur Jarak Rute (crosshair + 2 klik titik A/B).
-   */
   function setModeUkurRute(aktif) {
     _isMeasuringRoute = Boolean(aktif);
     if (_map) {
@@ -905,10 +850,6 @@
     }
   }
 
-  /**
-   * Merender marker laporan cuaca warga (#0284C7 berlian, offset deterministik)
-   * dengan konten popup 100% aman XSS (createElement + textContent, 0 innerHTML).
-   */
   function renderMarkerLaporan(daftarLaporan, mapLokasi) {
     if (!_layerLaporan) return;
     _layerLaporan.clearLayers();
@@ -928,7 +869,6 @@
       const seq = perStationCounter[rep.id_lokasi] || 0;
       perStationCounter[rep.id_lokasi] = seq + 1;
 
-      // Pilih azimut bebas tabrakan (~42 px pada zoom 12) terhadap seluruh marker stasiun & pin lain
       const radiusDeg = 0.0145 + Math.floor(seq / 4) * 0.0045;
       let bestLat = Number(loc.lat_dd) + radiusDeg;
       let bestLon = Number(loc.lon_dd) + radiusDeg;
@@ -971,7 +911,6 @@
         iconAnchor: [7, 7],
       });
 
-      // Bangun isi popup sepenuhnya lewat DOM API aman XSS (tanpa innerHTML)
       const popupWrap = createEl('div');
       popupWrap.appendChild(
         createEl('p', 'citizen-popup-title', `${rep.kondisi} — ${loc.nama_lokasi}`)
@@ -997,9 +936,6 @@
     }
   }
 
-  /**
-   * 4. Utilitas sinkronisasi viewport peta.
-   */
   function focusLokasi(idLokasi) {
     if (!_map) return;
     const loc = _lokasiById[idLokasi];

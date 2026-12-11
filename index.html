@@ -7,22 +7,18 @@
   <title>METEODAY — Portal Informasi Meteorologi Cekungan Bandung</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Ccircle cx='9' cy='9' r='7.2' fill='none' stroke='%230B6EC4' stroke-width='1.8'/%3E%3Cpath d='M2.5 9.5C5 7.2 7.4 7.2 9.5 9.2C11.4 11 13.5 11 15.5 8.8' fill='none' stroke='%230B6EC4' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='13.6' cy='4.6' r='2.1' fill='%23DC2626'/%3E%3C/svg%3E">
 
-  <!-- Tipografi Editorial & Instrumen: Instrument Serif (Heading), General Sans (Body/UI), JetBrains Mono (Data Numerik) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 
-  <!-- Pustaka Eksternal Resmi (Hanya Leaflet v1.9.4 & Chart.js v4 via CDN) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
 
-  <!-- Stylesheet Eksternal Murni -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Modul Vanilla ES6 METEODAY (Urutan Terkunci sesuai 02-contracts.md) -->
   <script src="js/logic.js" defer></script>
   <script src="js/map.js" defer></script>
   <script src="js/charts.js" defer></script>
@@ -30,7 +26,6 @@
 </head>
 <body data-mode="harian">
 
-  <!-- 1. TOP COMMAND BAR (Sky Blue + Aksen Garis Atas Scarlet Red) -->
   <header id="topbar" class="topbar">
     <div class="topbar__brand">
       <svg class="brand-mark" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
@@ -70,7 +65,6 @@
     </div>
   </header>
 
-  <!-- 2. ACTIVITY & SPATIAL ACTION BAR -->
   <nav id="controlStrip" class="control-strip" aria-label="Pemilihan aktivitas harian dan alat spasial">
     <div class="control-strip__left">
       <div id="activityTabs" class="activity-tabs" role="tablist" aria-label="Lima aktivitas harian">
@@ -104,7 +98,6 @@
     </div>
   </nav>
 
-  <!-- 2B. PANEL PANDUAN PENGGUNA PORTAL (Dibuka lewat tombol Panduan di bilah atas) -->
   <section id="panelPanduan" class="guide-band" hidden aria-label="Panduan penggunaan portal METEODAY">
     <header class="section-bar">
       <div class="section-bar__title-group">
@@ -151,13 +144,10 @@
     </div>
   </section>
 
-  <!-- 3. PRIMARY SPLIT WORKSTATION -->
   <main id="workstation" class="workstation">
 
-    <!-- PANEL KIRI: SPATIAL CANVAS -->
     <section id="spatialPanel" class="spatial-panel" aria-label="Peta interaktif Cekungan Bandung">
 
-      <!-- Strip Ringkasan Sinoptik Cekungan (Sinkron dengan slider jam aktif) -->
       <div id="synopticStrip" class="synoptic-strip" aria-label="Ringkasan sinoptik Cekungan Bandung">
         <span class="synoptic-strip__title">Ringkasan Cekungan</span>
         <div class="synoptic-strip__items">
@@ -180,7 +170,6 @@
 
       <div id="map" class="map-canvas" role="application" aria-label="Peta WebGIS Kelayakan Aktivitas Cekungan Bandung"></div>
 
-      <!-- Strip Telemetri Koordinat DD & DMS -->
       <div id="coordTelemetryBar" class="telemetry-strip">
         <div class="telemetry-strip__coords">
           <span class="field-tag">Lokasi</span>
@@ -195,7 +184,6 @@
         <span class="telemetry-hint">Klik peta untuk konversi koordinat</span>
       </div>
 
-      <!-- Strip Pengukuran Rute & Risiko Buffer Hujan (Aktif saat mode ukur rute) -->
       <div id="routePanel" class="route-strip" hidden>
         <div class="route-strip__metrics">
           <div class="route-kv">
@@ -215,7 +203,6 @@
         <p id="routeRiskMessage" class="route-strip__msg">Klik marker lokasi asal lalu klik marker lokasi tujuan untuk menghitung jarak sferis Haversine dan mengevaluasi irisan buffer hujan 2 km.</p>
       </div>
 
-      <!-- Strip Kontrol Raster Ilmiah (Hanya muncul pada Mode Analis) -->
       <div id="rasterControlPanel" class="raster-strip" hidden>
         <div class="raster-strip__controls">
           <span class="field-tag">Layer Raster</span>
@@ -235,15 +222,12 @@
       </div>
     </section>
 
-    <!-- PANEL KANAN: STATION TELEMETRY & CHARTS INSPECTOR -->
     <aside id="inspectorPanel" class="inspector-panel" aria-label="Telemetri stasiun dan grafik cuaca 24 jam">
 
-      <!-- Pita Catatan Filter Ideal (Tampil bila filter aktif & skor stasiun terpilih < 75) -->
       <div class="filter-mismatch-notice js-filter-mismatch-notice" role="status" aria-live="polite" hidden>
         Stasiun terpilih sedang tidak memenuhi filter Ideal &ge; 75 (klik marker hijau untuk beralih).
       </div>
 
-      <!-- Header Stasiun & Skor Utama -->
       <div id="detailCard" class="station-header">
         <div class="station-header__identity">
           <p id="stationZoneElev" class="station-meta">Coblong · Kampus · 768 mdpl</p>
@@ -255,7 +239,6 @@
         </div>
       </div>
 
-      <!-- Strip 4 Parameter Meteorologi (Grid 4 Kolom Hairline 1px) -->
       <div class="meteo-strip" role="region" aria-label="Parameter cuaca jam aktif">
         <div class="meteo-cell">
           <span class="meteo-cell__label">Suhu (°C)</span>
@@ -275,7 +258,6 @@
         </div>
       </div>
 
-      <!-- Blok Rekomendasi Operasional -->
       <div class="advisory-block">
         <div class="advisory-block__head">
           <span class="advisory-block__label">Rekomendasi Aktivitas</span>
@@ -285,7 +267,6 @@
         <p id="penaltyFactors" class="advisory-block__penalties">Faktor penalti: Curah hujan 3.4 mm/jam (&gt; 2 mm/jam) · Kelembapan 90% (&gt; 85%)</p>
       </div>
 
-      <!-- Grafik 1: Kombinasi Garis Suhu & Batang Curah Hujan 24 Jam -->
       <div class="chart-block">
         <div class="chart-block__head">
           <h2 class="chart-block__title">Suhu Udara &amp; Curah Hujan 24 Jam</h2>
@@ -296,7 +277,6 @@
         </div>
       </div>
 
-      <!-- Grafik 2 & 3: Grid 2 Kolom Sejajar (Radar 5 Aktivitas & Donat Proporsi 24 Jam) -->
       <div class="chart-subgrid">
         <div class="chart-block chart-block--half">
           <div class="chart-block__head">
@@ -323,7 +303,6 @@
     </aside>
   </main>
 
-  <!-- 4. MODE ANALIS DRAWER / BAND (Hanya aktif pada Mode Analis) -->
   <section id="panelAnalis" class="analis-band" hidden aria-label="Panel analitik meteorologi stasiun">
     <header class="section-bar">
       <div class="section-bar__title-group">
@@ -375,7 +354,6 @@
     </div>
   </section>
 
-  <!-- 5. MATRIKS PERBANDINGAN 10 LOKASI -->
   <section id="bagianTabel" class="ledger-section" aria-label="Matriks perbandingan kesepuluh lokasi Cekungan Bandung">
     <header class="section-bar">
       <div class="section-bar__title-group">
@@ -423,10 +401,8 @@
     </div>
   </section>
 
-  <!-- 6. OBSERVASI WARGA & EDUKASI CUACA EKSTREM -->
   <section id="bagianKomunitas" class="community-section" aria-label="Pelaporan cuaca warga dan protokol keselamatan cuaca ekstrem">
 
-    <!-- Kiri: Form Lapor Cuaca Lokal + Feed 5 Laporan Terbaru -->
     <div class="community-col">
       <header class="subsection-head">
         <h2 class="subsection-title">Laporan Cuaca dari Lapangan</h2>
@@ -494,7 +470,6 @@
       </div>
     </div>
 
-    <!-- Kanan: Video Edukasi Cuaca Ekstrem BMKG + 3 Protokol Keselamatan -->
     <div class="community-col">
       <header class="subsection-head">
         <h2 class="subsection-title">Edukasi Mitigasi Hujan Ekstrem &amp; Petir</h2>
@@ -554,7 +529,6 @@
 
   </section>
 
-  <!-- 7. FOOTER KOLOFON AKADEMIK -->
   <footer id="siteFooter" class="site-footer">
     <div class="footer-col">
       <h2 class="footer-heading">METEODAY — Pantauan Cuaca Cekungan Bandung</h2>
@@ -569,7 +543,7 @@
     </div>
 
     <div class="footer-col">
-      <h2 class="footer-heading">Tim Penyusun — Kelompok 8</h2>
+      <h2 class="footer-heading">Tim Penyusun — Kelompok 10</h2>
       <ul class="team-roster">
         <li><span>Atiqah Azalia Nibroos</span><code class="mono-val">12824054</code></li>
         <li><span>Gias Sabik Putra Ellegi</span><code class="mono-val">12824055</code></li>

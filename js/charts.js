@@ -1,18 +1,3 @@
-/**
- * METEODAY — Modul Visualisasi Grafik Chart.js v4 & Panel Analis (window.MeteoCharts)
- * ME3105 Sistem Informasi Meteorologi, Prodi Meteorologi, FITB ITB (2026) — Kelompok 8
- *
- * Grafik (kanvas dalam wrapper tinggi tetap di index.html):
- *   1) #chartKombinasi : suhu (garis, °C, ySuhu) + curah hujan (batang, mm/jam, yHujan) 24 jam
- *   2) #chartRadar     : skor 5 aktivitas (0-100, step 25)
- *   3) #chartDonat     : proporsi jam Ideal / Waspada / Tidak Disarankan + angka jam Ideal di tengah
- * Panel Analis: gambar Windrose & Boxplot, caption, dan matriks heatmap hujan 7 hari x 24 jam (DOM murni).
- *
- * Pembaruan tanpa kedip: instance yang sudah ada dimutasi (data & options) lalu update('none').
- * Keamanan DOM: 0 penggunaan innerHTML; seluruh node dibangun dengan createElement/textContent.
- * Kontrak antarmuka publik: .agent/rules/02-contracts.md
- * Panduan visual         : .agent/skills/meteo-scientific-viz/SKILL.md
- */
 (function (root) {
   'use strict';
 
@@ -43,7 +28,6 @@
   const ACTIVITY_LABELS = Object.freeze(['Olahraga', 'Motor', 'Jemur', 'Wisata', 'Lapangan']);
   const DEFAULT_DAY_LABELS = Object.freeze(['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']);
 
-  // 5 kelas curah hujan heatmap (selaras ramp raster IDW: biru muda -> cobalt -> ungu tua -> merah tua)
   const HEATMAP_CLASSES = Object.freeze([
     { id: 'k0', label: '0', color: '#EDF6FD', text: '#3C556E' },
     { id: 'k1', label: '0.1–2', color: '#93C5FD', text: '#0D2235' },
@@ -61,9 +45,6 @@
   let _radarMeta = [];
   let _defaultsApplied = false;
 
-  // ---------------------------------------------------------------------------
-  // Utilitas umum
-  // ---------------------------------------------------------------------------
   function num(value, fallback) {
     const n = Number(value);
     return Number.isFinite(n) ? n : fallback;
@@ -148,9 +129,6 @@
     };
   }
 
-  /**
-   * Membuat instance baru, atau memutasi instance yang ada (data & options) lalu update('none').
-   */
   function upsertChart(key, canvasId, config) {
     const canvas = byId(canvasId);
     if (!canvas) {
@@ -181,9 +159,6 @@
     return _charts[key];
   }
 
-  // ---------------------------------------------------------------------------
-  // Grafik 1 — Kombinasi Suhu (garis) & Curah Hujan (batang) 24 jam
-  // ---------------------------------------------------------------------------
   function normalizeObs24(cuaca24Jam) {
     const out = new Array(24).fill(null);
     const list = Array.isArray(cuaca24Jam) ? cuaca24Jam : [];
@@ -346,9 +321,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Grafik 2 — Radar Profil 5 Aktivitas
-  // ---------------------------------------------------------------------------
   function resolveRadarEntry(skor5Aktivitas, id, index) {
     let raw = null;
     if (Array.isArray(skor5Aktivitas)) {
@@ -432,9 +404,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Grafik 3 — Donat Proporsi 24 Jam + plugin inline angka jam Ideal di tengah
-  // ---------------------------------------------------------------------------
   const donutCenterPlugin = {
     id: 'meteodayDonutCenter',
     afterDatasetsDraw(chart, args, opts) {
@@ -521,9 +490,6 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // Panel Analis — Windrose, Boxplot, dan Heatmap Hujan 7 Hari x 24 Jam
-  // ---------------------------------------------------------------------------
   function kelasHujan(mm) {
     const v = num(mm, 0);
     if (v < 0.1) return HEATMAP_CLASSES[0];
@@ -624,7 +590,6 @@
     renderHeatmapLegend();
     renderHeatmapGrid(matriks, hariLabels, activeJam);
 
-    // Fokuskan scrollport horizontal heatmap ke jam aktif pada layar sempit
     const grid = byId('heatmapGrid');
     const scrollWrap = grid && grid.parentElement;
     if (scrollWrap && activeJam >= 0 && scrollWrap.scrollWidth > scrollWrap.clientWidth + 12) {
