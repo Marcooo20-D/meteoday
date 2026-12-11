@@ -7,7 +7,7 @@
   "layers": {
     "idw": {
       "id": "idw",
-      "label": "Interpolasi Curah Hujan IDW (03:00 WIB)",
+      "label": "Interpolasi Curah Hujan IDW (08:00 WIB)",
       "url": "img/raster_idw.png",
       "bounds": [
         [
@@ -24,7 +24,7 @@
       "unit": "mm/jam",
       "metode": "Inverse Distance Weighting (p=2, jarak metrik cos(phi), grid 240x240)",
       "sumber": "Pipeline Python olah_data.py (10 titik Cekungan Bandung)",
-      "waktu_referensi_wib": "2026-12-11T03:00:00+07:00",
+      "waktu_referensi_wib": "2026-12-11T08:00:00+07:00",
       "opacity_default": 0.72,
       "legendStops": [
         {
