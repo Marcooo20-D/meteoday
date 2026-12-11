@@ -44,6 +44,8 @@
   };
 
   let _coordOverrideFromMap = false;
+  let _lastSnapshot = null;
+  let _lastSnapshotKey = '';
 
   function byId(id) {
     return document.getElementById(id);
@@ -668,6 +670,30 @@
     setText('synopticIdealCount', `${idealMatches.length}/${_data.lokasi.length}`);
   }
 
+  function renderAnalisPanelForActiveLocation() {
+    if (!_state.modeAnalis) return;
+    const loc = _data.lokasiById[_state.lokasiTerpilih] || _data.lokasi[0];
+    if (!loc) return;
+    const hmMeta = (_data.heatmap && _data.heatmap.meta) || {};
+    const hmMatrix =
+      _state.heatmapScope === 'rata_cekungan'
+        ? _data.heatmap && _data.heatmap.rata_cekungan
+        : _data.heatmap && _data.heatmap.per_lokasi && _data.heatmap.per_lokasi[loc.id_lokasi];
+    root.MeteoCharts.renderPanelAnalis(loc, hmMatrix, {
+      hariLabels: hmMeta.hari_labels,
+      activeJam: _state.jamAktif,
+    });
+  }
+
+  function updateComparisonTableActiveRow(idLokasi) {
+    const tbody = byId('tbodyPerbandingan');
+    if (!tbody) return;
+    const rows = tbody.querySelectorAll('tr[data-id]');
+    for (let i = 0; i < rows.length; i += 1) {
+      rows[i].classList.toggle('is-active', rows[i].getAttribute('data-id') === idLokasi);
+    }
+  }
+
   function renderStationInspector(snapshot) {
     const loc = _data.lokasiById[_state.lokasiTerpilih] || _data.lokasi[0];
     if (!loc) return;
@@ -726,15 +752,9 @@
     root.MeteoCharts.renderGrafikRadar(semua5);
     root.MeteoCharts.renderGrafikDonat(prop24);
 
-    const hmMeta = (_data.heatmap && _data.heatmap.meta) || {};
-    const hmMatrix =
-      _state.heatmapScope === 'rata_cekungan'
-        ? _data.heatmap && _data.heatmap.rata_cekungan
-        : _data.heatmap && _data.heatmap.per_lokasi && _data.heatmap.per_lokasi[loc.id_lokasi];
-    root.MeteoCharts.renderPanelAnalis(loc, hmMatrix, {
-      hariLabels: hmMeta.hari_labels,
-      activeJam: _state.jamAktif,
-    });
+    if (_state.modeAnalis) {
+      renderAnalisPanelForActiveLocation();
+    }
   }
 
   function renderComparisonTable(snapshot) {
@@ -925,6 +945,8 @@
     setText('timeLabel', formatJamLabel(_state.jamAktif));
 
     const snapshot = buildHourlySnapshot(_state.jamAktif);
+    _lastSnapshot = snapshot;
+    _lastSnapshotKey = `${_state.jamAktif}|${_state.aktivitasAktif}|${_data.cuacaMeta.diperbarui_wib || ''}`;
     const idealMatches = root.MeteoLogic.filterLokasiAman(
       _data.lokasi,
       snapshot.obsMap,
@@ -976,6 +998,7 @@
     if (isAnalis) {
       root.MeteoMap.setRasterLayer(_state.jenisRaster, _state.rasterOpacity);
       renderRasterLegend();
+      renderAnalisPanelForActiveLocation();
     } else {
       root.MeteoMap.setRasterLayer('none');
     }
@@ -1007,7 +1030,16 @@
     const selLoc = byId('inputLokasiLaporan');
     if (selLoc) selLoc.value = idLokasi;
 
-    syncAllVisuals();
+    const expectedKey = `${_state.jamAktif}|${_state.aktivitasAktif}|${_data.cuacaMeta.diperbarui_wib || ''}`;
+    if (_lastSnapshot && _lastSnapshotKey === expectedKey) {
+      renderStationInspector(_lastSnapshot);
+      if (typeof root.MeteoMap.setSelectedMarker === 'function') {
+        root.MeteoMap.setSelectedMarker(idLokasi);
+      }
+      updateComparisonTableActiveRow(idLokasi);
+    } else {
+      syncAllVisuals();
+    }
     if (shouldFocusMap) {
       root.MeteoMap.focusLokasi(idLokasi);
     }

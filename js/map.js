@@ -656,6 +656,30 @@
     }
   }
 
+  function setSelectedMarker(idLokasi) {
+    const keys = Object.keys(_markerById);
+    for (let i = 0; i < keys.length; i += 1) {
+      const id = keys[i];
+      const marker = _markerById[id];
+      if (!marker) continue;
+      const isSelected = id === idLokasi;
+      if (typeof marker.setZIndexOffset === 'function') {
+        marker.setZIndexOffset(isSelected ? 700 : 400);
+      }
+      const el = typeof marker.getElement === 'function' ? marker.getElement() : null;
+      const pin = el ? el.querySelector('.meteo-pin') : null;
+      if (pin) {
+        pin.classList.toggle('is-selected', isSelected);
+      }
+      if (marker.options && marker.options.icon && marker.options.icon.options) {
+        const htmlNode = marker.options.icon.options.html;
+        if (htmlNode && htmlNode.classList) {
+          htmlNode.classList.toggle('is-selected', isSelected);
+        }
+      }
+    }
+  }
+
   function resolveZoneFillColor(tingkatRisiko, hujanVal) {
     if (tingkatRisiko === 'Tinggi' || hujanVal >= 6.0) return '#DC2626';
     if (tingkatRisiko === 'Sedang' || hujanVal >= 1.0) return '#C27803';
@@ -977,6 +1001,7 @@
   root.MeteoMap = {
     init,
     renderMarkers,
+    setSelectedMarker,
     renderZonaChoropleth,
     setRasterMeta,
     setRasterLayer,

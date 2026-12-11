@@ -42,7 +42,17 @@
 
   const _charts = { combo: null, radar: null, donut: null };
   let _comboSeries = new Array(24).fill(null);
+  let _comboActiveIndex = 0;
   let _radarMeta = [];
+  let _donutState = {
+    ideal: 0,
+    waspada: 0,
+    tidak: 0,
+    total: 1,
+    valueText: '0j',
+    subText: 'IDEAL',
+    valueColor: COLOR.ink,
+  };
   let _defaultsApplied = false;
 
   function num(value, fallback) {
@@ -129,7 +139,7 @@
     };
   }
 
-  function upsertChart(key, canvasId, config) {
+  function upsertChart(key, canvasId, config, onUpdateExisting) {
     const canvas = byId(canvasId);
     if (!canvas) {
       throw new Error(`Elemen kanvas #${canvasId} tidak ditemukan.`);
@@ -138,6 +148,15 @@
 
     const existing = _charts[key];
     if (existing && existing.canvas === canvas) {
+      if (typeof existing.stop === 'function') {
+        existing.stop();
+      }
+      if (typeof existing.setActiveElements === 'function') {
+        existing.setActiveElements([]);
+      }
+      if (existing.tooltip && typeof existing.tooltip.setActiveElements === 'function') {
+        existing.tooltip.setActiveElements([], { x: 0, y: 0 });
+      }
       existing.data.labels = config.data.labels;
       const nextSets = config.data.datasets;
       if (existing.data.datasets.length === nextSets.length) {
@@ -147,7 +166,9 @@
       } else {
         existing.data.datasets = nextSets;
       }
-      existing.options = config.options;
+      if (typeof onUpdateExisting === 'function') {
+        onUpdateExisting(existing);
+      }
       existing.update('none');
       return existing;
     }
@@ -188,12 +209,12 @@
 
   const comboActiveHourPlugin = {
     id: 'meteodayActiveHour',
-    beforeDatasetsDraw(chart, _args, opts) {
-      if (!opts || !Number.isFinite(opts.index)) return;
+    beforeDatasetsDraw(chart) {
+      if (!Number.isFinite(_comboActiveIndex)) return;
       const xScale = chart.scales && chart.scales.x;
       const area = chart.chartArea;
       if (!xScale || !area) return;
-      const xRaw = xScale.getPixelForValue(opts.index);
+      const xRaw = xScale.getPixelForValue(_comboActiveIndex);
       if (!Number.isFinite(xRaw)) return;
       const x = Math.round(xRaw) + 0.5;
       const ctx = chart.ctx;
@@ -213,6 +234,7 @@
     const series = normalizeObs24(cuaca24Jam);
     _comboSeries = series;
     const aktif = Math.max(0, Math.min(23, Math.round(num(jamAktif, 0))));
+    _comboActiveIndex = aktif;
 
     const suhu = series.map((o) => (o ? num(o.suhu_c, null) : null));
     const hujan = series.map((o) => (o ? Math.max(0, num(o.hujan_mm, 0)) : 0));
@@ -262,12 +284,16 @@
     const options = {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 220 },
+      animation: false,
+      animations: false,
+      transitions: {
+        active: { animation: { duration: 0 } },
+        resize: { animation: { duration: 0 } },
+      },
       interaction: { mode: 'index', intersect: false },
       layout: { padding: { top: 6, right: 4, bottom: 2, left: 2 } },
       plugins: {
         legend: { display: false },
-        meteodayActiveHour: { index: aktif },
         tooltip: {
           filter: (item) => item.datasetIndex === 0,
           callbacks: {
@@ -313,12 +339,28 @@
       },
     };
 
-    return upsertChart('combo', 'chartKombinasi', {
-      type: 'bar',
-      data: { labels: HOUR_LABELS.slice(), datasets: [datasetSuhu, datasetHujan] },
-      options,
-      plugins: [comboActiveHourPlugin],
-    });
+    return upsertChart(
+      'combo',
+      'chartKombinasi',
+      {
+        type: 'bar',
+        data: { labels: HOUR_LABELS.slice(), datasets: [datasetSuhu, datasetHujan] },
+        options,
+        plugins: [comboActiveHourPlugin],
+      },
+      function (existing) {
+        const opts = (existing.config && existing.config.options) || existing.options;
+        if (opts && opts.scales) {
+          if (opts.scales.ySuhu) {
+            opts.scales.ySuhu.min = suhuMin;
+            opts.scales.ySuhu.max = suhuMax;
+          }
+          if (opts.scales.yHujan) {
+            opts.scales.yHujan.max = hujanMax;
+          }
+        }
+      }
+    );
   }
 
   function resolveRadarEntry(skor5Aktivitas, id, index) {
@@ -356,7 +398,12 @@
     const options = {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 220 },
+      animation: false,
+      animations: false,
+      transitions: {
+        active: { animation: { duration: 0 } },
+        resize: { animation: { duration: 0 } },
+      },
       layout: { padding: 2 },
       plugins: {
         legend: { display: false },
@@ -406,25 +453,40 @@
 
   const donutCenterPlugin = {
     id: 'meteodayDonutCenter',
-    afterDatasetsDraw(chart, args, opts) {
+    afterDatasetsDraw(chart) {
       const meta = chart.getDatasetMeta(0);
-      const arc = meta && meta.data && meta.data[0];
-      if (!arc || !opts) return;
+      const arcs = meta && Array.isArray(meta.data) ? meta.data : [];
+      let arc = null;
+      for (let i = 0; i < arcs.length; i += 1) {
+        if (arcs[i] && Number.isFinite(arcs[i].x) && Number.isFinite(arcs[i].y) && arcs[i].innerRadius > 0) {
+          arc = arcs[i];
+          break;
+        }
+      }
+      if (!arc && arcs.length > 0) {
+        arc = arcs[0];
+      }
+      const area = chart.chartArea;
+      const cx = arc && Number.isFinite(arc.x) ? arc.x : area ? (area.left + area.right) / 2 : 0;
+      const cy = arc && Number.isFinite(arc.y) ? arc.y : area ? (area.top + area.bottom) / 2 : 0;
+      const fallbackInner = area ? Math.min(area.width, area.height) * 0.35 : 40;
+      const inner = arc && arc.innerRadius > 0 ? arc.innerRadius : fallbackInner;
+      if (!Number.isFinite(cx) || !Number.isFinite(cy) || inner <= 0) return;
+
       const ctx = chart.ctx;
-      const inner = num(arc.innerRadius, 40);
       const valueSize = Math.max(16, Math.min(34, Math.round(inner * 0.6)));
 
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = opts.valueColor || COLOR.ink;
+      ctx.fillStyle = _donutState.valueColor || COLOR.ink;
       ctx.font = `700 ${valueSize}px ${FONT_MONO}`;
-      ctx.fillText(String(opts.valueText), arc.x, arc.y - 5);
+      ctx.fillText(String(_donutState.valueText), cx, cy - 5);
 
       ctx.fillStyle = COLOR.axis;
       ctx.font = `600 10px ${FONT_MONO}`;
       if ('letterSpacing' in ctx) ctx.letterSpacing = '1.2px';
-      ctx.fillText(String(opts.subText), arc.x, arc.y + valueSize * 0.5 + 6);
+      ctx.fillText(String(_donutState.subText), cx, cy + valueSize * 0.5 + 6);
       ctx.restore();
     },
   };
@@ -439,6 +501,16 @@
     );
     const total = Math.max(1, ideal + waspada + tidak);
 
+    _donutState = {
+      ideal,
+      waspada,
+      tidak,
+      total,
+      valueText: `${ideal}j`,
+      subText: 'IDEAL',
+      valueColor: ideal > 0 ? COLOR.ideal : COLOR.ink,
+    };
+
     const dataset = {
       data: [ideal, waspada, tidak],
       backgroundColor: [COLOR.ideal, COLOR.waspadaDonat, COLOR.bahaya],
@@ -451,21 +523,21 @@
     const options = {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 220 },
+      animation: false,
+      animations: false,
+      transitions: {
+        active: { animation: { duration: 0 } },
+        resize: { animation: { duration: 0 } },
+      },
       cutout: '70%',
       layout: { padding: 4 },
       plugins: {
         legend: { display: false },
-        meteodayDonutCenter: {
-          valueText: `${ideal}j`,
-          subText: 'IDEAL',
-          valueColor: ideal > 0 ? COLOR.ideal : COLOR.ink,
-        },
         tooltip: {
           callbacks: {
             label: (item) => {
               const n = num(item.raw, 0);
-              return `${item.label}: ${n} jam (${Math.round((n / total) * 100)}%)`;
+              return `${item.label}: ${n} jam (${Math.round((n / _donutState.total) * 100)}%)`;
             },
           },
         },
@@ -562,12 +634,16 @@
 
     const imgWindrose = byId('imgWindrose');
     if (imgWindrose) {
-      if (loc.img_windrose) imgWindrose.src = loc.img_windrose;
+      if (loc.img_windrose && imgWindrose.getAttribute('src') !== loc.img_windrose) {
+        imgWindrose.setAttribute('src', loc.img_windrose);
+      }
       imgWindrose.alt = `Windrose arah dan kecepatan angin ${nama} (${elev} mdpl), 7 hari`;
     }
     const imgBoxplot = byId('imgBoxplot');
     if (imgBoxplot) {
-      if (loc.img_boxplot) imgBoxplot.src = loc.img_boxplot;
+      if (loc.img_boxplot && imgBoxplot.getAttribute('src') !== loc.img_boxplot) {
+        imgBoxplot.setAttribute('src', loc.img_boxplot);
+      }
       imgBoxplot.alt = `Boxplot sebaran suhu diurnal ${nama} (${elev} mdpl), 7 hari`;
     }
 
