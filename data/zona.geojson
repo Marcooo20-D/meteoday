@@ -9,7 +9,7 @@
         "nama_kecamatan": "Coblong",
         "luas_km2": 7.43,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 24.75,
+        "suhu_rata_16_c": 25.0,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -59,7 +59,7 @@
         "nama_kecamatan": "Bandung Wetan",
         "luas_km2": 3.39,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 25.0,
+        "suhu_rata_16_c": 25.3,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -101,7 +101,7 @@
         "nama_kecamatan": "Regol",
         "luas_km2": 4.3,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 25.0,
+        "suhu_rata_16_c": 25.3,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -146,8 +146,8 @@
         "id_zona": "Z04",
         "nama_kecamatan": "Cimenyan",
         "luas_km2": 53.08,
-        "hujan_rata_16_mm": 0.05,
-        "suhu_rata_16_c": 23.1,
+        "hujan_rata_16_mm": 0.0,
+        "suhu_rata_16_c": 23.5,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -197,7 +197,7 @@
         "nama_kecamatan": "Lembang",
         "luas_km2": 95.56,
         "hujan_rata_16_mm": 0.1,
-        "suhu_rata_16_c": 21.5,
+        "suhu_rata_16_c": 21.8,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -255,7 +255,7 @@
         "nama_kecamatan": "Buahbatu",
         "luas_km2": 7.93,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 25.0,
+        "suhu_rata_16_c": 25.3,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -301,7 +301,7 @@
         "nama_kecamatan": "Jatinangor",
         "luas_km2": 26.2,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 24.7,
+        "suhu_rata_16_c": 24.8,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
@@ -359,7 +359,7 @@
         "nama_kecamatan": "Gedebage",
         "luas_km2": 9.58,
         "hujan_rata_16_mm": 0.0,
-        "suhu_rata_16_c": 25.6,
+        "suhu_rata_16_c": 25.8,
         "tingkat_risiko": "Rendah"
       },
       "geometry": {
