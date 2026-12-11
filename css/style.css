@@ -1706,26 +1706,6 @@ textarea:focus-visible {
   font-size: 0.68rem;
 }
 
-.report-storage-notice {
-  margin: 0 0 8px;
-  padding: 6px 10px;
-  font-size: 0.73rem;
-  line-height: 1.4;
-  color: var(--text-secondary);
-  background-color: var(--bg-subtle);
-  border: 1px solid var(--border-hairline);
-  border-left: 3px solid var(--accent-primary);
-  border-radius: var(--radius-sm);
-}
-
-.report-storage-notice[data-mode="flask"] {
-  border-left-color: var(--status-ideal);
-}
-
-.report-storage-notice[data-mode="restricted"] {
-  border-left-color: var(--status-waspada-accent);
-}
-
 .report-log-list {
   list-style: none;
   margin: 0;

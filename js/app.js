@@ -864,29 +864,8 @@
     }
   }
 
-  function updateReportStorageNotice() {
-    const noticeEl = byId('reportStorageNotice');
-    if (!noticeEl) return;
-    if (_state.backendMode === 'flask') {
-      noticeEl.setAttribute('data-mode', 'flask');
-      noticeEl.textContent =
-        'Mode Basis Data Bersama (SQLite Live): Laporan tersimpan di server dengan waktu WIB aktual dan terlihat oleh seluruh pengguna.';
-      return;
-    }
-    if (_storageTier === 'local') {
-      noticeEl.setAttribute('data-mode', 'local');
-      noticeEl.textContent =
-        'Mode Statis Peramban: Laporan dicatat dengan waktu WIB aktual dan tersimpan permanen di peramban perangkat ini. Untuk berbagi laporan lintas perangkat, jalankan server backend/server.py.';
-      return;
-    }
-    noticeEl.setAttribute('data-mode', 'restricted');
-    noticeEl.textContent =
-      'Mode Sesi Peramban: Penyimpanan localStorage dibatasi oleh peramban ini (mode privat/in-app); laporan tetap bertahan saat di-refresh selama tab ini terbuka.';
-  }
-
   function renderReportFeed() {
     const localReports = loadLocalReports();
-    updateReportStorageNotice();
 
     const clearBtn = document.querySelector('.js-clear-local-reports');
     if (clearBtn) {
