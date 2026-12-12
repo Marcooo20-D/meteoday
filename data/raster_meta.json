@@ -7,7 +7,7 @@
   "layers": {
     "idw": {
       "id": "idw",
-      "label": "Interpolasi Curah Hujan IDW (18:00 WIB)",
+      "label": "Interpolasi Curah Hujan IDW (15:00 WIB)",
       "url": "img/raster_idw.png",
       "bounds": [
         [
@@ -24,7 +24,7 @@
       "unit": "mm/jam",
       "metode": "Inverse Distance Weighting (p=2, jarak metrik cos(phi), grid 240x240)",
       "sumber": "Pipeline Python olah_data.py (10 titik Cekungan Bandung)",
-      "waktu_referensi_wib": "2026-12-11T18:00:00+07:00",
+      "waktu_referensi_wib": "2026-12-12T15:00:00+07:00",
       "opacity_default": 0.72,
       "legendStops": [
         {
@@ -68,7 +68,7 @@
       "unit": "°C",
       "metode": "Model Estimasi Elevasi & Urban Heat Island dari Suhu Siang 13:00 WIB (skala & ROI mengacu GEE MODIS/061/MOD11A2)",
       "sumber": "Model Python olah_data.py · Referensi skrip GEE gee_lst_bandung.js",
-      "waktu_referensi_wib": "2026-12-11T13:00:00+07:00",
+      "waktu_referensi_wib": "2026-12-12T13:00:00+07:00",
       "opacity_default": 0.65,
       "legendStops": [
         {
