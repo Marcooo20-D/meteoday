@@ -3,9 +3,9 @@
   "mode_diminta": "openmeteo",
   "tanggal_awal": "2026-12-12",
   "tanggal_aktif": "2026-12-18",
-  "jam_referensi_wib": 3,
+  "jam_referensi_wib": 8,
   "jumlah_hari": 7,
   "jumlah_lokasi": 10,
   "jumlah_baris": 1680,
-  "diperbarui_wib": "2026-12-18T03:54:16+07:00"
+  "diperbarui_wib": "2026-12-18T08:54:28+07:00"
 }
