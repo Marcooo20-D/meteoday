@@ -2,13 +2,13 @@
   "meta": {
     "sumber_data": "openmeteo",
     "tanggal_aktif": "2026-12-21",
-    "jam_referensi_wib": 3,
+    "jam_referensi_wib": 8,
     "zona_waktu": "Asia/Jakarta (WIB, UTC+7)",
     "crs": "EPSG:4326",
     "jumlah_lokasi": 10,
     "jumlah_jam": 24,
     "jumlah_baris_db": 1680,
-    "diperbarui_wib": "2026-12-21T03:24:20+07:00"
+    "diperbarui_wib": "2026-12-21T08:47:19+07:00"
   },
   "observasi": [
     {
@@ -139,7 +139,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.36,
       "arah_angin_deg": 146,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 155,
@@ -152,7 +152,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.92,
       "arah_angin_deg": 193,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 156,
@@ -165,7 +165,7 @@
       "hujan_mm": 1.6,
       "kec_angin_ms": 2.84,
       "arah_angin_deg": 236,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 157,
@@ -178,7 +178,7 @@
       "hujan_mm": 1.1,
       "kec_angin_ms": 0.67,
       "arah_angin_deg": 283,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 158,
@@ -191,7 +191,7 @@
       "hujan_mm": 0.6,
       "kec_angin_ms": 0.3,
       "arah_angin_deg": 279,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 159,
@@ -204,7 +204,7 @@
       "hujan_mm": 0.9,
       "kec_angin_ms": 1.1,
       "arah_angin_deg": 240,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 160,
@@ -217,7 +217,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.5,
       "arah_angin_deg": 276,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 161,
@@ -230,7 +230,7 @@
       "hujan_mm": 1.8,
       "kec_angin_ms": 0.91,
       "arah_angin_deg": 9,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 162,
@@ -243,7 +243,7 @@
       "hujan_mm": 2.0,
       "kec_angin_ms": 1.25,
       "arah_angin_deg": 74,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 163,
@@ -256,7 +256,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 43,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 164,
@@ -451,7 +451,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.36,
       "arah_angin_deg": 146,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 323,
@@ -464,7 +464,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.92,
       "arah_angin_deg": 193,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 324,
@@ -477,7 +477,7 @@
       "hujan_mm": 1.6,
       "kec_angin_ms": 2.84,
       "arah_angin_deg": 236,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 325,
@@ -490,7 +490,7 @@
       "hujan_mm": 1.1,
       "kec_angin_ms": 0.67,
       "arah_angin_deg": 283,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 326,
@@ -503,7 +503,7 @@
       "hujan_mm": 0.6,
       "kec_angin_ms": 0.3,
       "arah_angin_deg": 279,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 327,
@@ -516,7 +516,7 @@
       "hujan_mm": 0.9,
       "kec_angin_ms": 1.1,
       "arah_angin_deg": 240,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 328,
@@ -529,7 +529,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.5,
       "arah_angin_deg": 276,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 329,
@@ -542,7 +542,7 @@
       "hujan_mm": 1.8,
       "kec_angin_ms": 0.91,
       "arah_angin_deg": 9,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 330,
@@ -555,7 +555,7 @@
       "hujan_mm": 2.0,
       "kec_angin_ms": 1.25,
       "arah_angin_deg": 74,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 331,
@@ -568,7 +568,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 43,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 332,
@@ -724,7 +724,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.49,
       "arah_angin_deg": 24,
-      "indeks_uv": 0.0
+      "indeks_uv": 0.1
     },
     {
       "id_obs": 488,
@@ -750,7 +750,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 1.23,
       "arah_angin_deg": 207,
-      "indeks_uv": 2.4
+      "indeks_uv": 2.2
     },
     {
       "id_obs": 490,
@@ -763,7 +763,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.36,
       "arah_angin_deg": 146,
-      "indeks_uv": 4.7
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 491,
@@ -776,7 +776,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.92,
       "arah_angin_deg": 193,
-      "indeks_uv": 6.5
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 492,
@@ -789,7 +789,7 @@
       "hujan_mm": 1.6,
       "kec_angin_ms": 2.84,
       "arah_angin_deg": 236,
-      "indeks_uv": 5.1
+      "indeks_uv": 7.0
     },
     {
       "id_obs": 493,
@@ -802,7 +802,7 @@
       "hujan_mm": 1.1,
       "kec_angin_ms": 0.67,
       "arah_angin_deg": 283,
-      "indeks_uv": 5.2
+      "indeks_uv": 8.4
     },
     {
       "id_obs": 494,
@@ -815,7 +815,7 @@
       "hujan_mm": 0.6,
       "kec_angin_ms": 0.3,
       "arah_angin_deg": 279,
-      "indeks_uv": 4.2
+      "indeks_uv": 8.8
     },
     {
       "id_obs": 495,
@@ -828,7 +828,7 @@
       "hujan_mm": 0.9,
       "kec_angin_ms": 1.1,
       "arah_angin_deg": 240,
-      "indeks_uv": 3.7
+      "indeks_uv": 5.8
     },
     {
       "id_obs": 496,
@@ -841,7 +841,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.5,
       "arah_angin_deg": 276,
-      "indeks_uv": 2.9
+      "indeks_uv": 4.6
     },
     {
       "id_obs": 497,
@@ -854,7 +854,7 @@
       "hujan_mm": 1.8,
       "kec_angin_ms": 0.91,
       "arah_angin_deg": 9,
-      "indeks_uv": 2.2
+      "indeks_uv": 3.5
     },
     {
       "id_obs": 498,
@@ -867,7 +867,7 @@
       "hujan_mm": 2.0,
       "kec_angin_ms": 1.25,
       "arah_angin_deg": 74,
-      "indeks_uv": 0.8
+      "indeks_uv": 1.6
     },
     {
       "id_obs": 499,
@@ -880,7 +880,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 43,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 500,
@@ -1075,7 +1075,7 @@
       "hujan_mm": 0.4,
       "kec_angin_ms": 1.15,
       "arah_angin_deg": 198,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 659,
@@ -1088,7 +1088,7 @@
       "hujan_mm": 0.1,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 160,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 660,
@@ -1101,7 +1101,7 @@
       "hujan_mm": 0.3,
       "kec_angin_ms": 2.05,
       "arah_angin_deg": 214,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 661,
@@ -1114,7 +1114,7 @@
       "hujan_mm": 6.3,
       "kec_angin_ms": 0.76,
       "arah_angin_deg": 191,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 662,
@@ -1127,7 +1127,7 @@
       "hujan_mm": 4.6,
       "kec_angin_ms": 0.71,
       "arah_angin_deg": 141,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 663,
@@ -1140,7 +1140,7 @@
       "hujan_mm": 7.9,
       "kec_angin_ms": 0.97,
       "arah_angin_deg": 215,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 664,
@@ -1153,7 +1153,7 @@
       "hujan_mm": 7.0,
       "kec_angin_ms": 0.85,
       "arah_angin_deg": 249,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 665,
@@ -1166,7 +1166,7 @@
       "hujan_mm": 3.8,
       "kec_angin_ms": 0.85,
       "arah_angin_deg": 270,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 666,
@@ -1179,7 +1179,7 @@
       "hujan_mm": 2.7,
       "kec_angin_ms": 0.87,
       "arah_angin_deg": 103,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 667,
@@ -1192,7 +1192,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.4,
       "arah_angin_deg": 90,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 668,
@@ -1387,7 +1387,7 @@
       "hujan_mm": 0.2,
       "kec_angin_ms": 0.65,
       "arah_angin_deg": 238,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 827,
@@ -1400,7 +1400,7 @@
       "hujan_mm": 0.2,
       "kec_angin_ms": 0.43,
       "arah_angin_deg": 36,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 828,
@@ -1413,7 +1413,7 @@
       "hujan_mm": 1.7,
       "kec_angin_ms": 0.28,
       "arah_angin_deg": 315,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 829,
@@ -1426,7 +1426,7 @@
       "hujan_mm": 8.4,
       "kec_angin_ms": 0.25,
       "arah_angin_deg": 53,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 830,
@@ -1439,7 +1439,7 @@
       "hujan_mm": 13.9,
       "kec_angin_ms": 0.56,
       "arah_angin_deg": 63,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 831,
@@ -1452,7 +1452,7 @@
       "hujan_mm": 18.6,
       "kec_angin_ms": 0.81,
       "arah_angin_deg": 317,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 832,
@@ -1465,7 +1465,7 @@
       "hujan_mm": 10.0,
       "kec_angin_ms": 1.22,
       "arah_angin_deg": 235,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 833,
@@ -1478,7 +1478,7 @@
       "hujan_mm": 6.4,
       "kec_angin_ms": 0.63,
       "arah_angin_deg": 162,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 834,
@@ -1491,7 +1491,7 @@
       "hujan_mm": 3.9,
       "kec_angin_ms": 1.22,
       "arah_angin_deg": 145,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 835,
@@ -1504,7 +1504,7 @@
       "hujan_mm": 3.0,
       "kec_angin_ms": 0.25,
       "arah_angin_deg": 281,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 836,
@@ -1673,7 +1673,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 1.19,
       "arah_angin_deg": 33,
-      "indeks_uv": 0.4
+      "indeks_uv": 0.5
     },
     {
       "id_obs": 993,
@@ -1686,7 +1686,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 1.23,
       "arah_angin_deg": 207,
-      "indeks_uv": 1.6
+      "indeks_uv": 2.1
     },
     {
       "id_obs": 994,
@@ -1699,7 +1699,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.36,
       "arah_angin_deg": 146,
-      "indeks_uv": 3.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 995,
@@ -1725,7 +1725,7 @@
       "hujan_mm": 1.6,
       "kec_angin_ms": 2.84,
       "arah_angin_deg": 236,
-      "indeks_uv": 5.4
+      "indeks_uv": 7.9
     },
     {
       "id_obs": 997,
@@ -1738,7 +1738,7 @@
       "hujan_mm": 1.1,
       "kec_angin_ms": 0.67,
       "arah_angin_deg": 283,
-      "indeks_uv": 8.0
+      "indeks_uv": 8.9
     },
     {
       "id_obs": 998,
@@ -1751,7 +1751,7 @@
       "hujan_mm": 0.6,
       "kec_angin_ms": 0.3,
       "arah_angin_deg": 279,
-      "indeks_uv": 4.8
+      "indeks_uv": 8.0
     },
     {
       "id_obs": 999,
@@ -1764,7 +1764,7 @@
       "hujan_mm": 0.9,
       "kec_angin_ms": 1.1,
       "arah_angin_deg": 240,
-      "indeks_uv": 3.1
+      "indeks_uv": 5.8
     },
     {
       "id_obs": 1000,
@@ -1777,7 +1777,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.5,
       "arah_angin_deg": 276,
-      "indeks_uv": 1.5
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 1001,
@@ -1790,7 +1790,7 @@
       "hujan_mm": 1.8,
       "kec_angin_ms": 0.91,
       "arah_angin_deg": 9,
-      "indeks_uv": 1.4
+      "indeks_uv": 2.9
     },
     {
       "id_obs": 1002,
@@ -1803,7 +1803,7 @@
       "hujan_mm": 2.0,
       "kec_angin_ms": 1.25,
       "arah_angin_deg": 74,
-      "indeks_uv": 0.5
+      "indeks_uv": 1.2
     },
     {
       "id_obs": 1003,
@@ -1816,7 +1816,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 43,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 1004,
@@ -2011,7 +2011,7 @@
       "hujan_mm": 0.1,
       "kec_angin_ms": 1.14,
       "arah_angin_deg": 203,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 1163,
@@ -2024,7 +2024,7 @@
       "hujan_mm": 0.2,
       "kec_angin_ms": 1.45,
       "arah_angin_deg": 224,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 1164,
@@ -2037,7 +2037,7 @@
       "hujan_mm": 5.2,
       "kec_angin_ms": 2.66,
       "arah_angin_deg": 229,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 1165,
@@ -2050,7 +2050,7 @@
       "hujan_mm": 3.8,
       "kec_angin_ms": 0.76,
       "arah_angin_deg": 247,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 1166,
@@ -2063,7 +2063,7 @@
       "hujan_mm": 3.3,
       "kec_angin_ms": 0.64,
       "arah_angin_deg": 231,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 1167,
@@ -2076,7 +2076,7 @@
       "hujan_mm": 7.3,
       "kec_angin_ms": 1.63,
       "arah_angin_deg": 243,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 1168,
@@ -2089,7 +2089,7 @@
       "hujan_mm": 3.6,
       "kec_angin_ms": 0.85,
       "arah_angin_deg": 270,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 1169,
@@ -2102,7 +2102,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.21,
       "arah_angin_deg": 104,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 1170,
@@ -2115,7 +2115,7 @@
       "hujan_mm": 3.6,
       "kec_angin_ms": 1.42,
       "arah_angin_deg": 100,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 1171,
@@ -2128,7 +2128,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.47,
       "arah_angin_deg": 58,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 1172,
@@ -2297,7 +2297,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.46,
       "arah_angin_deg": 49,
-      "indeks_uv": 0.3
+      "indeks_uv": 0.5
     },
     {
       "id_obs": 1329,
@@ -2310,7 +2310,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.87,
       "arah_angin_deg": 204,
-      "indeks_uv": 1.1
+      "indeks_uv": 1.9
     },
     {
       "id_obs": 1330,
@@ -2323,7 +2323,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.7,
       "arah_angin_deg": 180,
-      "indeks_uv": 3.3
+      "indeks_uv": 4.0
     },
     {
       "id_obs": 1331,
@@ -2349,7 +2349,7 @@
       "hujan_mm": 0.1,
       "kec_angin_ms": 1.43,
       "arah_angin_deg": 205,
-      "indeks_uv": 7.2
+      "indeks_uv": 8.4
     },
     {
       "id_obs": 1333,
@@ -2375,7 +2375,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 0.73,
       "arah_angin_deg": 164,
-      "indeks_uv": 5.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 1335,
@@ -2388,7 +2388,7 @@
       "hujan_mm": 1.5,
       "kec_angin_ms": 1.11,
       "arah_angin_deg": 188,
-      "indeks_uv": 3.1
+      "indeks_uv": 4.3
     },
     {
       "id_obs": 1336,
@@ -2401,7 +2401,7 @@
       "hujan_mm": 3.5,
       "kec_angin_ms": 1.38,
       "arah_angin_deg": 226,
-      "indeks_uv": 1.1
+      "indeks_uv": 2.0
     },
     {
       "id_obs": 1337,
@@ -2414,7 +2414,7 @@
       "hujan_mm": 3.9,
       "kec_angin_ms": 1.36,
       "arah_angin_deg": 253,
-      "indeks_uv": 0.3
+      "indeks_uv": 0.7
     },
     {
       "id_obs": 1338,
@@ -2427,7 +2427,7 @@
       "hujan_mm": 3.1,
       "kec_angin_ms": 0.3,
       "arah_angin_deg": 81,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.3
     },
     {
       "id_obs": 1339,
@@ -2635,7 +2635,7 @@
       "hujan_mm": 0.1,
       "kec_angin_ms": 1.14,
       "arah_angin_deg": 203,
-      "indeks_uv": 4.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 1499,
@@ -2648,7 +2648,7 @@
       "hujan_mm": 0.2,
       "kec_angin_ms": 1.45,
       "arah_angin_deg": 224,
-      "indeks_uv": 6.9
+      "indeks_uv": 5.5
     },
     {
       "id_obs": 1500,
@@ -2661,7 +2661,7 @@
       "hujan_mm": 5.2,
       "kec_angin_ms": 2.66,
       "arah_angin_deg": 229,
-      "indeks_uv": 5.7
+      "indeks_uv": 6.5
     },
     {
       "id_obs": 1501,
@@ -2674,7 +2674,7 @@
       "hujan_mm": 3.8,
       "kec_angin_ms": 0.76,
       "arah_angin_deg": 247,
-      "indeks_uv": 3.9
+      "indeks_uv": 7.6
     },
     {
       "id_obs": 1502,
@@ -2687,7 +2687,7 @@
       "hujan_mm": 3.3,
       "kec_angin_ms": 0.64,
       "arah_angin_deg": 231,
-      "indeks_uv": 3.5
+      "indeks_uv": 7.8
     },
     {
       "id_obs": 1503,
@@ -2700,7 +2700,7 @@
       "hujan_mm": 7.3,
       "kec_angin_ms": 1.63,
       "arah_angin_deg": 243,
-      "indeks_uv": 3.8
+      "indeks_uv": 6.0
     },
     {
       "id_obs": 1504,
@@ -2713,7 +2713,7 @@
       "hujan_mm": 3.6,
       "kec_angin_ms": 0.85,
       "arah_angin_deg": 270,
-      "indeks_uv": 3.2
+      "indeks_uv": 5.1
     },
     {
       "id_obs": 1505,
@@ -2726,7 +2726,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.21,
       "arah_angin_deg": 104,
-      "indeks_uv": 2.3
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 1506,
@@ -2739,7 +2739,7 @@
       "hujan_mm": 3.6,
       "kec_angin_ms": 1.42,
       "arah_angin_deg": 100,
-      "indeks_uv": 0.7
+      "indeks_uv": 1.4
     },
     {
       "id_obs": 1507,
@@ -2752,7 +2752,7 @@
       "hujan_mm": 2.2,
       "kec_angin_ms": 0.47,
       "arah_angin_deg": 58,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 1508,
@@ -2921,7 +2921,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 1.27,
       "arah_angin_deg": 42,
-      "indeks_uv": 0.4
+      "indeks_uv": 0.5
     },
     {
       "id_obs": 1665,
@@ -2934,7 +2934,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.72,
       "arah_angin_deg": 282,
-      "indeks_uv": 1.6
+      "indeks_uv": 2.1
     },
     {
       "id_obs": 1666,
@@ -2947,7 +2947,7 @@
       "hujan_mm": 0.0,
       "kec_angin_ms": 0.82,
       "arah_angin_deg": 14,
-      "indeks_uv": 3.5
+      "indeks_uv": 4.2
     },
     {
       "id_obs": 1667,
@@ -2973,7 +2973,7 @@
       "hujan_mm": 1.6,
       "kec_angin_ms": 2.07,
       "arah_angin_deg": 238,
-      "indeks_uv": 5.4
+      "indeks_uv": 7.9
     },
     {
       "id_obs": 1669,
@@ -2986,7 +2986,7 @@
       "hujan_mm": 2.4,
       "kec_angin_ms": 2.11,
       "arah_angin_deg": 301,
-      "indeks_uv": 8.0
+      "indeks_uv": 8.9
     },
     {
       "id_obs": 1670,
@@ -2999,7 +2999,7 @@
       "hujan_mm": 2.3,
       "kec_angin_ms": 0.89,
       "arah_angin_deg": 38,
-      "indeks_uv": 4.8
+      "indeks_uv": 8.0
     },
     {
       "id_obs": 1671,
@@ -3012,7 +3012,7 @@
       "hujan_mm": 2.5,
       "kec_angin_ms": 0.18,
       "arah_angin_deg": 326,
-      "indeks_uv": 3.1
+      "indeks_uv": 5.8
     },
     {
       "id_obs": 1672,
@@ -3025,7 +3025,7 @@
       "hujan_mm": 4.2,
       "kec_angin_ms": 0.96,
       "arah_angin_deg": 261,
-      "indeks_uv": 1.5
+      "indeks_uv": 3.1
     },
     {
       "id_obs": 1673,
@@ -3038,7 +3038,7 @@
       "hujan_mm": 2.9,
       "kec_angin_ms": 1.29,
       "arah_angin_deg": 324,
-      "indeks_uv": 1.4
+      "indeks_uv": 2.9
     },
     {
       "id_obs": 1674,
@@ -3051,7 +3051,7 @@
       "hujan_mm": 2.6,
       "kec_angin_ms": 1.17,
       "arah_angin_deg": 40,
-      "indeks_uv": 0.5
+      "indeks_uv": 1.2
     },
     {
       "id_obs": 1675,
@@ -3064,7 +3064,7 @@
       "hujan_mm": 2.6,
       "kec_angin_ms": 1.98,
       "arah_angin_deg": 56,
-      "indeks_uv": 0.1
+      "indeks_uv": 0.2
     },
     {
       "id_obs": 1676,
